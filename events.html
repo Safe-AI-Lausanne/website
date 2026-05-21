@@ -41,6 +41,7 @@ description: "Upcoming AI safety events, reading groups, and workshops at Safe A
                     <p>{{ event.description }}</p>
                     {% if event.location %}<p><strong>Location:</strong> {{ event.location }}</p>{% endif %}
                     {% if event.registration_url %}<p><a href="{{ event.registration_url }}" target="_blank" style="background: #ff0000; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold;">🎟️ Register on Luma</a></p>{% endif %}
+                    {% if event.telegram_url %}<p><a href="{{ event.telegram_url }}" target="_blank" style="background: #0088cc; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold;">💬 More info on Telegram</a></p>{% endif %}
                     {% if event.paper_url %}<p><a href="{{ event.paper_url }}" target="_blank">📄 Read the paper</a></p>{% endif %}
                 </div>
                 {% endfor %}
@@ -58,22 +59,37 @@ description: "Upcoming AI safety events, reading groups, and workshops at Safe A
                 {% endfor %}
             </div>
 
-            <h2 style="margin-top: 3rem;">Past Events</h2>
-            <div id="past-events">
-                {% assign past_events = site.data.events.past | sort: 'date' | reverse %}
-                {% for event in past_events %}
-                <div class="event-item" style="opacity: 0.8;">
-                    <div class="event-date">
-                        {{ event.date | date: "%B %d, %Y" }}
-                        {% if event.time %} • {{ event.time }}{% endif %}
+            <details style="margin-top: 3rem;">
+                <summary style="cursor: pointer; font-size: 1.8rem; font-weight: bold; color: #ff0000; margin-bottom: 1rem; list-style: none; display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="details-arrow">▶</span> Past Events
+                </summary>
+                <div id="past-events">
+                    {% assign past_events = site.data.events.past | sort: 'date' | reverse %}
+                    {% for event in past_events %}
+                    <div class="event-item" style="opacity: 0.8;">
+                        <div class="event-date">
+                            {% assign event_date = event.date | date: "%B %d, %Y" %}
+                            {% if event.end_date %}
+                                {% assign end_date = event.end_date | date: "%B %d, %Y" %}
+                                {{ event_date }} - {{ end_date }}
+                            {% else %}
+                                {{ event_date }}
+                            {% endif %}
+                            {% if event.time %} • {{ event.time }}{% endif %}
+                        </div>
+                        <div class="event-title">{{ event.title }}</div>
+                        <p>{{ event.description }}</p>
+                        {% if event.location %}<p><strong>Location:</strong> {{ event.location }}</p>{% endif %}
+                        {% if event.paper_url %}<p><a href="{{ event.paper_url }}" target="_blank">📄 Paper discussed</a></p>{% endif %}
                     </div>
-                    <div class="event-title">{{ event.title }}</div>
-                    <p>{{ event.description }}</p>
-                    {% if event.location %}<p><strong>Location:</strong> {{ event.location }}</p>{% endif %}
-                    {% if event.paper_url %}<p><a href="{{ event.paper_url }}" target="_blank">📄 Paper discussed</a></p>{% endif %}
+                    {% endfor %}
                 </div>
-                {% endfor %}
-            </div>
+            </details>
+            <style>
+                details[open] .details-arrow { display: inline-block; transform: rotate(90deg); }
+                .details-arrow { display: inline-block; transition: transform 0.2s; }
+                details summary::-webkit-details-marker { display: none; }
+            </style>
         </div>
 
         <!-- Calendar View -->
