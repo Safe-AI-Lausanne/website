@@ -1375,7 +1375,8 @@ ${c}`),h8=(a,b,c)=>a.replace(`#include <${b}>`,`${c}
     // the beams into the sky: only what the circuit has drawn, and lighter than the circuit on the roof
     a *= mix(1., red * .5 * (1. - .5 * vT), vFan);
     // drawn so far: the edge grows inwards, its tip bright as it goes
-    float tip = vDraw < 1. ? exp(-(vDraw - vT) * 30.) : 0.;
+    // (only behind the tip: ahead of it the exponent would overflow, and the glow bloom into a blot)
+    float tip = vDraw < 1. ? exp(-max(vDraw - vT, 0.) * 30.) : 0.;
     a *= 1. - smoothstep(vDraw - .03, vDraw, vT);
     col = mix(col, uPal[4], tip * .6);
     if (vPulse >= 0.) {
