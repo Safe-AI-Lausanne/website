@@ -5,7 +5,19 @@ import { legal } from "@/content/legal";
 export const dynamic = "force-static";
 
 // Every page search engines should find. Add new pages here; /kit (templates) stays out on purpose.
-const pages = ["", "/events", "/reading-group", "/projects", "/resources", "/about", "/contact", "/legal"];
+const pages = [
+  "",
+  "/activities",
+  "/reading-group",
+  "/ai-safety-series",
+  "/meetups",
+  "/events",
+  "/projects",
+  "/resources",
+  "/about",
+  "/contact",
+  "/legal",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.map((path) => ({

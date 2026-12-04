@@ -211,6 +211,15 @@ export async function fetchSailEvents(
 }
 
 /** Split at render/build time; an event counts as upcoming until it has ended. */
+/** Text an event's name must contain to be picked (case-insensitive); with a list, any one of them */
+export type EventMatch = string | string[];
+
+export function nameMatches(name: string, match?: EventMatch) {
+  if (!match) return true;
+  const n = name.toLowerCase();
+  return (Array.isArray(match) ? match : [match]).some((m) => n.includes(m.toLowerCase()));
+}
+
 export function splitEvents(events: SailEvent[], now = new Date()) {
   const t = now.getTime();
   const ends = (e: SailEvent) => new Date(e.endAt ?? e.startAt).getTime();

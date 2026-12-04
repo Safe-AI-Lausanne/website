@@ -6,7 +6,7 @@ export const site = {
   url: "https://lausanne.aisafety.ch",
   // Used for search results, link previews and the web app manifest (not shown on the pages).
   description:
-    "SAIL (Safe AI Lausanne) is an AI safety community in Lausanne. We run reading groups, talks and hackathons at EPFL, and help members start research projects.",
+    "SAIL (Safe AI Lausanne) is an AI safety community in Lausanne. We run a reading group, the AI Safety Series of talks and meetups, and help members start research projects.",
   // Google Search Console: the code from its "HTML tag" verification (the content="..." part). Empty: none.
   googleVerification: "",
   email: "lausanne@aisafety.ch",
@@ -59,9 +59,10 @@ export const volunteerCall: { title: string; text: string; formUrl: string } | n
 
 export type NavItem = { href: string; label: string };
 
+// The main menu. "Activities" opens a menu of the activities (src/content/activities.ts) and the events.
 export const nav: NavItem[] = [
-  { href: "/events", label: "Events" },
-  { href: "/reading-group", label: "Reading group" },
+  { href: "/", label: "Home" },
+  { href: "/activities", label: "Activities" },
   { href: "/projects", label: "Research" },
   { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },

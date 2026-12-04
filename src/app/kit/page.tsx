@@ -230,7 +230,7 @@ export default function KitPage() {
         </div>
       </Demo>
 
-      <Demo name="PersonCard" file="components/blocks.tsx (photo optional: initials without one)">
+      <Demo name="PersonCard" file="components/blocks.tsx (photo, bio and LinkedIn optional)">
         <div className="wrap grid gap-x-6 gap-y-12 pb-10 sm:grid-cols-2 lg:grid-cols-4">
           <PersonCard name="Jane Doe" role="President" bio="One-line bio." />
           <PersonCard name="Alex Martin" role="Events lead" bio="One-line bio." />

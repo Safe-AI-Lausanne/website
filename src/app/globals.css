@@ -133,7 +133,7 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 2xl:max-w-[1360px] 2xl:px-10;
   }
 
   /* Small uppercase label, e.g. section labels and meta headings */

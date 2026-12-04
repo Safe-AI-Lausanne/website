@@ -607,6 +607,7 @@ export function NoteBox({ children }: { children: ReactNode }) {
 
 /* ---------- People and projects ---------- */
 
+/** A team member: photo (optional), role, name and a link to their LinkedIn. */
 export function PersonCard({
   name,
   role,
@@ -620,32 +621,34 @@ export function PersonCard({
   photo?: string;
   linkedin?: string;
 }) {
-  const initials = name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .slice(0, 2);
   return (
-    <div className="border-t border-ink pt-4" data-reveal>
-      {photo ? (
+    <div className="group border-t border-ink pt-5" data-reveal>
+      {photo && (
         // eslint-disable-next-line @next/next/no-img-element -- static export
-        <img src={photo} alt="" className="aspect-square w-full object-cover grayscale" />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="flex aspect-square w-full items-center justify-center bg-mist font-display text-[40px] text-ink-2"
-        >
-          {initials}
-        </div>
+        <img
+          src={photo}
+          alt={name}
+          className="mb-5 aspect-[4/5] w-full object-cover grayscale transition duration-500 group-hover:grayscale-0"
+        />
       )}
-      <h3 className="mt-4 text-[19px]">{name}</h3>
-      <p className="text-[15px] text-ink-2">{role}</p>
-      {bio && <p className="mt-2 text-[15px]">{bio}</p>}
-      {linkedin && (
-        <a href={linkedin} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-block text-[15px]">
-          LinkedIn
-        </a>
-      )}
+      <p className="label text-sail-ink">{role}</p>
+      <div className="mt-2 flex items-start justify-between gap-3">
+        <h3 className="text-[20px]">{name}</h3>
+        {linkedin && (
+          <a
+            href={linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} on LinkedIn`}
+            className="mt-1 shrink-0 text-ink-2 transition-colors duration-300 hover:text-sail-ink"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[17px]" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        )}
+      </div>
+      {bio && <p className="mt-2 text-[15px] text-ink-2">{bio}</p>}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { allEvents, builtAt } from "@/lib/events";
 import { homeJsonLd, homeTitle, pageMetadata } from "@/lib/seo";
 import { site, volunteerCall } from "@/content/site";
 import { projects } from "@/content/projects";
+import { activities, rhythm } from "@/content/activities";
 import { partners } from "@/content/people";
 
 export const metadata: Metadata = pageMetadata({
@@ -29,7 +30,7 @@ export default function Home() {
           )
         }
         title="Helping make advanced AI safe, starting from Lausanne."
-        lead="SAIL is an AI safety community in Lausanne. We read and discuss AI safety research, run hackathons and talks, and help members start research projects."
+        lead="SAIL is an AI safety community in Lausanne. We run a reading group, the AI Safety Series of talks and informal meetups, and help members start research projects."
         actions={
           <>
             <Button href="/events">See upcoming events</Button>
@@ -67,36 +68,31 @@ export default function Home() {
         />
       </Section>
 
-      <Section id="what" index={2} label="What we do" title="Four ways to take part.">
+      <Section
+        id="activities"
+        index={2}
+        label="Activities"
+        title="Three ways to take part."
+        lead={rhythm}
+        aside={
+          <Button href="/activities" variant="text">
+            All activities
+          </Button>
+        }
+      >
         <Blocks
-          cols={4}
           numbered
-          items={[
-            {
-              title: "Reading group",
-              text: "Every other Wednesday we discuss a recent AI safety paper. Reading it is the only preparation.",
-              href: "/reading-group",
-              action: "How it works",
-            },
-            {
-              title: "Research",
-              text: "Papers by SAIL members on AI safety, from a safety benchmark for AI agents to LLM watermarking.",
-              href: "/projects",
-              action: "See publications",
-            },
-            {
-              title: "Hackathons and talks",
-              text: "Weekend research sprints, workshops, and talks by researchers working in the field.",
-              href: "/events",
-              action: "See events",
-            },
-            {
-              title: "Intro fellowship",
-              text: "Weekly small-group sessions on the fundamentals of AI safety, for newcomers. Rounds are announced on Telegram.",
-              href: site.links.telegram,
-              action: "Join Telegram",
-            },
-          ]}
+          items={activities.map((a) => ({
+            title: a.name,
+            text: (
+              <>
+                <span className="label mb-2.5 block text-sail-ink">{a.cadence}</span>
+                {a.summary}
+              </>
+            ),
+            href: a.href,
+            action: "Learn more",
+          }))}
         />
       </Section>
 
@@ -105,7 +101,7 @@ export default function Home() {
         index={3}
         label="Events"
         title="Come to an event."
-        lead="Talks, hackathons and reading-group sessions at EPFL. Follow the calendar to hear about new dates first."
+        lead="Reading-group sessions, talks and meetups. Follow the calendar to hear about new dates first."
         aside={<SubscribeLinks />}
       >
         <EventsTeaser events={allEvents} builtAt={builtAt} />

@@ -28,7 +28,7 @@ const areas = [
 const ext = { target: "_blank", rel: "noopener noreferrer", className: "link" } as const;
 
 export default function AboutPage() {
-  // The team section is shown only when the list is filled in; later sections shift their numbers by one.
+  // The team section is shown only when the list in src/content/people.ts is filled in; later sections shift their numbers by one.
   const hasTeam = team.length > 0;
   const t = hasTeam ? 1 : 0;
   return (
@@ -38,6 +38,16 @@ export default function AboutPage() {
         path={path}
         title="A community in Lausanne working to make AI go well."
         lead="Safe AI Lausanne (SAIL) was founded on the belief that, as AI systems become more powerful and pervasive, making them safe and aligned with human values is one of the most important challenges of our time."
+        actions={
+          <>
+            <Button href="/contact">Get involved</Button>
+            {hasTeam && (
+              <Button href="#team" variant="outline">
+                Meet the team
+              </Button>
+            )}
+          </>
+        }
       />
 
       <Section index={1} label="What we believe">
@@ -54,7 +64,37 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section index={2} label="How we work">
+      {hasTeam && (
+        <Section
+          id="team"
+          index={2}
+          label="Team"
+          title="The people behind SAIL."
+          lead="SAIL is run by a team of volunteers."
+        >
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
+            {team.map((p) => (
+              <PersonCard key={p.name} {...p} />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <Section
+        index={2 + t}
+        label="Join the team"
+        title={volunteerCall?.title ?? "Want to join the team?"}
+        lead={volunteerCall?.text ?? "Organise events, present papers or help with outreach."}
+        aside={
+          volunteerCall ? (
+            <Button href={volunteerCall.formUrl}>Apply to volunteer</Button>
+          ) : (
+            <Button href={`mailto:${site.email}`}>Write to us</Button>
+          )
+        }
+      />
+
+      <Section index={3 + t} label="How we work">
         <Blocks
           cols={4}
           items={[
@@ -78,33 +118,9 @@ export default function AboutPage() {
         />
       </Section>
 
-      <Section index={3} label="Research areas" lead="Our members work across the field.">
+      <Section index={4 + t} label="Research areas" lead="Our members work across the field.">
         <Blocks items={areas} />
       </Section>
-
-      {hasTeam && (
-        <Section index={4} label="Team">
-          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((p) => (
-              <PersonCard key={p.name} {...p} />
-            ))}
-          </div>
-        </Section>
-      )}
-
-      <Section
-        index={4 + t}
-        label="Help run SAIL"
-        title={volunteerCall?.title ?? "Want to help run SAIL?"}
-        lead={volunteerCall?.text ?? "Organise events, present papers or help with outreach."}
-        aside={
-          volunteerCall ? (
-            <Button href={volunteerCall.formUrl}>Apply to volunteer</Button>
-          ) : (
-            <Button href={`mailto:${site.email}`}>Write to us</Button>
-          )
-        }
-      />
 
       <Section index={5 + t} label="Where we are">
         <InfoRows

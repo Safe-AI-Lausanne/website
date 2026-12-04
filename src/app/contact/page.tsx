@@ -48,11 +48,11 @@ export default function ContactPage() {
             { title: "Join the Telegram group", text: "Announcements, papers and discussion all happen there." },
             {
               title: "Come to an event",
-              text: "A reading group session or a talk is a good first step. Upcoming dates are on the Events page.",
+              text: "A reading-group session, a talk or a meetup is a good first step. Upcoming dates are on the Events page.",
             },
             {
               title: "Find your thing",
-              text: "Keep coming to the reading group, take part in a hackathon, or start a research project.",
+              text: "Keep coming to the reading group and the AI Safety Series, or start a research project.",
             },
           ]}
         />
@@ -66,7 +66,12 @@ export default function ContactPage() {
               text: "Discuss a recent paper every other Wednesday.",
               href: "/reading-group",
             },
-            { title: "Events", text: "Talks, workshops and hackathons at EPFL.", href: "/events" },
+            {
+              title: "AI Safety Series",
+              text: "Talks by experts in AI safety, every two months.",
+              href: "/ai-safety-series",
+            },
+            { title: "Meetups", text: "Informal evenings with no agenda, every two months.", href: "/meetups" },
             {
               title: "Research",
               text: "Selected papers by SAIL members on AI safety.",

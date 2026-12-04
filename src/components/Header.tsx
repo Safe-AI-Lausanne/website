@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, navCta, site } from "@/content/site";
+import { site } from "@/content/site";
+import { isCurrent, mainNav, navCta, type MenuItem } from "@/lib/nav";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // A drop-down stays shut after a click in it, until the pointer leaves it
+  const [shut, setShut] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   // A lighter, translucent bar once the page is scrolled.
@@ -39,7 +42,26 @@ export default function Header() {
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => isCurrent({ href, label: "" }, pathname);
+  const closeMenu = () => {
+    (document.activeElement as HTMLElement | null)?.blur();
+    setShut(true);
+  };
+
+  // The mobile menu: every item, with the drop-downs' items indented under theirs
+  const mobileItems: (MenuItem & { sub?: boolean })[] = [
+    ...mainNav.flatMap((item) => [item, ...(item.children ?? []).map((c) => ({ ...c, sub: true }))]),
+    navCta,
+  ];
+
+  const underline = (on: boolean) => (
+    <span
+      aria-hidden="true"
+      className={`absolute inset-x-0 bottom-[22px] h-[2px] origin-left bg-sail transition-transform duration-500 ease-[cubic-bezier(0.2,0.75,0.2,1)] lg:bottom-[24px] ${
+        on ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+      }`}
+    />
+  );
 
   return (
     <header
@@ -68,22 +90,74 @@ export default function Header() {
 
         <div className="flex h-full items-center gap-1 lg:gap-3">
           <nav aria-label="Main" className="hidden h-full items-stretch gap-7 lg:flex">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className="group relative flex items-center text-[15px] transition-colors hover:text-sail-ink"
-              >
-                {item.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-[22px] h-[2px] origin-left bg-sail transition-transform duration-500 ease-[cubic-bezier(0.2,0.75,0.2,1)] lg:bottom-[24px] ${
-                    isActive(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                />
-              </Link>
-            ))}
+            {mainNav.map((item) =>
+              item.children ? (
+                <div
+                  key={item.href}
+                  className="group/menu relative flex"
+                  onMouseLeave={() => setShut(false)}
+                  onKeyDown={(e) => e.key === "Escape" && closeMenu()}
+                >
+                  <Link
+                    href={item.href}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={`group relative flex items-center gap-1.5 text-[15px] transition-colors hover:text-sail-ink ${
+                      isCurrent(item, pathname) ? "text-sail-ink" : ""
+                    }`}
+                    onClick={closeMenu}
+                  >
+                    {item.label}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 10 6"
+                      className="mt-px size-2.5 transition-transform duration-300 group-hover/menu:rotate-180"
+                    >
+                      <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                    </svg>
+                    {underline(isCurrent(item, pathname))}
+                  </Link>
+                  <div
+                    className={`absolute top-full left-1/2 -translate-x-1/2 transition-[opacity,translate,visibility] duration-300 ${
+                      shut
+                        ? "invisible translate-y-1 opacity-0"
+                        : "invisible translate-y-1 opacity-0 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100"
+                    }`}
+                  >
+                    <ul className="w-[19.5rem] border border-rule bg-paper p-2 shadow-[0_14px_36px_rgba(0,0,0,0.1)]">
+                      {item.children.map((c) => (
+                        <li key={c.href}>
+                          <Link
+                            href={c.href}
+                            aria-current={isActive(c.href) ? "page" : undefined}
+                            className="group/item block px-4 py-3 transition-colors duration-200 hover:bg-mist focus-visible:bg-mist"
+                            onClick={closeMenu}
+                          >
+                            <span
+                              className={`block text-[15px] font-medium transition-colors group-hover/item:text-sail-ink ${
+                                isActive(c.href) ? "text-sail-ink" : ""
+                              }`}
+                            >
+                              {c.label}
+                            </span>
+                            {c.note && <span className="mt-0.5 block text-[13.5px] text-ink-2">{c.note}</span>}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className="group relative flex items-center text-[15px] transition-colors hover:text-sail-ink"
+                >
+                  {item.label}
+                  {underline(isActive(item.href))}
+                </Link>
+              ),
+            )}
             <Link
               href={navCta.href}
               aria-current={isActive(navCta.href) ? "page" : undefined}
@@ -129,19 +203,19 @@ export default function Header() {
       >
         <div className="min-h-0 overflow-hidden">
           <ul className="wrap pt-2 pb-6">
-            {[...nav, navCta].map((item, i) => (
+            {mobileItems.map((item, i) => (
               <li
                 key={item.href}
                 className={`transition-[opacity,translate] duration-500 ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}
-                style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}
+                style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
               >
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`flex items-center justify-between border-b border-rule py-4 font-display text-[22px] font-medium ${
-                    isActive(item.href) || item === navCta ? "text-sail-ink" : ""
-                  }`}
+                  className={`flex items-center justify-between border-b border-rule ${
+                    item.sub ? "py-3 pl-5 text-[17px]" : "py-4 font-display text-[22px] font-medium"
+                  } ${isActive(item.href) || item === navCta ? "text-sail-ink" : ""}`}
                 >
                   {item.label}
                   <span aria-hidden="true" className="text-[18px] text-ink-2">

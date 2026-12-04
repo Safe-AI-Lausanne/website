@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { SailEvent } from "@/lib/luma";
+import { nameMatches, type EventMatch, type SailEvent } from "@/lib/luma";
 import { site } from "@/content/site";
+import { eventKinds } from "@/content/event-kinds";
 import { Button, SectionRule, Tag } from "./blocks";
 
 /* ---------- Formatting: Swiss style (17.11.2026, 14:30–15:30), in the event's own time zone ---------- */
@@ -31,9 +32,10 @@ function fullWhen(e: SailEvent) {
   return e.endAt ? `${weekday} ${date} · ${start}–${time(e.endAt, e.timezone)}` : `${weekday} ${date} · ${start}`;
 }
 
-/** A rough kind of event, from its name. */
-function kind(name: string) {
-  const n = name.toLowerCase();
+/** The kind of event: as set in src/content/event-kinds.ts, else roughly, from its name. */
+function kind(e: SailEvent) {
+  if (eventKinds[e.id]) return eventKinds[e.id];
+  const n = e.name.toLowerCase();
   if (n.includes("reading group")) return "Reading group";
   if (/\bhackathon\b/.test(n)) return "Hackathon";
   if (n.includes("workshop")) return "Workshop";
@@ -73,8 +75,7 @@ function split(events: SailEvent[], now: number) {
   };
 }
 
-const matching = (events: SailEvent[], match?: string) =>
-  match ? events.filter((e) => e.name.toLowerCase().includes(match.toLowerCase())) : events;
+const matching = (events: SailEvent[], match?: EventMatch) => events.filter((e) => nameMatches(e.name, match));
 
 /* ---------- Rows ---------- */
 
@@ -113,7 +114,16 @@ export function UpcomingRow({ event: e, now }: { event: SailEvent; now: number }
 }
 
 /** A past event: "17.11", title with the place below, and its kind on the right. */
-export function PastRow({ event: e, showYear = false }: { event: SailEvent; showYear?: boolean }) {
+export function PastRow({
+  event: e,
+  showYear = false,
+  showKind = true,
+}: {
+  event: SailEvent;
+  showYear?: boolean;
+  /** The kind of event on the right ("Talk"); off where every row is of the same kind */
+  showKind?: boolean;
+}) {
   return (
     <li className="border-b border-rule" data-reveal>
       <a
@@ -134,7 +144,7 @@ export function PastRow({ event: e, showYear = false }: { event: SailEvent; show
           <span className="block font-medium transition-colors duration-300 group-hover:text-sail-ink">{e.name}</span>
           {e.location && <span className="block text-[14.5px] text-ink-2">{e.location}</span>}
         </span>
-        <span className="label hidden pt-[4px] sm:block">{kind(e.name)}</span>
+        {showKind && <span className="label hidden pt-[4px] sm:block">{kind(e)}</span>}
       </a>
     </li>
   );
@@ -170,7 +180,7 @@ export function UpcomingList({
 }: {
   events: SailEvent[];
   builtAt: string;
-  match?: string;
+  match?: EventMatch;
   limit?: number;
 }) {
   const now = useNow(builtAt);
@@ -226,8 +236,8 @@ export function EventsArchive({
 }: {
   events: SailEvent[];
   builtAt: string;
-  /** Only events whose name contains this text (case-insensitive), e.g. "reading group" */
-  match?: string;
+  /** Only events whose name contains this text (case-insensitive), e.g. "reading group", or one of these */
+  match?: EventMatch;
   /** How many of the latest to show (all of them on Luma, linked below) */
   limit?: number;
   label?: string;
@@ -302,7 +312,7 @@ export function NextEventCard({
       <div className="p-5 pr-12">
         <p className="label flex items-center gap-2.5 text-sail-ink">
           <span className="pulse-dot" aria-hidden="true" />
-          {kind(e.name)} · {shortDate(e)}
+          {kind(e)} · {shortDate(e)}
         </p>
         <p className="mt-3 font-display text-[21px] leading-tight font-semibold tracking-[-0.012em]">{e.name}</p>
         {e.location && <p className="mt-1.5 text-[14px] text-ink-2">{e.location}</p>}

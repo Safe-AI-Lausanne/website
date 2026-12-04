@@ -6,7 +6,7 @@ import LumaFrame from "./LumaFrame";
 export const followLinks = [
   {
     title: "Join the Telegram group",
-    text: "Announcements, the next reading-group paper, and discussion.",
+    text: "Announcements of every event, the next reading-group paper, and discussion.",
     href: site.links.telegram,
     action: "Join",
   },

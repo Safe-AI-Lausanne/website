@@ -8,9 +8,11 @@ export type Person = {
   linkedin?: string;
 };
 
-// The About page shows a team section only when this list is not empty.
+// The team, in the order shown on the About page (which shows a Team section only when this list is not empty).
+// For each person: name and role; a LinkedIn link, a photo and a one-line bio if you like.
+// Photos: put the image in public/team/ and write "/team/name.jpg" (portrait, 4:5, shown in black and white).
 // Example:
-// { name: "Jane Doe", role: "President", bio: "MSc Data Science, EPFL.", photo: "/team/jane.jpg", linkedin: "https://www.linkedin.com/in/..." },
+// { name: "Jane Doe", role: "President", linkedin: "https://www.linkedin.com/in/...", photo: "/team/jane.jpg" },
 export const team: Person[] = [];
 
 // Funders, partners and collaborators, shown in the sliding logo band on the home and About pages.

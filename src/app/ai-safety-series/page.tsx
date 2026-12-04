@@ -1,0 +1,163 @@
+import type { Metadata } from "next";
+import { eventsJsonLd, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { Button, RowList, Section } from "@/components/blocks";
+import {
+  ActivityHero,
+  FactStrip,
+  FollowBand,
+  NextUp,
+  PastEvents,
+  PhotoFigure,
+  RhythmMark,
+  SplitSection,
+} from "@/components/activity-page";
+import { allEvents, builtAt } from "@/lib/events";
+import { site } from "@/content/site";
+import { activities } from "@/content/activities";
+
+const path = "/ai-safety-series";
+const series = activities.find((a) => a.href === path)!;
+
+export const metadata: Metadata = pageMetadata({
+  title: "AI Safety Series: talks on AI safety in Lausanne",
+  description:
+    "The AI Safety Series by SAIL: every two months, an expert in AI safety gives a talk in Lausanne, followed by questions and discussion. Open to everyone.",
+  path,
+});
+
+// Photos from past talks, in public/ai-safety-series/ (each as <name>-800.jpg and <name>-1600.jpg)
+const roomPhoto = {
+  src: "/ai-safety-series/talk-room",
+  alt: "A full room at the EPFL AI Center listening to a talk titled “The Absolute State of Model Organisms”",
+};
+const photoCaption = "EPFL x MATS Research Talk at the EPFL AI Center, 17 November 2026.";
+// Shown with the talk it was taken at (matched by the event's name on Luma)
+const pastPhotos = [
+  {
+    match: "EPFL x MATS Research Talk",
+    src: "/ai-safety-series/talk-speaker",
+    alt: "A speaker presenting “Capability sandbagging vs. safety-critical sandbagging” at the EPFL AI Center",
+  },
+];
+
+const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+
+export default function AiSafetySeriesPage() {
+  return (
+    <>
+      <ActivityHero
+        name={series.name}
+        path={path}
+        cadence={series.cadence}
+        when={series.when}
+        mark={<RhythmMark />}
+        title="Experts on the problems they work on."
+        lead={`${series.summary} We announce each talk on Luma.`}
+        actions={
+          <>
+            <Button href={site.links.luma}>See the dates on Luma</Button>
+            <Button href={site.links.telegram} variant="text">
+              Join Telegram
+            </Button>
+          </>
+        }
+        media={<PhotoFigure photo={roomPhoto} caption={photoCaption} eager />}
+      />
+
+      <FactStrip
+        facts={[
+          {
+            label: "How often",
+            value: series.cadence,
+            detail: "Taking turns with the meetups: a talk one month, a meetup the next.",
+            mark: <RhythmMark />,
+          },
+          {
+            label: "Speakers",
+            value: "Experts",
+            detail: "Researchers and specialists with experience in AI safety.",
+          },
+          {
+            label: "Format",
+            value: "Talk and discussion",
+            detail: "A talk, then questions and open discussion.",
+          },
+          {
+            label: "Who",
+            value: "Open to everyone",
+            detail: "Students, researchers and professionals.",
+          },
+        ]}
+      />
+
+      <Section index={1} label="Next talk">
+        <JsonLd
+          data={eventsJsonLd(allEvents, builtAt, {
+            match: series.match,
+            limit: 2,
+          })}
+        />
+        <NextUp
+          events={allEvents}
+          builtAt={builtAt}
+          match={series.match}
+          noun="talk"
+          cadence={series.cadence}
+          mark={<RhythmMark size="lg" />}
+          emptyText="Talks are every two months, taking turns with the meetups. Each one is announced on Luma and Telegram: subscribe and you will hear first."
+        />
+      </Section>
+
+      <PastEvents
+        events={allEvents}
+        builtAt={builtAt}
+        match={series.match}
+        index={2}
+        label="Past talks"
+        noun="talk"
+        photos={pastPhotos}
+      />
+
+      <SplitSection
+        index={3}
+        label="Get involved"
+        title="Who should we hear from next?"
+        lead={
+          <>
+            Suggest a speaker, or give a talk yourself. Write to us at{" "}
+            <a href={`mailto:${site.email}`} className="link">
+              {site.email}
+            </a>
+            .
+          </>
+        }
+      >
+        <RowList
+          items={[
+            {
+              title: "Suggest a speaker",
+              text: "Know someone whose work on AI safety should be heard in Lausanne? Tell us.",
+              href: mail("AI Safety Series: a speaker suggestion"),
+            },
+            {
+              title: "Give a talk",
+              text: "Working on AI safety yourself? We’d be glad to hear about it.",
+              href: mail("AI Safety Series: giving a talk"),
+            },
+            {
+              title: "Bring a friend",
+              text: "Talks are open to everyone. No background needed to come and listen.",
+              href: site.links.luma,
+            },
+          ]}
+        />
+      </SplitSection>
+
+      <FollowBand
+        title="Hear about the next talk first."
+        text="New dates are published on Luma and announced on Telegram."
+      />
+    </>
+  );
+}

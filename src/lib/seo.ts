@@ -1,7 +1,7 @@
 // Search engines and link previews: page titles, descriptions, canonical URLs,
 // the preview image, and the structured data (JSON-LD) on the home page.
 import type { Metadata } from "next";
-import { SAIL_CALENDAR_ID, type SailEvent } from "@/lib/luma";
+import { nameMatches, SAIL_CALENDAR_ID, type EventMatch, type SailEvent } from "@/lib/luma";
 import { funders, site } from "@/content/site";
 import { legal } from "@/content/legal";
 import type { Faq } from "@/content/faq";
@@ -96,9 +96,9 @@ function eventJsonLd(e: SailEvent) {
  * not ended when the site was built, optionally only names containing `match`, at most `limit`),
  * keeping those held at EPFL.
  */
-function upcomingAtEpfl(events: SailEvent[], builtAt: string, { match, limit }: { match?: string; limit: number }) {
+function upcomingAtEpfl(events: SailEvent[], builtAt: string, { match, limit }: { match?: EventMatch; limit: number }) {
   return events
-    .filter((e) => !match || e.name.toLowerCase().includes(match.toLowerCase()))
+    .filter((e) => nameMatches(e.name, match))
     .filter((e) => (e.endAt ?? e.startAt) >= builtAt)
     .slice(0, limit)
     .filter((e) => e.location?.includes("EPFL"));
@@ -143,7 +143,7 @@ export function homeJsonLd(events: SailEvent[], builtAt: string) {
 }
 
 /** Upcoming events listed on a page, or null when there are none to describe. */
-export function eventsJsonLd(events: SailEvent[], builtAt: string, opts: { match?: string; limit: number }) {
+export function eventsJsonLd(events: SailEvent[], builtAt: string, opts: { match?: EventMatch; limit: number }) {
   const upcoming = upcomingAtEpfl(events, builtAt, opts);
   return upcoming.length ? { "@context": context, "@graph": upcoming.map(eventJsonLd) } : null;
 }

@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { funders, home, nav, navCta, site } from "@/content/site";
+import { funders, home, site } from "@/content/site";
+import { mainNav, navCta } from "@/lib/nav";
+
+// Every page but Home, the activities under Activities ("All events" as "Events")
+const footerPages = [
+  ...mainNav
+    .filter((item) => item.href !== "/")
+    .flatMap((item) => [item, ...(item.children ?? []).map((c) => (c.href === "/events" ? { ...c, label: "Events" } : c))]),
+  navCta,
+];
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const linkCls = "transition-colors hover:text-sail-ink";
@@ -37,7 +46,7 @@ export default function Footer() {
 
         <div className="lg:col-span-2">
           <Column title="Pages">
-            {[...nav, navCta].map((item) => (
+            {footerPages.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={linkCls}>
                   {item.label}
