@@ -18,7 +18,7 @@ export const legal = {
     { name: "Leander", role: "Treasurer" },
   ],
   /** How long answers to the volunteer and project forms are kept, e.g. "until the end of the following semester" */
-  formRetention: null as string | null,
+  formRetention: "for one semester" as string | null,
   /** Date of the last change to the page (YYYY-MM-DD) */
   lastUpdated: "2026-12-04",
 };
