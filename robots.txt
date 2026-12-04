@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /kit
+
+Sitemap: https://lausanne.aisafety.ch/sitemap.xml
