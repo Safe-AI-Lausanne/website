@@ -1,0 +1,71 @@
+// Team and partner lists.
+
+export type Person = {
+  name: string;
+  role: string;
+  bio?: string;
+  photo?: string; // put the image in public/team/ and write "/team/name.jpg"
+  linkedin?: string;
+};
+
+// The About page shows a team section only when this list is not empty.
+// Example:
+// { name: "Jane Doe", role: "President", bio: "MSc Data Science, EPFL.", photo: "/team/jane.jpg", linkedin: "https://www.linkedin.com/in/..." },
+export const team: Person[] = [];
+
+// Funders, partners and collaborators, shown in the sliding logo band on the home and About pages.
+// Logos live in public/partners/ (taken from each organisation's own website).
+// Give either a full `logo` (with its height in px), or a small `mark` that is shown next to the name.
+export type Partner = {
+  name: string;
+  url: string;
+  logo?: string;
+  logoHeight?: number;
+  mark?: string;
+  /** Text next to the mark (defaults to the name); `labelLight` follows it in a lighter weight */
+  label?: string;
+  labelLight?: string;
+  serif?: boolean;
+  /** Width ÷ height of the logo or mark file, so its space is kept while it loads (e.g. 1 for a square) */
+  ratio?: number;
+};
+
+export const partners: Partner[] = [
+  {
+    name: "Pathfinder",
+    url: "https://pathfinder.kairos-project.org",
+    mark: "/partners/pathfinder-mark.svg",
+    serif: true,
+    ratio: 0.924,
+  },
+  {
+    name: "BlueDot Impact",
+    url: "https://bluedot.org",
+    logo: "/partners/bluedot-impact.svg",
+    logoHeight: 22,
+    ratio: 7.541,
+  },
+  {
+    name: "EPFL AI Center",
+    url: "https://ai.epfl.ch",
+    logo: "/partners/epfl-ai-center.svg",
+    logoHeight: 36,
+    ratio: 3.25,
+  },
+  { name: "Apart Research", url: "https://apartresearch.com", mark: "/partners/apart-research-mark.svg", ratio: 1 },
+  {
+    name: "EA Lausanne",
+    url: "https://www.effectivealtruism.ch/lausanne",
+    mark: "/partners/ea-lausanne-mark.jpg",
+    label: "Effective Altruism",
+    labelLight: "Lausanne",
+    ratio: 0.651,
+  },
+  {
+    name: "Zurich AI Safety",
+    url: "https://zurich.aisafety.ch",
+    mark: "/partners/zurich-ai-safety-mark.svg",
+    ratio: 1,
+  },
+  { name: "MATS", url: "https://www.matsprogram.org", logo: "/partners/mats.svg", logoHeight: 30, ratio: 3.871 },
+];

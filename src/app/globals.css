@@ -1,0 +1,569 @@
+@import "tailwindcss";
+
+/* dark: utilities follow the theme set on <html data-theme> (see ThemeToggle.tsx) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * SAIL design tokens: "Crossbar".
+ * A clean Swiss sheet: white paper, black type, thin rules, square corners,
+ * signed with the red of the SAIL logo. Signature details come from the logo:
+ * the A's crossbar (a red rule that runs out of the logo), the checkered squares
+ * where it crosses the stems (.checker), and the cut corner of the S (.btn-primary).
+ *
+ * Motion: lines draw in, text rises in, and content fades up as it scrolls into view.
+ * Everything is static for visitors who ask for reduced motion.
+ *
+ * Light and dark: the tokens below are the light theme; [data-theme="dark"] swaps them.
+ */
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #f4f4f4; /* panels, footer, hover */
+  --color-rule: #d5d5d5; /* hairlines */
+  --color-rule-soft: #e4e4e4; /* construction lines in the hero */
+  --color-ink: #212121; /* text, section rules */
+  --color-ink-2: #5e5e5e; /* secondary text (6.4:1 on white) */
+
+  --color-sail: #ed1d24; /* logo red: the logo, rules and marks */
+  --color-sail-ink: #d7141b; /* buttons and small red text (5.2:1 on white) */
+  --color-sail-dark: #a80f15; /* hover */
+  --color-sail-fill: #d7141b; /* red backgrounds under white text, in both themes */
+  --color-sail-fill-hover: #a80f15;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --container-site: 1200px;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* The dark theme: near-black paper, light ink, a lighter red for red text */
+:root {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0f0f0f;
+  --color-mist: #171717;
+  --color-rule: #333333;
+  --color-rule-soft: #242424;
+  --color-ink: #ededed;
+  --color-ink-2: #a3a3a3; /* 7.9:1 on paper */
+  --color-sail-ink: #ff5459; /* red text, 6:1 on paper */
+  --color-sail-dark: #ff8a8e;
+}
+
+/* Switching theme: the new theme opens as a circle from the toggle (ThemeToggle.tsx) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@layer base {
+  :root {
+    interpolate-size: allow-keywords; /* lets <details> animate to height: auto */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(38px, 4.8vw, 64px);
+    font-weight: 500;
+    line-height: 1.03;
+    letter-spacing: -0.024em;
+  }
+
+  h2 {
+    font-size: clamp(30px, 3.4vw, 46px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.024em;
+  }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sail-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-sail);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+  }
+
+  /* Small uppercase label, e.g. section labels and meta headings */
+  .label {
+    @apply text-[12px] font-semibold tracking-[0.12em] text-ink-2 uppercase;
+  }
+
+  .lead {
+    @apply text-ink-2;
+    font-size: clamp(18px, 1.5vw, 20px);
+    line-height: 1.55;
+  }
+
+  /* Text links: ink with a red underline that thickens on hover */
+  .link {
+    @apply text-ink underline decoration-sail-ink decoration-1 underline-offset-4 transition-all hover:text-sail-ink hover:decoration-2;
+  }
+
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    @apply relative isolate inline-flex h-12 items-center gap-2 px-6 text-[15px] font-semibold leading-none whitespace-nowrap;
+  }
+  .btn .arrow {
+    @apply inline-block transition-transform duration-300;
+  }
+  .btn:hover .arrow {
+    @apply translate-x-1;
+  }
+  .btn-sm {
+    @apply h-10 px-4 text-[14px];
+  }
+
+  /* Primary: red, with the top-right corner cut like the S of the logo.
+     The red is drawn on ::before so the focus outline is not clipped. */
+  .btn-primary {
+    @apply text-white;
+  }
+  .btn-primary::before {
+    content: "";
+    @apply absolute inset-0 -z-10 bg-sail-fill transition-colors duration-300;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+  .btn-primary:hover::before {
+    @apply bg-sail-fill-hover;
+  }
+
+  /* Secondary: an outline that fills with ink from the left on hover */
+  .btn-outline {
+    @apply border border-ink text-ink transition-colors duration-300 hover:text-paper;
+  }
+  .btn-outline::before {
+    content: "";
+    @apply absolute inset-0 -z-10 origin-left scale-x-0 bg-ink transition-transform duration-500;
+    transition-timing-function: var(--ease-out-soft);
+  }
+  .btn-outline:hover::before {
+    @apply scale-x-100;
+  }
+
+  /* Text action: a link with a red arrow and an underline that draws in on hover */
+  .text-action {
+    @apply inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink transition-colors hover:text-sail-ink;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+    transition:
+      color 0.2s,
+      background-size 0.45s var(--ease-out-soft);
+  }
+  .text-action:hover,
+  .group:hover .text-action {
+    background-size: 100% 1px;
+  }
+  .text-action .arrow {
+    @apply text-sail-ink transition-transform duration-300;
+  }
+  .text-action:hover .arrow,
+  .group:hover .text-action .arrow {
+    @apply translate-x-1;
+  }
+
+  /* ---------- Marks ---------- */
+
+  /* The checkered mark from the logo's A, used where two rules meet */
+  .checker {
+    @apply block size-[10px];
+    background: conic-gradient(var(--color-sail) 0 25%, transparent 0 50%, var(--color-sail) 0 75%, transparent 0);
+  }
+
+  /* Bullets: small red squares */
+  .bullets > li {
+    @apply relative pl-5;
+  }
+  .bullets > li + li {
+    @apply mt-2.5;
+  }
+  .bullets > li::before {
+    content: "";
+    @apply absolute top-[0.62em] left-0 size-[6px] bg-sail;
+  }
+
+  .tag {
+    @apply inline-block border border-ink px-2 py-[3px] text-[11.5px] leading-none font-semibold tracking-[0.1em] uppercase;
+  }
+
+  /* A small red square with a ring that pulses outwards (e.g. "volunteers wanted") */
+  .pulse-dot {
+    @apply relative inline-block size-2 shrink-0 bg-sail;
+  }
+  .pulse-dot::after {
+    content: "";
+    @apply absolute inset-0 bg-sail;
+    animation: ping 2.2s var(--ease-out-soft) infinite;
+  }
+
+  /* Slab: the red line at the top of a block draws in, then grows on hover */
+  .slab-line {
+    @apply block h-[2px] w-10 origin-left bg-sail;
+    transition:
+      transform 1.1s var(--ease-draw),
+      width 0.6s var(--ease-out-soft);
+  }
+  .group:hover .slab-line {
+    @apply w-full;
+  }
+
+  /* Hover fill that slides in from the left behind a row */
+  .row-fill {
+    @apply relative isolate;
+  }
+  .row-fill::before {
+    content: "";
+    @apply absolute inset-y-0 -right-4 -left-4 -z-10 origin-left scale-x-0 bg-mist transition-transform duration-500;
+    transition-timing-function: var(--ease-out-soft);
+  }
+  .row-fill:hover::before {
+    @apply scale-x-100;
+  }
+
+  /* FAQ answers open smoothly where the browser supports it */
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.4s var(--ease-out-soft),
+      content-visibility 0.4s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+
+  /* ---------- Load animations (run when a page opens) ---------- */
+
+  .page-in {
+    animation: page-in 0.6s var(--ease-out-soft) backwards;
+  }
+
+  /* Headline words rise out of a mask, one after the other (set --i on each word) */
+  .rise-word {
+    @apply inline-block overflow-hidden align-top;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .rise-word > span {
+    @apply inline-block;
+    animation: rise 1s var(--ease-out-soft) both;
+    animation-delay: calc(120ms + var(--i, 0) * 55ms);
+  }
+
+  .fade-in {
+    animation: fade-up 0.9s var(--ease-out-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .draw-in-x {
+    transform-origin: left center;
+    animation: draw-x 1.2s var(--ease-draw) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .draw-in-y {
+    transform-origin: center top;
+    animation: draw-y 1.2s var(--ease-draw) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .pop-in {
+    animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .wipe-in {
+    animation: wipe-up 1.1s var(--ease-out-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* A small red square travelling along the hero crossbar */
+  .signal {
+    @apply absolute top-1/2 size-[6px] -translate-y-1/2 bg-sail;
+    animation: signal 7s var(--ease-draw) infinite;
+    animation-delay: var(--delay, 2.8s);
+  }
+
+  /* ---------- Scroll animations ----------
+     Motion.tsx adds .motion to <html> once the page is interactive, and .is-in to
+     [data-reveal] / [data-inview] elements as they enter the viewport. Without
+     JavaScript (or with reduced motion) everything is simply visible. */
+
+  .motion [data-reveal] {
+    transition:
+      opacity 0.9s var(--ease-out-soft),
+      transform 0.9s var(--ease-out-soft);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .motion [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .draw-x {
+    transform-origin: left center;
+    transition: transform 1.3s var(--ease-draw);
+    transition-delay: var(--delay, 0ms);
+  }
+  .pop {
+    transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+  .motion :is([data-reveal], [data-inview]):not(.is-in) :is(.draw-x, .slab-line) {
+    transform: scaleX(0);
+  }
+  .motion :is([data-reveal], [data-inview]):not(.is-in) .pop {
+    transform: scale(0);
+  }
+
+  /* A red rule from the left edge of the window to just past the start of the content */
+  .lead-in {
+    width: calc(max(1.25rem, (100% - 1200px) / 2 + 1.25rem) + 72px);
+  }
+  @media (min-width: 640px) {
+    .lead-in {
+      width: calc(max(2rem, (100% - 1200px) / 2 + 2rem) + 72px);
+    }
+  }
+
+  /* ---------- Hero: the sketch of the Rolex Learning Center (HeroSketch.tsx) ---------- */
+
+  /* Each stroke draws itself (set pathLength="1" on the path) */
+  .sk {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: stroke-in var(--dur, 1.2s) var(--ease-draw) var(--delay, 0ms) both;
+  }
+  .sk-fade {
+    animation: fade 0.8s ease var(--delay, 0ms) both;
+  }
+  .sk-target :is(circle, path) {
+    stroke-dasharray: 1;
+    animation: stroke-in 1.4s var(--ease-draw) 0.6s both;
+  }
+  /* A small red square running along the ground line */
+  .sk-signal {
+    opacity: 0;
+    animation: run-x 8s var(--ease-draw) 3.8s infinite;
+  }
+  /* A figure walking under the arches, from left to right */
+  .sk-walker {
+    opacity: 0;
+    animation: walk 30s linear 4.2s infinite;
+  }
+
+  /* ---------- Logo marquee ---------- */
+
+  /* Partner logos: grey until hovered. In the dark theme they turn light, and keep their hue on hover. */
+  .logo-mono {
+    filter: grayscale(1);
+    opacity: 0.55;
+    transition:
+      filter 0.3s,
+      opacity 0.3s;
+  }
+  .group:hover .logo-mono {
+    filter: none;
+    opacity: 1;
+  }
+  [data-theme="dark"] .logo-mono {
+    filter: grayscale(1) invert(1);
+    mix-blend-mode: screen; /* drops the white box of the one JPEG logo */
+    opacity: 0.6;
+  }
+  [data-theme="dark"] .group:hover .logo-mono {
+    filter: invert(1) hue-rotate(180deg);
+    opacity: 1;
+  }
+
+  .marquee {
+    @apply overflow-hidden;
+    mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  }
+  .marquee-track {
+    @apply flex w-max;
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+    .marquee-track {
+      animation: none !important;
+      @apply w-auto flex-wrap justify-center gap-y-6;
+    }
+    .marquee-track > [aria-hidden="true"] {
+      display: none !important;
+    }
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(14px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes ping {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+@keyframes signal {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  55% {
+    left: calc(100% - 6px);
+    opacity: 1;
+  }
+  62%,
+  100% {
+    left: calc(100% - 6px);
+    opacity: 0;
+  }
+}
+@keyframes stroke-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes run-x {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  6%,
+  58% {
+    opacity: 1;
+  }
+  64%,
+  100% {
+    transform: translateX(600px);
+    opacity: 0;
+  }
+}
+@keyframes walk {
+  0% {
+    transform: translateX(-120px);
+    opacity: 0;
+  }
+  4%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(300px);
+    opacity: 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

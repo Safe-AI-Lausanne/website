@@ -1,0 +1,241 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- Luma responses are untyped JSON */
+// Fetch Safe AI Lausanne events from Luma at build time. Zero dependencies.
+// Runs as-is on Node >= 22.18 (native fetch + TypeScript type stripping).
+//
+// Sources, in order:
+//   1. api.luma.com JSON (undocumented endpoints used by luma.com itself): rich data
+//      (cover image, geo, slug). Also merges events the SAIL account co-hosts on
+//      other calendars (e.g. EA Lausanne).
+//   2. iCal feed (the "Subscribe" link Luma shows on the calendar page): standard
+//      RFC 5545, fewer fields (no cover image), used if (1) fails or changes shape.
+
+export const SAIL_CALENDAR_ID = "cal-UkfZ6ju1mKE7Qic"; // luma.com/safe-ai-lausanne
+export const SAIL_HOST_USER_ID = "usr-Caxtg5becqS1UJh"; // luma.com/user/safeai_lausanne
+export const SAIL_CALENDAR_URL = "https://luma.com/safe-ai-lausanne";
+
+const API = "https://api.luma.com";
+const UA = "SAIL-website-build (+https://lausanne.aisafety.ch)";
+
+export type SailEvent = {
+  id: string; // evt-...
+  name: string;
+  startAt: string; // ISO 8601, UTC
+  endAt: string | null;
+  timezone: string; // IANA, e.g. Europe/Zurich
+  url: string; // https://luma.com/<slug>
+  coverUrl: string | null;
+  location: string | null;
+  description: string | null; // plain text
+  calendarId: string | null; // owning calendar (SAIL or e.g. EA Lausanne)
+};
+
+export type EventsFile = {
+  source: "luma-json" | "luma-ics";
+  fetchedAt: string;
+  events: SailEvent[]; // sorted by startAt ascending
+};
+
+async function getJson(path: string, params: Record<string, string>): Promise<any> {
+  const url = new URL(path, API);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  const res = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" } });
+  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+  return res.json();
+}
+
+// Luma filters out private (unlisted) events after paging, so a page can be short
+// while has_more is still true. Always follow next_cursor until has_more is false.
+async function getAllPages(path: string, params: Record<string, string>): Promise<any[]> {
+  const out: any[] = [];
+  let cursor: string | undefined;
+  for (let i = 0; i < 50; i++) {
+    const page = await getJson(path, {
+      ...params,
+      pagination_limit: "50",
+      ...(cursor ? { pagination_cursor: cursor } : {}),
+    });
+    if (!Array.isArray(page?.entries)) throw new Error(`Unexpected response shape from ${path}`);
+    out.push(...page.entries);
+    if (!page.has_more || !page.next_cursor) break;
+    cursor = page.next_cursor;
+  }
+  return out;
+}
+
+function proseMirrorToText(node: any): string {
+  if (!node) return "";
+  if (node.type === "text") return node.text ?? "";
+  if (node.type === "hard_break") return "\n";
+  const inner = (node.content ?? []).map(proseMirrorToText).join("");
+  if (node.type === "list_item") return `- ${inner.trim()}\n`;
+  if (["paragraph", "heading", "bullet_list", "ordered_list", "blockquote"].includes(node.type)) {
+    return `${inner.trim()}\n\n`;
+  }
+  return inner;
+}
+
+function formatGeo(geo: any): string | null {
+  if (!geo) return null;
+  const parts = [geo.address, geo.description].filter(Boolean);
+  return parts.length ? parts.join(", ") : (geo.full_address ?? null);
+}
+
+function fromJsonEntry(entry: any): SailEvent | null {
+  const e = entry?.event;
+  if (!e?.api_id || !e?.name || !e?.start_at || !e?.url) return null;
+  if (e.visibility && e.visibility !== "public") return null;
+  return {
+    id: e.api_id,
+    name: e.name,
+    startAt: e.start_at,
+    endAt: e.end_at ?? null,
+    timezone: e.timezone ?? "Europe/Zurich",
+    url: `https://luma.com/${e.url}`,
+    coverUrl: e.cover_url ?? null,
+    location: formatGeo(e.geo_address_info),
+    description: null,
+    calendarId: e.calendar_api_id ?? null,
+  };
+}
+
+export async function fetchFromJson(opts: { descriptions?: boolean } = {}): Promise<SailEvent[]> {
+  const lists = await Promise.all([
+    getAllPages("/calendar/get-items", { calendar_api_id: SAIL_CALENDAR_ID, period: "future" }),
+    getAllPages("/calendar/get-items", { calendar_api_id: SAIL_CALENDAR_ID, period: "past" }),
+    // Events where the SAIL account is a (co-)host, even on another calendar.
+    getAllPages("/user/profile/events-hosting", { user_api_id: SAIL_HOST_USER_ID, period: "future" }),
+    getAllPages("/user/profile/events-hosting", { user_api_id: SAIL_HOST_USER_ID, period: "past" }),
+  ]);
+  const byId = new Map<string, SailEvent>();
+  for (const entry of lists.flat()) {
+    const ev = fromJsonEntry(entry);
+    if (ev && !byId.has(ev.id)) byId.set(ev.id, ev);
+  }
+  if (opts.descriptions) {
+    // One request per event; fine for a few dozen events.
+    for (const ev of byId.values()) {
+      try {
+        const full = await getJson("/event/get", { event_api_id: ev.id });
+        const text = proseMirrorToText(full?.description_mirror).trim();
+        ev.description = text || null;
+      } catch {
+        /* keep description null */
+      }
+    }
+  }
+  return [...byId.values()];
+}
+
+// ---------- iCal fallback ----------
+
+function icsUnescape(v: string): string {
+  return v.replace(/\\n/gi, "\n").replace(/\\([,;\\])/g, "$1");
+}
+
+function icsDate(v: string): string {
+  // 20250702T163000Z -> 2025-07-02T16:30:00.000Z (Luma emits UTC)
+  const m = v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?$/);
+  if (!m) return new Date(v).toISOString();
+  const [, y, mo, d, h = "00", mi = "00", s = "00"] = m;
+  return new Date(`${y}-${mo}-${d}T${h}:${mi}:${s}Z`).toISOString();
+}
+
+export function parseIcs(text: string): SailEvent[] {
+  const lines = text
+    .replace(/\r\n[ \t]/g, "")
+    .replace(/\n[ \t]/g, "")
+    .split(/\r?\n/);
+  const events: SailEvent[] = [];
+  let cur: Record<string, string> | null = null;
+  for (const line of lines) {
+    if (line === "BEGIN:VEVENT") {
+      cur = {};
+      continue;
+    }
+    if (line === "END:VEVENT" && cur) {
+      const desc = icsUnescape(cur.DESCRIPTION ?? "");
+      const url = desc.match(/https:\/\/(?:luma\.com|lu\.ma)\/[A-Za-z0-9_-]+/)?.[0];
+      const id = (cur.UID ?? "").split("@")[0];
+      if (id && cur.SUMMARY && cur.DTSTART && url) {
+        events.push({
+          id,
+          name: icsUnescape(cur.SUMMARY),
+          startAt: icsDate(cur.DTSTART),
+          endAt: cur.DTEND ? icsDate(cur.DTEND) : null,
+          timezone: "Europe/Zurich",
+          url: url.replace("https://lu.ma/", "https://luma.com/"),
+          coverUrl: null,
+          location: cur.LOCATION ? icsUnescape(cur.LOCATION) : null,
+          description: null,
+          calendarId: SAIL_CALENDAR_ID,
+        });
+      }
+      cur = null;
+      continue;
+    }
+    if (!cur) continue;
+    const idx = line.indexOf(":");
+    if (idx < 0) continue;
+    const name = line.slice(0, idx).split(";")[0].toUpperCase();
+    cur[name] = line.slice(idx + 1);
+  }
+  return events;
+}
+
+export async function fetchFromIcs(): Promise<SailEvent[]> {
+  const url = `${API}/ics/get?entity=calendar&id=${SAIL_CALENDAR_ID}`;
+  const res = await fetch(url, { headers: { "user-agent": UA } });
+  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+  const text = await res.text();
+  if (!text.startsWith("BEGIN:VCALENDAR")) throw new Error("ICS feed did not return a calendar");
+  return parseIcs(text);
+}
+
+// ---------- public API ----------
+
+export async function fetchSailEvents(
+  opts: { descriptions?: boolean; force?: "json" | "ics" } = {},
+): Promise<EventsFile> {
+  const sort = (a: SailEvent, b: SailEvent) => a.startAt.localeCompare(b.startAt);
+  if (opts.force !== "ics") {
+    try {
+      const events = await fetchFromJson(opts);
+      return { source: "luma-json", fetchedAt: new Date().toISOString(), events: events.sort(sort) };
+    } catch (err) {
+      if (opts.force === "json") throw err;
+      console.warn(`[luma] JSON endpoints failed, falling back to iCal: ${(err as Error).message}`);
+    }
+  }
+  const events = await fetchFromIcs();
+  return { source: "luma-ics", fetchedAt: new Date().toISOString(), events: events.sort(sort) };
+}
+
+/** Split at render/build time; an event counts as upcoming until it has ended. */
+export function splitEvents(events: SailEvent[], now = new Date()) {
+  const t = now.getTime();
+  const ends = (e: SailEvent) => new Date(e.endAt ?? e.startAt).getTime();
+  return {
+    upcoming: events.filter((e) => ends(e) >= t),
+    past: events.filter((e) => ends(e) < t).reverse(), // newest first
+  };
+}
+
+/** Always format in the event's timezone: CI runners are in UTC. */
+export function formatWhen(e: SailEvent, locale = "en-GB"): string {
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: e.timezone,
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(e.startAt));
+}
+
+/** Resized cover via Luma's image CDN (Cloudflare image resizing). */
+export function coverAt(url: string | null, width: number): string | null {
+  if (!url?.startsWith("https://images.lumacdn.com/")) return url;
+  const path = url.replace("https://images.lumacdn.com/", "");
+  return `https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,quality=75,width=${width}/${path}`;
+}

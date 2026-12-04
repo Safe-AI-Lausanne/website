@@ -1,0 +1,714 @@
+import Link from "next/link";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
+import type { Partner } from "@/content/people";
+import { sailMembers } from "@/content/projects";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import HeroModel from "./HeroModel";
+import JsonLd from "./JsonLd";
+
+/** Inline CSS custom properties, e.g. vars({ "--d": 2 }) for a reveal delay. */
+const vars = (v: Record<string, string | number>) => v as CSSProperties;
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/* ---------- Links and buttons ---------- */
+
+export const isExternal = (href: string) => /^(https?:|mailto:|webcal:)/.test(href);
+
+/** Internal links use Next's Link; external ones open in a new tab (mailto/webcal don't). */
+export function SmartLink({
+  href,
+  className,
+  children,
+  ...rest
+}: { href: string; className?: string; children: ReactNode } & Omit<
+  React.AnchorHTMLAttributes<HTMLAnchorElement>,
+  "href"
+>) {
+  if (isExternal(href)) {
+    const newTab = href.startsWith("http");
+    return (
+      <a
+        href={href}
+        className={className}
+        {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...rest}
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className} {...rest}>
+      {children}
+    </Link>
+  );
+}
+
+/** → for internal links, ↗ for links that leave the site. */
+export function Arrow({ href }: { href: string }) {
+  return (
+    <span aria-hidden="true" className="arrow">
+      {href.startsWith("http") ? "↗" : "→"}
+    </span>
+  );
+}
+
+/**
+ * Buttons: `primary` (red, one per screen), `outline` (fills with ink on hover),
+ * or `text` (a text link with a red arrow).
+ */
+export function Button({
+  href,
+  children,
+  variant = "primary",
+  size = "md",
+  className = "",
+}: {
+  href: string;
+  children: ReactNode;
+  variant?: "primary" | "outline" | "text";
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  if (variant === "text") {
+    return (
+      <SmartLink href={href} className={`text-action ${className}`}>
+        {children} <Arrow href={href} />
+      </SmartLink>
+    );
+  }
+  return (
+    <SmartLink href={href} className={`btn btn-${variant} ${size === "sm" ? "btn-sm" : ""} ${className}`}>
+      {children} <Arrow href={href} />
+    </SmartLink>
+  );
+}
+
+/** The checkered mark from the logo's A. Use it where rules meet. */
+export function Checker({ className = "", style }: { className?: string; style?: CSSProperties }) {
+  return <span aria-hidden="true" className={`checker ${className}`} style={style} />;
+}
+
+export function Tag({ children }: { children: ReactNode }) {
+  return <span className="tag">{children}</span>;
+}
+
+/** A headline whose words rise into place one after the other when the page opens. */
+function RiseWords({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((w, i) => (
+        <Fragment key={i}>
+          <span className="rise-word">
+            <span style={vars({ "--i": i })}>{w}</span>
+          </span>
+          {i < words.length - 1 && " "}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+/** Delay (ms) for what follows a RiseWords headline. */
+const afterWords = (text: string, extra = 0) => `${260 + text.split(" ").length * 55 + extra}ms`;
+
+/* ---------- Page structure ---------- */
+
+/** Text page header: breadcrumb, a big headline that rises in, and a rule that draws across. */
+export function PageHeader({
+  crumb,
+  path,
+  title,
+  lead,
+  actions,
+}: {
+  /** Page name shown in the breadcrumb */
+  crumb: string;
+  /** The page's address, e.g. "/events": also describes the breadcrumb to search engines */
+  path?: string;
+  title: string;
+  lead?: ReactNode;
+  actions?: ReactNode;
+}) {
+  return (
+    <header className="relative">
+      {path && <JsonLd data={breadcrumbJsonLd(crumb, path)} />}
+      <div className="wrap pt-7 pb-16 sm:pb-20 lg:pb-24">
+        <nav aria-label="Breadcrumb" className="fade-in text-[13px] text-ink-2">
+          <ol className="flex items-center gap-2">
+            <li>
+              <Link href="/" className="transition-colors hover:text-sail-ink">
+                SAIL
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-ink">
+              {crumb}
+            </li>
+          </ol>
+        </nav>
+        <h1 className="mt-14 max-w-5xl sm:mt-20">
+          <RiseWords text={title} />
+        </h1>
+        {lead && (
+          <p className="lead fade-in mt-7 max-w-2xl" style={vars({ "--delay": afterWords(title) })}>
+            {lead}
+          </p>
+        )}
+        {actions && (
+          <div
+            className="fade-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-4"
+            style={vars({ "--delay": afterWords(title, 150) })}
+          >
+            {actions}
+          </div>
+        )}
+      </div>
+      <div aria-hidden="true" className="relative h-px">
+        <span className="draw-in-x absolute inset-0 bg-rule" style={vars({ "--delay": "250ms" })} />
+        <span className="draw-in-x lead-in absolute -top-px left-0 h-[3px] bg-sail" />
+      </div>
+    </header>
+  );
+}
+
+/** Home hero: an optional notice, a headline that rises in, the lead and actions, and the 3D model of the Rolex Learning Center. */
+export function HomeHero({
+  title,
+  lead,
+  actions,
+  notice,
+}: {
+  title: string;
+  lead: ReactNode;
+  actions?: ReactNode;
+  /** A short line above the headline, e.g. a call for volunteers */
+  notice?: ReactNode;
+}) {
+  return (
+    <section className="overflow-x-clip">
+      <div className="wrap lg:grid lg:min-h-[min(680px,calc(100svh-72px-110px))] lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:gap-x-14">
+        <div className="pt-12 pb-14 sm:pt-16 sm:pb-20 lg:self-center lg:py-24">
+          {notice && <div className="fade-in mb-8 sm:mb-10">{notice}</div>}
+          <h1 className="text-[clamp(40px,5vw,68px)] leading-[1.02]">
+            <RiseWords text={title} />
+          </h1>
+          <p className="lead fade-in mt-7 max-w-xl" style={vars({ "--delay": afterWords(title) })}>
+            {lead}
+          </p>
+          {actions && (
+            <div
+              className="fade-in mt-10 flex flex-wrap items-center gap-3"
+              style={vars({ "--delay": afterWords(title, 150) })}
+            >
+              {actions}
+            </div>
+          )}
+        </div>
+        <HeroModel />
+      </div>
+    </section>
+  );
+}
+
+/** A small linked notice with a pulsing red dot, e.g. above the home headline. */
+export function Notice({ href, children, action }: { href: string; children: ReactNode; action: string }) {
+  return (
+    <SmartLink
+      href={href}
+      className="group inline-flex max-w-full items-center gap-3 border border-rule bg-paper py-2 pr-3.5 pl-3 text-[14px] leading-snug transition-colors duration-300 hover:border-ink"
+    >
+      <span className="pulse-dot" aria-hidden="true" />
+      <span className="font-medium">{children}</span>
+      <span className="shrink-0 font-semibold whitespace-nowrap text-sail-ink">
+        {action}{" "}
+        <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">
+          {href.startsWith("http") ? "↗" : "→"}
+        </span>
+      </span>
+    </SmartLink>
+  );
+}
+
+/** The rule that opens a section: it draws in from the left, with the checkered mark and a red lead. */
+export function SectionRule({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`relative pt-5 ${className}`}>
+      <div data-inview aria-hidden="true" className="absolute inset-x-0 top-0">
+        <span className="draw-x absolute inset-x-0 top-0 h-px bg-ink" style={vars({ "--delay": "120ms" })} />
+        <span className="draw-x absolute -top-px left-[14px] h-[3px] w-12 bg-sail" />
+        <Checker className="pop absolute -top-[5px] left-0" />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Standard section: a rule with a numbered label ("01 Events"), then an optional
+ * heading and lead (with an `aside` on the right on wide screens), then the content.
+ */
+export function Section({
+  id,
+  index,
+  label,
+  title,
+  lead,
+  aside,
+  children,
+  className = "",
+}: {
+  id?: string;
+  /** Section number shown in red before the label */
+  index?: number;
+  label: string;
+  title?: string;
+  lead?: ReactNode;
+  aside?: ReactNode;
+  children?: ReactNode;
+  className?: string;
+}) {
+  const hasHead = !!(title || lead || aside);
+  // Without a title the label is the section's heading (an h2 that looks like the label)
+  const Label = title ? "p" : "h2";
+  return (
+    <section id={id} className={`py-14 lg:py-20 ${className}`}>
+      <div className="wrap">
+        <SectionRule>
+          <Label className={title ? "label" : "label font-sans leading-[1.6]"} data-reveal>
+            {index !== undefined && <span className="mr-2 text-sail-ink tabular-nums">{pad(index)}</span>}
+            {label}
+          </Label>
+        </SectionRule>
+        {hasHead && (
+          <div className="mt-8 grid gap-x-6 gap-y-7 lg:mt-10 lg:grid-cols-12 lg:items-end">
+            {(title || lead) && (
+              <div className="lg:col-span-8">
+                {title && (
+                  <h2 data-reveal className="max-w-3xl">
+                    {title}
+                  </h2>
+                )}
+                {lead && (
+                  <p data-reveal style={vars({ "--d": 1 })} className={`lead max-w-2xl ${title ? "mt-5" : ""}`}>
+                    {lead}
+                  </p>
+                )}
+              </div>
+            )}
+            {aside && (
+              <div data-reveal style={vars({ "--d": 2 })} className="lg:col-span-4 lg:justify-self-end">
+                {aside}
+              </div>
+            )}
+          </div>
+        )}
+        {children && <div className={hasHead ? "mt-12 lg:mt-14" : "mt-8 lg:mt-10"}>{children}</div>}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Partners ---------- */
+
+/** width/height for an image shown `height` px tall, so its space is kept before it loads. */
+const imgSize = (height: number, ratio?: number) => (ratio ? { width: Math.round(height * ratio), height } : {});
+
+/**
+ * Funders and partners as a slowly sliding band of logos (grey until hovered),
+ * separated by the checkered mark. It pauses on hover and stands still for reduced motion.
+ */
+export function LogoMarquee({
+  items,
+  label = "Funded by and working with",
+  className = "",
+}: {
+  items: Partner[];
+  label?: string;
+  className?: string;
+}) {
+  const group = (copy: boolean) => (
+    <ul className="flex shrink-0 items-center" aria-hidden={copy || undefined} aria-label={copy ? undefined : label}>
+      {items.map((p) => (
+        <li key={p.name} className="flex shrink-0 items-center">
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={copy ? -1 : undefined}
+            title={p.name}
+            className="group flex h-16 items-center gap-3 px-9 text-ink-2 transition-colors duration-300 hover:text-ink sm:px-12"
+          >
+            {p.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element -- static export
+              <img
+                src={p.logo}
+                alt={p.name}
+                {...imgSize(p.logoHeight ?? 28, p.ratio)}
+                loading="lazy"
+                decoding="async"
+                style={{ height: p.logoHeight ?? 28 }}
+                className="logo-mono w-auto max-w-none"
+              />
+            ) : (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                <img
+                  src={p.mark}
+                  alt=""
+                  {...imgSize(28, p.ratio)}
+                  loading="lazy"
+                  decoding="async"
+                  className="logo-mono h-7 w-auto max-w-none"
+                />
+                <span
+                  className={`whitespace-nowrap ${
+                    p.serif
+                      ? "font-serif text-[23px] tracking-[-0.01em]"
+                      : "font-display text-[19px] font-semibold tracking-[-0.015em]"
+                  }`}
+                >
+                  {p.label ?? p.name}
+                  {p.labelLight && <span className="font-normal"> {p.labelLight}</span>}
+                </span>
+              </>
+            )}
+          </a>
+          <Checker className="shrink-0" />
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <section aria-label={label} className={`border-y border-rule ${className}`}>
+      <div className="wrap flex flex-col gap-3 py-7 lg:flex-row lg:items-center lg:gap-10 lg:py-6">
+        <p className="label shrink-0 lg:w-[150px]">{label}</p>
+        <div className="marquee -mx-5 min-w-0 flex-1 bg-paper sm:-mx-8 lg:mx-0">
+          <div className="marquee-track">
+            {group(false)}
+            {group(true)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Lists ---------- */
+
+type RowItem = { title: string; text?: ReactNode; href?: string; meta?: ReactNode };
+
+/** Rows with a red number, a title, a line of text and an arrow. Rows with `href` are links. */
+export function RowList({ items, numbered = true }: { items: RowItem[]; numbered?: boolean }) {
+  return (
+    <ol className="border-t border-rule">
+      {items.map((item, i) => {
+        const inner = (
+          <>
+            {numbered && (
+              <span className="pt-[3px] text-[15px] font-semibold text-sail-ink tabular-nums">{pad(i + 1)}</span>
+            )}
+            <span>
+              <span className="block font-display text-[22px] leading-tight font-semibold tracking-[-0.012em] transition-colors duration-300 group-hover:text-sail-ink">
+                {item.title}
+              </span>
+              {item.text && <span className="mt-1.5 block text-ink-2">{item.text}</span>}
+            </span>
+            <span className="flex items-start gap-4 pt-[3px] text-[14px] text-ink-2">
+              {item.meta}
+              {item.href && (
+                <span
+                  aria-hidden="true"
+                  className="text-[18px] leading-none text-ink transition duration-300 group-hover:translate-x-1 group-hover:text-sail-ink"
+                >
+                  {item.href.startsWith("http") ? "↗" : "→"}
+                </span>
+              )}
+            </span>
+          </>
+        );
+        const cls = `group grid gap-x-5 py-6 ${
+          numbered ? "grid-cols-[2rem_minmax(0,1fr)_auto]" : "grid-cols-[minmax(0,1fr)_auto]"
+        }`;
+        return (
+          <li key={item.title} className="border-b border-rule" data-reveal style={vars({ "--d": i })}>
+            {item.href ? (
+              <SmartLink href={item.href} className={`${cls} row-fill`}>
+                {inner}
+              </SmartLink>
+            ) : (
+              <div className={cls}>{inner}</div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/**
+ * Blocks in a ruled grid (2–4 columns). Each opens with a short red line that draws in
+ * and runs across the block on hover. Blocks with `href` are links.
+ */
+export function Blocks({
+  items,
+  cols = 3,
+  numbered = false,
+}: {
+  items: { title: string; text: ReactNode; href?: string; action?: string }[];
+  cols?: 2 | 3 | 4;
+  numbered?: boolean;
+}) {
+  const colClass = cols === 4 ? "lg:grid-cols-4" : cols === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3";
+  return (
+    <div className={`grid border-t border-l border-rule sm:grid-cols-2 ${colClass}`}>
+      {items.map((b, i) => {
+        const inner = (
+          <>
+            <span aria-hidden="true" className="slab-line" />
+            {numbered && (
+              <span className="mt-6 block text-[14px] font-semibold text-sail-ink tabular-nums">{pad(i + 1)}</span>
+            )}
+            <h3 className={`${numbered ? "mt-2" : "mt-6"} text-[20px] transition-colors duration-300`}>{b.title}</h3>
+            <div className="mt-2.5 text-[16px] text-ink-2">{b.text}</div>
+            {b.href && (
+              <span className="mt-auto pt-7">
+                <span className="text-action">
+                  {b.action ?? "More"} <Arrow href={b.href} />
+                </span>
+              </span>
+            )}
+          </>
+        );
+        const cls = "group relative flex flex-col border-r border-b border-rule bg-paper p-6 sm:p-7";
+        return b.href ? (
+          <SmartLink
+            key={b.title}
+            href={b.href}
+            className={`${cls} transition-colors duration-300 hover:bg-mist`}
+            data-reveal
+            style={vars({ "--d": i })}
+          >
+            {inner}
+          </SmartLink>
+        ) : (
+          <div key={b.title} className={cls} data-reveal style={vars({ "--d": i })}>
+            {inner}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function NumberedSteps({ steps }: { steps: { title: string; text: ReactNode }[] }) {
+  return (
+    <ol className="space-y-8">
+      {steps.map((s, i) => (
+        <li
+          key={s.title}
+          className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-5"
+          data-reveal
+          style={vars({ "--d": i })}
+        >
+          <span className="pt-[2px] text-[15px] font-semibold text-sail-ink tabular-nums">{pad(i + 1)}</span>
+          <div>
+            <h3 className="text-[19px]">{s.title}</h3>
+            <p className="mt-1.5 text-ink-2">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function BulletList({ items }: { items: ReactNode[] }) {
+  return (
+    <ul className="bullets">
+      {items.map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+export function ResourceList({
+  items,
+  numbered = false,
+}: {
+  items: { title: string; source: string; url: string; note: string }[];
+  numbered?: boolean;
+}) {
+  return (
+    <RowList
+      numbered={numbered}
+      items={items.map((r) => ({
+        title: r.title,
+        href: r.url,
+        text: (
+          <>
+            {r.note} <span className="text-[14px] whitespace-nowrap">· {r.source}</span>
+          </>
+        ),
+      }))}
+    />
+  );
+}
+
+export function InfoRows({ rows }: { rows: { label: string; value: ReactNode }[] }) {
+  return (
+    <dl className="border-t border-rule">
+      {rows.map((row, i) => (
+        <div
+          key={row.label}
+          className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6"
+          data-reveal
+          style={vars({ "--d": i })}
+        >
+          <dt className="label sm:pt-[4px]">{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
+  return (
+    <div className="border-t border-rule">
+      {items.map((item, i) => (
+        <details key={item.q} className="group border-b border-rule" data-reveal style={vars({ "--d": i })}>
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-display text-[19px] font-semibold transition-colors hover:text-sail-ink [&::-webkit-details-marker]:hidden">
+            {item.q}
+            <span
+              aria-hidden="true"
+              className="mt-[2px] text-[22px] leading-none font-normal text-sail-ink transition-transform duration-300 group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <div className="max-w-2xl pb-6 text-ink-2">{item.a}</div>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+/** A short note with a red rule on the left. */
+export function NoteBox({ children }: { children: ReactNode }) {
+  return (
+    <div className="border-l-2 border-sail py-1 pl-5 text-[16px] text-ink-2" data-reveal>
+      {children}
+    </div>
+  );
+}
+
+/* ---------- People and projects ---------- */
+
+export function PersonCard({
+  name,
+  role,
+  bio,
+  photo,
+  linkedin,
+}: {
+  name: string;
+  role: string;
+  bio?: string;
+  photo?: string;
+  linkedin?: string;
+}) {
+  const initials = name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2);
+  return (
+    <div className="border-t border-ink pt-4" data-reveal>
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- static export
+        <img src={photo} alt="" className="aspect-square w-full object-cover grayscale" />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex aspect-square w-full items-center justify-center bg-mist font-display text-[40px] text-ink-2"
+        >
+          {initials}
+        </div>
+      )}
+      <h3 className="mt-4 text-[19px]">{name}</h3>
+      <p className="text-[15px] text-ink-2">{role}</p>
+      {bio && <p className="mt-2 text-[15px]">{bio}</p>}
+      {linkedin && (
+        <a href={linkedin} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-block text-[15px]">
+          LinkedIn
+        </a>
+      )}
+    </div>
+  );
+}
+
+export function ProjectRow({
+  title,
+  authors,
+  summary,
+  term,
+  highlight,
+  paperUrl,
+  codeUrl,
+  showTerm = true,
+}: {
+  title: string;
+  authors: string[];
+  summary: string;
+  term: string;
+  highlight?: string;
+  paperUrl?: string;
+  codeUrl?: string;
+  /** Hide the year label when the list is already grouped by year */
+  showTerm?: boolean;
+}) {
+  return (
+    <article
+      className="grid gap-x-6 gap-y-3 border-b border-rule py-9 md:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]"
+      data-reveal
+    >
+      <div>
+        {showTerm && <p className="label mb-2">{term}</p>}
+        <h3 className="text-[24px]">{title}</h3>
+        {highlight && (
+          <p className="mt-3">
+            <Tag>{highlight}</Tag>
+          </p>
+        )}
+      </div>
+      <div>
+        <p>{summary}</p>
+        <p className="mt-3 text-[15px] text-ink-2">
+          {authors.map((name, i) => (
+            <span key={name}>
+              {sailMembers.includes(name) ? <strong className="font-semibold text-ink">{name}</strong> : name}
+              {i < authors.length - 1 && ", "}
+            </span>
+          ))}
+        </p>
+        {(paperUrl || codeUrl) && (
+          <p className="mt-4 flex gap-6">
+            {paperUrl && (
+              <Button href={paperUrl} variant="text">
+                Paper
+              </Button>
+            )}
+            {codeUrl && (
+              <Button href={codeUrl} variant="text">
+                Code
+              </Button>
+            )}
+          </p>
+        )}
+      </div>
+    </article>
+  );
+}

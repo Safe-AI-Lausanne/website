@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { Button, PageHeader, ResourceList, Section } from "@/components/blocks";
+import { resourceGroups } from "@/content/resources";
+import { site } from "@/content/site";
+
+const path = "/resources";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Where to start with AI safety",
+  description:
+    "Where to start with AI safety: introductory reading, courses, programmes and communities that members of Safe AI Lausanne found most useful.",
+  path,
+});
+
+export default function ResourcesPage() {
+  return (
+    <>
+      <PageHeader
+        crumb="Resources"
+        path={path}
+        title="Where to start with AI safety."
+        lead="A short, opinionated list of the reading, courses and communities our members found most useful."
+      />
+      {resourceGroups.map((group, i) => (
+        <Section key={group.title} index={i + 1} label={group.title} lead={group.intro}>
+          <ResourceList items={group.items} numbered={group.numbered} />
+        </Section>
+      ))}
+      <Section
+        index={resourceGroups.length + 1}
+        label="Next step"
+        title="Talk it through with others."
+        lead="The reading group is the easiest way to go from reading about AI safety to discussing it."
+      >
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+          <Button href="/reading-group">See the reading group</Button>
+          <Button href={site.links.telegram} variant="text">
+            Ask on Telegram
+          </Button>
+        </div>
+      </Section>
+    </>
+  );
+}
