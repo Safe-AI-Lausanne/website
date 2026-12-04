@@ -21,9 +21,9 @@ const path = "/reading-group";
 const group = activities.find((a) => a.href === path)!;
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI safety reading group at EPFL",
+  title: "Reading group",
   description:
-    "SAIL's AI safety reading group meets every other Wednesday during the semester at EPFL in Lausanne to discuss recent papers on alignment, interpretability and safety.",
+    "Every other Wednesday during the semester, we read a recent AI safety paper and discuss it together at EPFL. Newcomers and experts welcome: reading the paper is the only preparation.",
   path,
 });
 

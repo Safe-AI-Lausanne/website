@@ -6,7 +6,7 @@ import Motion from "@/components/Motion";
 import { EventPopup } from "@/components/events";
 import { allEvents, builtAt } from "@/lib/events";
 import { site } from "@/content/site";
-import { homeTitle, openGraph, twitter } from "@/lib/seo";
+import { homeTitle, titleTemplate, openGraph, twitter } from "@/lib/seo";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   applicationName: site.name,
   title: {
     default: homeTitle,
-    template: `%s · ${site.name}`,
+    template: titleTemplate,
   },
   description: site.description,
   icons: { icon: "/logo.png", apple: "/logo.png" },

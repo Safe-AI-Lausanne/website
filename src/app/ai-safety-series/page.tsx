@@ -20,9 +20,9 @@ const path = "/ai-safety-series";
 const series = activities.find((a) => a.href === path)!;
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Safety Series: talks on AI safety in Lausanne",
+  title: "AI Safety Series",
   description:
-    "The AI Safety Series by SAIL: every two months, an expert in AI safety gives a talk in Lausanne, followed by questions and discussion. Open to everyone.",
+    "Talks by experts in AI safety, every two months in Lausanne, followed by questions and discussion. Open to everyone; each talk is announced on Luma.",
   path,
 });
 

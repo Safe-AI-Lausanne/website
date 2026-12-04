@@ -9,9 +9,9 @@ import { activities, rhythm } from "@/content/activities";
 const path = "/events";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI safety events at EPFL",
+  title: "Events",
   description:
-    "AI safety events in Lausanne: the SAIL reading group, the AI Safety Series of talks, and meetups. Register on Luma, or subscribe to the SAIL calendar.",
+    "Upcoming and past SAIL events in Lausanne: reading group sessions, AI Safety Series talks, meetups and hackathons. Register on Luma or subscribe to the calendar.",
   path,
 });
 

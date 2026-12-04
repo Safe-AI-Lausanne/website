@@ -8,9 +8,9 @@ import { faqs } from "@/content/faq";
 const path = "/contact";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Get involved in AI safety",
+  title: "Get involved",
   description:
-    "Join SAIL (Safe AI Lausanne): come to an event, join the reading group, start a research project, volunteer, or just say hello. No background in AI safety needed.",
+    "Ways to join SAIL: come to an event, join the reading group, start a research project or volunteer with us. No background in AI safety needed.",
   path,
 });
 

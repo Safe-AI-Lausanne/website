@@ -7,8 +7,12 @@ import { legal } from "@/content/legal";
 import type { Faq } from "@/content/faq";
 import type { Project } from "@/content/projects";
 
-/** Title of the home page, and the fallback for any page without its own. */
-export const homeTitle = `${site.shortName} (${site.name}) — AI safety in Lausanne`;
+/**
+ * Browser tabs show the page's name and the short name: "Events · SAIL" (the layout adds " · SAIL").
+ * This is the fallback for a page without a title of its own.
+ */
+export const homeTitle = `${site.shortName} · ${site.name}`;
+export const titleTemplate = `%s · ${site.shortName}`;
 
 /** Image shown when a link to the site is shared (public/og-image.png, made from the logo). */
 const previewImage = {
@@ -32,27 +36,28 @@ export const twitter: NonNullable<Metadata["twitter"]> = {
 };
 
 /**
- * Metadata for one page: its title (the layout adds " · Safe AI Lausanne"), description,
- * canonical URL and link previews. `path` is the page's address, e.g. "/events".
+ * Metadata for one page: its title, short, as in the menu ("Events": the tab reads "Events · SAIL"),
+ * its description (one or two sentences for search results and link previews), canonical URL and
+ * link previews. `path` is the page's address, e.g. "/events".
  */
 export function pageMetadata({
   title,
   description,
   path,
-  absoluteTitle = false,
+  shareTitle = `${title} · ${site.name}`,
 }: {
   title: string;
   description: string;
   path: string;
-  /** Use the title as is, without the site name after it */
-  absoluteTitle?: boolean;
+  /** Title of the link preview when the page is shared (default: "Events · Safe AI Lausanne") */
+  shareTitle?: string;
 }): Metadata {
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title,
     description,
     alternates: { canonical: path },
-    openGraph: { ...openGraph, title, description, url: path },
-    twitter: { ...twitter, title, description },
+    openGraph: { ...openGraph, title: shareTitle, description, url: path },
+    twitter: { ...twitter, title: shareTitle, description },
   };
 }
 

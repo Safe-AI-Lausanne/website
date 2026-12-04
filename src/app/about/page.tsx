@@ -7,9 +7,9 @@ import { partners, team } from "@/content/people";
 const path = "/about";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About SAIL",
+  title: "About",
   description:
-    "About SAIL (Safe AI Lausanne), an AI safety community in Lausanne: what we believe, how we work, our research areas, funders and partners.",
+    "Who we are: SAIL is an AI safety community in Lausanne. What we believe, how we work, our research areas, and who funds and supports us.",
   path,
 });
 

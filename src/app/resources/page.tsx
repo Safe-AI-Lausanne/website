@@ -7,9 +7,9 @@ import { site } from "@/content/site";
 const path = "/resources";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Where to start with AI safety",
+  title: "Resources",
   description:
-    "Where to start with AI safety: introductory reading, courses, programmes and communities that members of Safe AI Lausanne found most useful.",
+    "Where to start with AI safety: introductory reading, courses, programmes and communities recommended by SAIL members.",
   path,
 });
 

@@ -20,9 +20,9 @@ const path = "/meetups";
 const meetups = activities.find((a) => a.href === path)!;
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI safety meetups in Lausanne",
+  title: "Meetups",
   description:
-    "Informal SAIL meetups in Lausanne, with no agenda: meet other people who care about AI safety, talk about what you are reading or working on, and find people to work with.",
+    "Informal evenings with no agenda, every two months in Lausanne: meet other people who care about AI safety, whatever your background.",
   path,
 });
 

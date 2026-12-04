@@ -4,18 +4,22 @@ import JsonLd from "@/components/JsonLd";
 import { followLinks, SubscribeLinks } from "@/components/Luma";
 import { Blocks, Button, HomeHero, LogoMarquee, Notice, ProjectRow, Section } from "@/components/blocks";
 import { allEvents, builtAt } from "@/lib/events";
-import { homeJsonLd, homeTitle, pageMetadata } from "@/lib/seo";
+import { homeJsonLd, pageMetadata } from "@/lib/seo";
 import { site, volunteerCall } from "@/content/site";
 import { projects } from "@/content/projects";
 import { activities, rhythm } from "@/content/activities";
 import { partners } from "@/content/people";
 
-export const metadata: Metadata = pageMetadata({
-  title: homeTitle,
-  absoluteTitle: true,
-  description: site.description,
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Home",
+    shareTitle: `${site.name} · AI safety in Lausanne`,
+    description: site.description,
+    path: "/",
+  }),
+  // The layout's " · SAIL" does not apply to the page next to it: written out here
+  title: { absolute: `Home · ${site.shortName}` },
+};
 
 export default function Home() {
   return (

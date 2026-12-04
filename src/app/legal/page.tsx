@@ -8,8 +8,9 @@ import { legal } from "@/content/legal";
 const path = "/legal";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Legal notice and privacy",
-  description: "Who runs the Safe AI Lausanne website, how we handle personal data, and the small print.",
+  title: "Legal notice",
+  description:
+    "Who runs the Safe AI Lausanne website, how we handle personal data, and how long we keep it.",
   path,
 });
 
