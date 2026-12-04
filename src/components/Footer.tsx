@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { funders, home, site } from "@/content/site";
-import { mainNav, navCta } from "@/lib/nav";
+import { navCta } from "@/lib/nav";
 
-// Every page but Home, the activities under Activities ("All events" as "Events")
+// Only the main pages: the rest (each activity, Resources) are in the menu at the top
 const footerPages = [
-  ...mainNav
-    .filter((item) => item.href !== "/")
-    .flatMap((item) => [item, ...(item.children ?? []).map((c) => (c.href === "/events" ? { ...c, label: "Events" } : c))]),
+  { href: "/activities", label: "Activities" },
+  { href: "/events", label: "Events" },
+  { href: "/projects", label: "Research" },
+  { href: "/about", label: "About" },
   navCta,
 ];
 
