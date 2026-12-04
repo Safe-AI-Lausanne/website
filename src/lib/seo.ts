@@ -52,13 +52,24 @@ export function pageMetadata({
   /** Title of the link preview when the page is shared (default: "Events · Safe AI Lausanne") */
   shareTitle?: string;
 }): Metadata {
+  const images = [pagePreview(path, shareTitle)];
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { ...openGraph, title: shareTitle, description, url: path },
-    twitter: { ...twitter, title: shareTitle, description },
+    openGraph: { ...openGraph, title: shareTitle, description, url: path, images },
+    twitter: { ...twitter, title: shareTitle, description, images },
   };
+}
+
+/**
+ * The page's own link-preview image (its name, headline and how often it happens, beside a photo
+ * or graphic): public/og/<name>.jpg, "home" for /. Made by scripts/og/render.mjs: run it again
+ * after adding a page or changing a headline.
+ */
+function pagePreview(path: string, alt: string) {
+  const name = path === "/" ? "home" : path.slice(1).replaceAll("/", "-");
+  return { url: `/og/${name}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt };
 }
 
 /* ---------- Structured data (schema.org JSON-LD) ---------- */

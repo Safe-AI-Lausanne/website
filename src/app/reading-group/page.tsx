@@ -23,7 +23,7 @@ const group = activities.find((a) => a.href === path)!;
 export const metadata: Metadata = pageMetadata({
   title: "Reading group",
   description:
-    "Every other Wednesday during the semester, we read a recent AI safety paper and discuss it together at EPFL. Newcomers and experts welcome: reading the paper is the only preparation.",
+    "Every other Wednesday during the semester, we discuss a recent AI safety paper at EPFL. Newcomers and experts welcome: reading the paper is the only preparation.",
   path,
 });
 

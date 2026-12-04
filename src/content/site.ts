@@ -6,7 +6,7 @@ export const site = {
   url: "https://lausanne.aisafety.ch",
   // Used for search results, link previews and the web app manifest (not shown on the pages).
   description:
-    "SAIL (Safe AI Lausanne) is an AI safety community in Lausanne. We run a reading group, expert talks and informal meetups, and help members start research projects.",
+    "SAIL (Safe AI Lausanne) is an AI safety community in Lausanne: a reading group, expert talks, informal meetups, and help to start research projects.",
   // Google Search Console: the code from its "HTML tag" verification (the content="..." part). Empty: none.
   googleVerification: "",
   email: "lausanne@aisafety.ch",

@@ -11,7 +11,7 @@ const path = "/events";
 export const metadata: Metadata = pageMetadata({
   title: "Events",
   description:
-    "Upcoming and past SAIL events in Lausanne: reading group sessions, AI Safety Series talks, meetups and hackathons. Register on Luma or subscribe to the calendar.",
+    "Upcoming and past SAIL events in Lausanne: reading group sessions, AI Safety Series talks, meetups and hackathons. Register on Luma or follow the calendar.",
   path,
 });
 
