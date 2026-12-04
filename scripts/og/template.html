@@ -363,7 +363,7 @@
               <h1>${esc(d.title).replace(/\n/g, "<br />")}</h1>
               ${d.cadence ? `<p class="og-cadence"><b>${esc(d.cadence)}</b>${d.detail ? ` · <span>${esc(d.detail)}</span>` : ""}</p>` : ""}
             </div>
-            <p class="og-url">lausanne.aisafety.ch<b>${esc(d.path)}</b></p>
+            <p class="og-url">${esc(d.host)}<b>${esc(d.path)}</b></p>
           </div>
           <div class="og-picture">${picture(d.visual)}</div>
         </div>`;

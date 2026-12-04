@@ -64,12 +64,14 @@ export function pageMetadata({
 
 /**
  * The page's own link-preview image (its name, headline and how often it happens, beside a photo
- * or graphic): public/og/<name>.jpg, "home" for /. Made by scripts/og/render.mjs: run it again
- * after adding a page or changing a headline.
+ * or graphic): public/og/<address>/<name>.jpg, "home" for /. The address is written on each image,
+ * so each address has its own set. Made by scripts/og/render.mjs: run it again after adding a page
+ * or changing a headline.
  */
 function pagePreview(path: string, alt: string) {
   const name = path === "/" ? "home" : path.slice(1).replaceAll("/", "-");
-  return { url: `/og/${name}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt };
+  const host = new URL(site.url).host;
+  return { url: `/og/${host}/${name}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt };
 }
 
 /* ---------- Structured data (schema.org JSON-LD) ---------- */

@@ -14,7 +14,7 @@ export const SAIL_HOST_USER_ID = "usr-Caxtg5becqS1UJh"; // luma.com/user/safeai_
 export const SAIL_CALENDAR_URL = "https://luma.com/safe-ai-lausanne";
 
 const API = "https://api.luma.com";
-const UA = "SAIL-website-build (+https://lausanne.aisafety.ch)";
+const UA = `SAIL-website-build (+${process.env.NEXT_PUBLIC_SITE_URL ?? "https://lausanne.aisafety.ch"})`;
 
 export type SailEvent = {
   id: string; // evt-...

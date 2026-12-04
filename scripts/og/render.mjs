@@ -1,5 +1,5 @@
 // Link-preview images (WhatsApp, LinkedIn, Telegram, Slack…): one per page, 1200×630 JPEG,
-// saved to public/og/<name>.jpg. pageMetadata() in src/lib/seo.ts points each page to its image.
+// saved to public/og/<address>/<name>.jpg. pageMetadata() in src/lib/seo.ts points each page to its image.
 //
 // Run after changing a page's headline or how often an activity happens:
 //   npm run build && node scripts/og/render.mjs
@@ -109,8 +109,12 @@ const css = join(root, "out/_next/static/chunks");
 const sheets = readdirSync(css).filter((f) => f.endsWith(".css"));
 if (!sheets.length) throw new Error("No build found: run `npm run build` first.");
 
-const outDir = join(root, "public/og");
-mkdirSync(outDir, { recursive: true });
+// The site's addresses (see next.config.ts): one set of images each, as the address is on them.
+// The images show the address people type (sailausanne.ch leads to www.sailausanne.ch).
+const hosts = [
+  { dir: "lausanne.aisafety.ch", shown: "lausanne.aisafety.ch" },
+  { dir: "www.sailausanne.ch", shown: "sailausanne.ch" },
+];
 
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = 9300 + Math.floor(Math.random() * 600);
@@ -150,10 +154,12 @@ await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, dev
 const template = pathToFileURL(join(here, "template.html")).href;
 const links = sheets.map((f) => pathToFileURL(join(css, f)).href);
 
-for (const page of pages) {
+for (const { dir, shown } of hosts) for (const page of pages) {
+  const outDir = join(root, "public/og", dir);
+  mkdirSync(outDir, { recursive: true });
   await send("Page.navigate", { url: "about:blank" });
   await sleep(100);
-  await send("Page.navigate", { url: `${template}#${encodeURIComponent(JSON.stringify(page))}` });
+  await send("Page.navigate", { url: `${template}#${encodeURIComponent(JSON.stringify({ ...page, host: shown }))}` });
   await sleep(300);
   await evaluate(`(async () => {
     for (const href of ${JSON.stringify(links)}) {
@@ -167,7 +173,7 @@ for (const page of pages) {
   const shot = await send("Page.captureScreenshot", { format: "jpeg", quality: 86, clip: { x: 0, y: 0, width: 1200, height: 630, scale: 1 } });
   const file = join(outDir, `${page.name}.jpg`);
   writeFileSync(file, Buffer.from(shot.result.data, "base64"));
-  console.log(`${page.name}.jpg`, `${Math.round(statSync(file).size / 1024)} KB`);
+  console.log(`${dir}/${page.name}.jpg`, `${Math.round(statSync(file).size / 1024)} KB`);
 }
 
 ws.close();
