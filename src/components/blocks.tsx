@@ -3,6 +3,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { Partner } from "@/content/people";
 import { sailMembers } from "@/content/projects";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { site } from "@/content/site";
 import HeroModel from "./HeroModel";
 import JsonLd from "./JsonLd";
 
@@ -575,6 +576,20 @@ export function InfoRows({ rows }: { rows: { label: string; value: ReactNode }[]
   );
 }
 
+/** "email us" in a plain-text answer opens a new email to us */
+function withEmailLinks(text: ReactNode) {
+  if (typeof text !== "string") return text;
+  return text.split(/(email us)/i).map((part, i) =>
+    i % 2 ? (
+      <a key={i} href={`mailto:${site.email}`} className="link">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
   return (
     <div className="border-t border-rule">
@@ -589,7 +604,7 @@ export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
               +
             </span>
           </summary>
-          <div className="max-w-2xl pb-6 text-ink-2">{item.a}</div>
+          <div className="max-w-2xl pb-6 text-ink-2">{withEmailLinks(item.a)}</div>
         </details>
       ))}
     </div>

@@ -174,7 +174,11 @@ export default function LegalPage() {
 
           <h3>Email and Telegram</h3>
           <p>
-            If you email us, we use your address and message only to reply. If you join our Telegram group, other
+            If you{" "}
+            <a href={`mailto:${site.email}`} className="link">
+              email us
+            </a>
+            , we use your address and message only to reply. If you join our Telegram group, other
             members can see your Telegram name and messages, and the{" "}
             <a href="https://telegram.org/privacy" {...ext}>
               Telegram Privacy Policy
@@ -221,8 +225,11 @@ export default function LegalPage() {
           <p>
             The SAIL name and logo belong to {site.name}. The names and logos of our funders and partners belong to
             their owners: we show them only to say who funds us and who we work with. EPFL is named to say where we are
-            based. If you represent one of these organisations and would like us to change or remove your logo, email
-            us.
+            based. If you represent one of these organisations and would like us to change or remove your logo,{" "}
+            <a href={`mailto:${site.email}`} className="link">
+              email us
+            </a>
+            .
           </p>
 
           <h3 id="copyright">Copyright</h3>
