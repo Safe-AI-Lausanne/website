@@ -1,0 +1,3 @@
+# Local build output: Vercel builds the site itself (an uploaded out/ would be served instead)
+out
+.next
