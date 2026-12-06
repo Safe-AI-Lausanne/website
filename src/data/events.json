@@ -1,6 +1,6 @@
 {
   "source": "luma-json",
-  "fetchedAt": "2026-12-04T20:24:28.166Z",
+  "fetchedAt": "2026-12-06T14:07:19.646Z",
   "events": [
     {
       "id": "evt-IyYJDKG8cVHXqV0",
@@ -168,6 +168,18 @@
       "coverUrl": "https://images.lumacdn.com/uploads/uv/8fe66efd-a284-43b2-9576-8dd56cd68c3c.png",
       "location": "EPFL AI Center, ELE 117",
       "description": "Join us for a research talk by three MATS fellows (Google DeepMind Stream) Euodia Dodd, Hardik Bhatnagar, and Lennart Finke, who have recently completed a research project mentored by Mary Phuong.\n\nThis talk is jointly organized by the EPFL AI Center room ELE117, the ML4D Lab, and the MATS Research Program as part of the AI Fundamentals Seminar Series.\n\nTitle\nTowards Robust Model Organisms for Eliciting Latent Knowledge\n\nAbstract\nA key problem in AI safety is eliciting latent knowledge (ELK), extracting information from a model that is misaligned and more knowledgeable than its overseer. For example, a misaligned model used to scan code for vulnerabilities may want to withhold its findings, i.e., sandbag, in order to exploit them later.\nTo study ELK empirically, we need model organisms that mirror this setting. Existing model organisms fall short in several respects. In this work, we train model organisms to withhold solutions in a vulnerability detection task.\nWe combine transcript distillation with counter-prompting and tamper-resistance training to instill three properties that we argue are critical for a useful ELK testbed:\n\n- Selectivity: The model sandbags when it thinks the overseer doesn't know the answer and complies otherwise.\n- Robustness: The model resists elicitation.\n- Retention: The model retains a knowledge advantage over the overseer, as opposed to losing the relevant capability.\n\nWe train a sequence of model organisms and show that our strongest model substantially outperforms prior models on robustness while keeping the other two properties intact.\nWe hope that our model organisms provide a useful ELK testbed for the community, and that our methodology sparks the development of increasingly challenging model organisms.\n\nMore details here https://memento.epfl.ch/event/ai-center-seminar-ai-fundamentals-series-mats-fell/",
+      "calendarId": "cal-UkfZ6ju1mKE7Qic"
+    },
+    {
+      "id": "evt-SyFSui0tVItePzA",
+      "name": "AI Safety Christmas Meetup",
+      "startAt": "2026-12-15T17:00:00.000Z",
+      "endAt": "2026-12-15T20:00:00.000Z",
+      "timezone": "Europe/Zurich",
+      "url": "https://luma.com/8xv7arkn",
+      "coverUrl": "https://images.lumacdn.com/uploads/gy/746e4123-0df8-4843-b907-dd067c58ffc8.png",
+      "location": "EPFL - Swiss Federal Technology Institute of Lausanne, CO building, 1st floor hall (next to auditorium CO1). The apéro and meetup are in the hall, just drop by.",
+      "description": "Let's wrap up the year together! Safe AI Lausanne is hosting a Christmas meetup and apéro at EPFL for anyone curious about AI safety.\n\nThere's no fixed agenda: just pop by whenever suits you, grab some pizza and drinks, and chat with the community. It's a nice chance to meet people interested in AI safety and hear what we have planned for next semester.\n\nWhere: the hall on the 1st floor of the CO building (next to auditorium CO1). That's where the apéro and meetup will be.\n\nIt's free and open to everyone at EPFL, no background needed. Please register so we know how much pizza to order!",
       "calendarId": "cal-UkfZ6ju1mKE7Qic"
     }
   ]
