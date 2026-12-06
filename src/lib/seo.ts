@@ -9,9 +9,10 @@ import type { Project } from "@/content/projects";
 
 /**
  * Browser tabs show the page's name and the short name: "Events · SAIL" (the layout adds " · SAIL").
- * This is the fallback for a page without a title of its own.
+ * The home page, and any page without a title of its own, is just "Safe AI Lausanne": Google shows
+ * the home page's title in search results, and uses it with the WebSite data below as the site's name.
  */
-export const homeTitle = `${site.shortName} · ${site.name}`;
+export const homeTitle = site.name;
 export const titleTemplate = `%s · ${site.shortName}`;
 
 /** Image shown when a link to the site is shared (public/og-image.png, made from the logo). */
@@ -79,7 +80,7 @@ function pagePreview(path: string, alt: string) {
 const context = "https://schema.org";
 const organizationId = `${site.url}/#organization`;
 /** SAIL, as referred to from other items (the full description is on the home page). */
-const sail = { "@type": "Organization", "@id": organizationId, name: site.shortName, url: site.url };
+const sail = { "@type": "Organization", "@id": organizationId, name: site.name, url: site.url };
 const lausanne = { "@type": "PostalAddress", addressLocality: "Lausanne", addressCountry: "CH" };
 
 /** The first paragraph of an event description, at most `max` characters. */
@@ -129,8 +130,8 @@ function upcomingAtEpfl(events: SailEvent[], builtAt: string, { match, limit }: 
 export function homeJsonLd(events: SailEvent[], builtAt: string) {
   const organization = {
     ...sail,
-    // The names people search for: "Safe AI Lausanne", "SAIL Lausanne"
-    alternateName: [site.name, `${site.shortName} Lausanne`],
+    // The other names people search for: "SAIL", "SAIL Lausanne"
+    alternateName: [site.shortName, `${site.shortName} Lausanne`],
     logo: { "@type": "ImageObject", url: `${site.url}/logo.png`, width: 1250, height: 1250 },
     image: `${site.url}${previewImage.url}`,
     description: site.description,
@@ -147,7 +148,8 @@ export function homeJsonLd(events: SailEvent[], builtAt: string) {
   const website = {
     "@type": "WebSite",
     "@id": `${site.url}/#website`,
-    url: site.url,
+    // The home page's address, as Google asks for the site name
+    url: `${site.url}/`,
     name: site.name,
     alternateName: [site.shortName, `${site.shortName} Lausanne`],
     inLanguage: "en",

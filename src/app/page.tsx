@@ -4,7 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { followLinks, SubscribeLinks } from "@/components/Luma";
 import { Blocks, Button, HomeHero, LogoMarquee, Notice, ProjectRow, Section } from "@/components/blocks";
 import { allEvents, builtAt } from "@/lib/events";
-import { homeJsonLd, pageMetadata } from "@/lib/seo";
+import { homeJsonLd, homeTitle, pageMetadata } from "@/lib/seo";
 import { site, volunteerCall } from "@/content/site";
 import { projects } from "@/content/projects";
 import { activities, rhythm } from "@/content/activities";
@@ -12,13 +12,13 @@ import { partners } from "@/content/people";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Home",
-    shareTitle: `${site.name} · AI safety in Lausanne`,
+    title: site.name,
+    shareTitle: site.name,
     description: site.description,
     path: "/",
   }),
-  // The layout's " · SAIL" does not apply to the page next to it: written out here
-  title: { absolute: `Home · ${site.shortName}` },
+  // Just "Safe AI Lausanne", in the tab and in search results (no " · SAIL" after it)
+  title: { absolute: homeTitle },
 };
 
 export default function Home() {
@@ -34,7 +34,7 @@ export default function Home() {
           )
         }
         title="Helping make advanced AI safe, starting from Lausanne."
-        lead="SAIL is an AI safety community in Lausanne. We run a reading group, the AI Safety Series of talks and informal meetups, and help members start research projects."
+        lead="Safe AI Lausanne (SAIL) is an AI safety community in Lausanne. We run a reading group, the AI Safety Series of talks and informal meetups, and help members start research projects."
         actions={
           <>
             <Button href="/events">See upcoming events</Button>
