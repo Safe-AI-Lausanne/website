@@ -13,6 +13,7 @@
 import Link from "next/link";
 import { Fragment, useId, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { nameMatches, type EventMatch, type SailEvent } from "@/lib/luma";
+import { useLiveEvents } from "@/lib/live-events";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import { followLinks } from "./Luma";
@@ -569,7 +570,7 @@ function DateCard({ date, children }: { date: ReactNode; children: ReactNode }) 
  * come and how often it happens, with the places where it will be announced.
  */
 export function NextUp({
-  events,
+  events: built,
   builtAt,
   match,
   noun,
@@ -591,6 +592,8 @@ export function NextUp({
   mark?: ReactNode;
   limit?: number;
 }) {
+  // The latest list from Luma once it has loaded, the copy from the build until then
+  const events = useLiveEvents(built);
   const now = useNow(builtAt);
   const shown = split(events, match, now).upcoming.slice(0, limit);
   const [next, ...more] = shown;
@@ -695,7 +698,7 @@ export function NextUp({
  * Renders nothing until there is a past date.
  */
 export function PastEvents({
-  events,
+  events: built,
   builtAt,
   match,
   index,
@@ -715,6 +718,8 @@ export function PastEvents({
   photos?: (Photo & { match: EventMatch })[];
   limit?: number;
 }) {
+  // The latest list from Luma once it has loaded, the copy from the build until then
+  const events = useLiveEvents(built);
   const now = useNow(builtAt);
   const past = split(events, match, now).past.slice(0, limit);
   if (!past.length) return null;

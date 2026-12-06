@@ -98,7 +98,10 @@ function fromJsonEntry(entry: any): SailEvent | null {
   };
 }
 
-export async function fetchFromJson(opts: { descriptions?: boolean } = {}): Promise<SailEvent[]> {
+/** descriptions: true for every event, "upcoming" for events that have not ended (fewer requests) */
+type FetchOptions = { descriptions?: boolean | "upcoming" };
+
+export async function fetchFromJson(opts: FetchOptions = {}): Promise<SailEvent[]> {
   const lists = await Promise.all([
     getAllPages("/calendar/get-items", { calendar_api_id: SAIL_CALENDAR_ID, period: "future" }),
     getAllPages("/calendar/get-items", { calendar_api_id: SAIL_CALENDAR_ID, period: "past" }),
@@ -113,7 +116,9 @@ export async function fetchFromJson(opts: { descriptions?: boolean } = {}): Prom
   }
   if (opts.descriptions) {
     // One request per event; fine for a few dozen events.
+    const now = new Date().toISOString();
     for (const ev of byId.values()) {
+      if (opts.descriptions === "upcoming" && (ev.endAt ?? ev.startAt) < now) continue;
       try {
         const full = await getJson("/event/get", { event_api_id: ev.id });
         const text = proseMirrorToText(full?.description_mirror).trim();
@@ -194,7 +199,7 @@ export async function fetchFromIcs(): Promise<SailEvent[]> {
 // ---------- public API ----------
 
 export async function fetchSailEvents(
-  opts: { descriptions?: boolean; force?: "json" | "ics" } = {},
+  opts: FetchOptions & { force?: "json" | "ics" } = {},
 ): Promise<EventsFile> {
   const sort = (a: SailEvent, b: SailEvent) => a.startAt.localeCompare(b.startAt);
   if (opts.force !== "ics") {

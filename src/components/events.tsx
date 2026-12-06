@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { nameMatches, type EventMatch, type SailEvent } from "@/lib/luma";
+import { useLiveEvents } from "@/lib/live-events";
 import { site } from "@/content/site";
 import { eventKinds } from "@/content/event-kinds";
 import { Button, SectionRule, Tag } from "./blocks";
@@ -173,7 +174,7 @@ function NothingScheduled() {
 
 /** Upcoming events (from the build), or a short note when nothing is scheduled. */
 export function UpcomingList({
-  events,
+  events: built,
   builtAt,
   match,
   limit,
@@ -183,6 +184,8 @@ export function UpcomingList({
   match?: EventMatch;
   limit?: number;
 }) {
+  // The latest list from Luma once it has loaded, the copy from the build until then
+  const events = useLiveEvents(built);
   const now = useNow(builtAt);
   const { upcoming } = split(matching(events, match), now);
   const shown = limit ? upcoming.slice(0, limit) : upcoming;
@@ -197,7 +200,9 @@ export function UpcomingList({
 }
 
 /** Home page: the next events, or the latest ones when nothing is scheduled. */
-export function EventsTeaser({ events, builtAt }: { events: SailEvent[]; builtAt: string }) {
+export function EventsTeaser({ events: built, builtAt }: { events: SailEvent[]; builtAt: string }) {
+  // The latest list from Luma once it has loaded, the copy from the build until then
+  const events = useLiveEvents(built);
   const now = useNow(builtAt);
   const { upcoming, past } = split(events, now);
   if (upcoming.length) {
@@ -227,7 +232,7 @@ export function EventsTeaser({ events, builtAt }: { events: SailEvent[]; builtAt
  * left column and stays in view while you scroll through that year's events.
  */
 export function EventsArchive({
-  events,
+  events: built,
   builtAt,
   match,
   limit,
@@ -243,6 +248,8 @@ export function EventsArchive({
   label?: string;
   index?: number;
 }) {
+  // The latest list from Luma once it has loaded, the copy from the build until then
+  const events = useLiveEvents(built);
   const now = useNow(builtAt);
   const past = split(matching(events, match), now).past.slice(0, limit);
   if (!past.length) return null;
@@ -343,7 +350,9 @@ const DISMISSED_KEY = "sail:closed-event";
  * coming up on the SAIL Luma calendar. Closing it hides it for that event (remembered
  * in the browser's local storage; nothing is sent anywhere).
  */
-export function EventPopup({ events }: { events: SailEvent[] }) {
+export function EventPopup({ events: built }: { events: SailEvent[] }) {
+  // The latest list from Luma once it has loaded, the copy from the build until then
+  const events = useLiveEvents(built);
   const [next, setNext] = useState<SailEvent | null>(null);
   const [shown, setShown] = useState(false);
 

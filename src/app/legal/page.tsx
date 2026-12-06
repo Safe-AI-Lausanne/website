@@ -134,13 +134,22 @@ export default function LegalPage() {
 
           <h3>Visiting this website</h3>
           <p>
-            This website is hosted on GitHub Pages, a service of GitHub, Inc. (USA). To deliver the pages and keep them
-            secure, GitHub processes technical data such as your IP address, the time of your visit and your browser
-            type, and may keep it in server logs. See the{" "}
+            This website is hosted on GitHub Pages, a service of GitHub, Inc. (USA), at lausanne.aisafety.ch, and on
+            Vercel, a service of Vercel Inc. (USA), at sailausanne.ch. To deliver the pages and keep them secure, they
+            process technical data such as your IP address, the time of your visit and your browser type, and may keep
+            it in server logs. See the{" "}
             <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" {...ext}>
               GitHub Privacy Statement
+            </a>{" "}
+            and the{" "}
+            <a href="https://vercel.com/legal/privacy-policy" {...ext}>
+              Vercel Privacy Policy
             </a>
             . This data may be processed in the United States.
+          </p>
+          <p>
+            To show our latest events, the pages load the list of events from sailausanne.ch (on Vercel), which gets
+            it from Luma. Your browser does not contact Luma for this.
           </p>
           <p>
             The website itself sets no cookies and uses no analytics, tracking or advertising. Fonts are served from

@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { nameMatches, type SailEvent } from "@/lib/luma";
+import { useLiveEvents } from "@/lib/live-events";
 import {
   activities,
   datesOnLuma,
@@ -381,12 +382,14 @@ function ActivityCard({
 
 /** The three activities side by side (stacked, picture beside the text, on tablets). */
 export function ActivityCards({
-  events,
+  events: built,
   builtAt,
 }: {
   events: ComingEvent[];
   builtAt: string;
 }) {
+  // The latest list from Luma once it has loaded, the copy from the build until then
+  const events = useLiveEvents(built);
   const now = useNow(builtAt);
   return (
     <div className="grid gap-y-16 md:gap-y-14 xl:grid-cols-3 xl:gap-x-8">
