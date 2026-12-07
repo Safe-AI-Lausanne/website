@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { nameMatches, SAIL_CALENDAR_ID, type EventMatch, type SailEvent } from "@/lib/luma";
 import { funders, site } from "@/content/site";
+import { activities } from "@/content/activities";
 import { legal } from "@/content/legal";
 import type { Faq } from "@/content/faq";
 import type { Project } from "@/content/projects";
@@ -90,23 +91,46 @@ function firstParagraph(text: string | null, max = 300) {
   return first.length <= max ? first : `${first.slice(0, first.lastIndexOf(" ", max))}…`;
 }
 
+/** Talks: their performer is the speaker, whom Luma does not name */
+const talks = activities.find((a) => a.href === "/ai-safety-series")?.match;
+
+/** Registration on Luma, when Luma says what it costs (a price of 0 when free). */
+function offerJsonLd(e: SailEvent) {
+  const t = e.tickets;
+  if (!t || (!t.free && t.price === undefined)) return null;
+  return {
+    "@type": "Offer",
+    url: e.url,
+    price: t.free ? 0 : t.price,
+    priceCurrency: t.free ? "CHF" : t.currency,
+    availability: `https://schema.org/${t.soldOut ? "SoldOut" : "InStock"}`,
+  };
+}
+
 /**
  * An event, from the facts Luma gives us. Only events held at EPFL are described
- * (their place is known to be in Lausanne); SAIL is named as organiser only for
- * events on its own Luma calendar.
+ * (their place is known to be in Lausanne, in person). SAIL is named as organiser only
+ * for events on its own Luma calendar, and as the performer of those it runs itself
+ * (reading group, meetups, workshops), not of talks. An event listed on Luma is scheduled.
  */
 function eventJsonLd(e: SailEvent) {
   const description = firstParagraph(e.description);
+  const ours = e.calendarId === SAIL_CALENDAR_ID;
+  const offer = offerJsonLd(e);
   return {
     "@type": "Event",
     name: e.name,
     startDate: e.startAt,
     ...(e.endAt ? { endDate: e.endAt } : {}),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     url: e.url,
     location: { "@type": "Place", name: e.location, address: lausanne },
     ...(e.coverUrl ? { image: e.coverUrl } : {}),
     ...(description ? { description } : {}),
-    ...(e.calendarId === SAIL_CALENDAR_ID ? { organizer: sail } : {}),
+    ...(offer ? { offers: offer } : {}),
+    ...(ours ? { organizer: sail } : {}),
+    ...(ours && !nameMatches(e.name, talks ?? []) ? { performer: sail } : {}),
   };
 }
 

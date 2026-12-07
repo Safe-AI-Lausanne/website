@@ -27,7 +27,22 @@ export type SailEvent = {
   location: string | null;
   description: string | null; // plain text
   calendarId: string | null; // owning calendar (SAIL or e.g. EA Lausanne)
+  /** Registration on Luma: free or its price, and whether it is full. Unknown: left out. */
+  tickets?: Tickets | null;
 };
+
+export type Tickets = { free: boolean; soldOut: boolean; price?: number; currency?: string };
+
+/** Luma's ticket_info: { is_free, is_sold_out, price: { cents, currency } | null } */
+function ticketsOf(info: any): Tickets | null {
+  if (!info || typeof info.is_free !== "boolean") return null;
+  const { cents, currency } = info.price ?? {};
+  return {
+    free: info.is_free,
+    soldOut: !!info.is_sold_out,
+    ...(typeof cents === "number" && currency ? { price: cents / 100, currency: String(currency).toUpperCase() } : {}),
+  };
+}
 
 export type EventsFile = {
   source: "luma-json" | "luma-ics";
@@ -95,6 +110,7 @@ function fromJsonEntry(entry: any): SailEvent | null {
     location: formatGeo(e.geo_address_info),
     description: null,
     calendarId: e.calendar_api_id ?? null,
+    tickets: ticketsOf(entry.ticket_info),
   };
 }
 
