@@ -7,7 +7,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lausanne.aisafety.ch",
   // Used for search results, link previews and the web app manifest (not shown on the pages).
   description:
-    "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne: a reading group, monthly meetups and expert talks, a weekly lunch, and help to start research projects.",
+    "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne: a reading group, expert talks and meetups, a weekly lunch, and help to start research projects.",
   // Google Search Console: the code from its "HTML tag" verification (the content="..." part). Empty: none.
   googleVerification: "",
   email: "lausanne@aisafety.ch",

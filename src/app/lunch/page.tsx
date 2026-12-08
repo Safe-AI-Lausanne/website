@@ -103,13 +103,11 @@ export default function LunchPage() {
 
       <Section
         index={2}
-        label="Two months at SAIL"
-        title="Lunch every week, and one more thing each week."
-        lead="Besides lunch, there is one more SAIL activity each week: the reading group, a meetup or a talk."
+        label="Four months at SAIL"
+        title="Lunch every week, whatever else is on."
+        lead="Besides lunch, there is the reading group every two weeks, and each month a talk or a meetup."
       >
-        <div className="max-w-4xl">
-          <Rhythm own={path} caption={rhythm} />
-        </div>
+        <Rhythm own={path} caption={rhythm} wide />
       </Section>
 
       <FollowBand

@@ -14,7 +14,7 @@ const path = "/events";
 export const metadata: Metadata = pageMetadata({
   title: "Events",
   description:
-    "Upcoming and past SAIL events in Lausanne: the reading group, monthly meetups and AI Safety Series talks, lunch every week, and hackathons. Register on Luma.",
+    "Upcoming and past SAIL events in Lausanne: the reading group, AI Safety Series talks and meetups, lunch every week, and hackathons. Register on Luma.",
   path,
 });
 
@@ -25,7 +25,7 @@ export default function EventsPage() {
         crumb="Events"
         path={path}
         title="What’s on at SAIL."
-        lead={`Something every week: lunch ${lunchEvery} at ${lunch.time}, and the reading group, a meetup or a talk. Each event is on Luma, where you register.`}
+        lead={`Lunch ${lunchEvery} at ${lunch.time}, the reading group every two weeks, and each month a talk or a meetup. Each event is on Luma, where you register.`}
       />
 
       <Section
@@ -47,10 +47,8 @@ export default function EventsPage() {
         />
       </Section>
 
-      <Section index={2} label="The schedule" title="What happens each month.">
-        <div className="max-w-4xl">
-          <Rhythm caption={rhythm} />
-        </div>
+      <Section index={2} label="The schedule" title="Four months at SAIL, week by week.">
+        <Rhythm caption={rhythm} wide />
         <div className="mt-14">
           <p className="label mb-3">Times and places</p>
           <RowList

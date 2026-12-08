@@ -84,10 +84,8 @@ export default function ReadingGroupPage() {
         />
       </Section>
 
-      <Section index={2} label="The schedule" title="Where the reading group fits in the month.">
-        <div className="max-w-4xl">
-          <Rhythm own={path} caption={rhythm} />
-        </div>
+      <Section index={2} label="The schedule" title="Where the reading group fits in.">
+        <Rhythm own={path} caption={rhythm} wide />
       </Section>
 
       <Section index={3} label="How it works" title="Read the paper, then come and discuss it.">

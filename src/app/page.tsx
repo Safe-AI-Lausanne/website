@@ -34,7 +34,7 @@ export default function Home() {
           )
         }
         title="Helping make advanced AI safe, starting from Lausanne."
-        lead="Safe AI Lausanne (SAIL) is an AI safety community in Lausanne. We run a reading group, monthly meetups, the AI Safety Series of monthly talks and a weekly lunch, and help members start research projects."
+        lead="Safe AI Lausanne (SAIL) is an AI safety community in Lausanne. We run a reading group, the AI Safety Series of talks, relaxed meetups and a weekly lunch, and help members start research projects."
         actions={
           <>
             <Button href="/events">See upcoming events</Button>

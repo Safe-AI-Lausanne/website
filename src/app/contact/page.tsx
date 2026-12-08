@@ -67,12 +67,12 @@ export default function ContactPage() {
               text: "Discuss a recent paper every other Wednesday.",
               href: "/reading-group",
             },
-            { title: "Meetups", text: "Relaxed evenings with no agenda, once a month.", href: "/meetups" },
             {
               title: "AI Safety Series",
-              text: "Talks by experts in AI safety, once a month.",
+              text: "Talks by experts in AI safety, every two months.",
               href: "/ai-safety-series",
             },
+            { title: "Meetups", text: "Relaxed evenings with no agenda, every two months.", href: "/meetups" },
             {
               title: "Weekly lunch",
               text: `Lunch together ${lunchEvery} at ${lunch.time} at the ${lunch.place}. Bring your own food.`,

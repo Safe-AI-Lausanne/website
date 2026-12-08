@@ -95,8 +95,8 @@ function RiseWords({ text }: { text: string }) {
 const afterWords = (text: string, extra = 0) => `${260 + text.split(" ").length * 55 + extra}ms`;
 
 /**
- * "in a week with no reading group" from cadence "Every month" and when "Every month, in a week
- * with no reading group"; the whole of `when` when it says something else
+ * "taking turns with the meetups" from cadence "Every two months" and when "Every two months,
+ * taking turns with the meetups"; the whole of `when` when it says something else
  * ("Every other Wednesday, 18:30–20:00, during the semester").
  */
 function whenDetail(cadence: string, when?: string) {
@@ -125,7 +125,7 @@ export function ActivityHero({
   name: string;
   /** The page's address: also describes the breadcrumb to search engines */
   path: string;
-  /** How often, in a few words, shown big in red: "Every month" */
+  /** How often, in a few words, shown big in red: "Every two months" */
   cadence: string;
   /** How often and when in full: what it adds to `cadence` follows it ("· in a week with no reading group") */
   when?: string;
@@ -316,20 +316,23 @@ export function PaperStackFigure({
   );
 }
 
-/* ---------- The rhythm: two months at SAIL, week by week ---------- */
+/* ---------- The rhythm: four months at SAIL, week by week ---------- */
 
 /**
- * Two months at SAIL side by side, one row per week: what is on that week, with what happens
+ * Four months at SAIL side by side, one row per week: what is on that week, with what happens
  * every week (the lunch) as a small tag on each row. The weeks of the page's own activity are in
  * red; when that activity is every week, its tags are red instead. Without `own`, nothing is red.
+ * Two months to a row; `wide` puts all four in one row on large screens.
  */
 export function Rhythm({
   own,
   caption,
+  wide = false,
 }: {
   /** The page's activity (its href): its weeks are in red */
   own?: string;
   caption?: ReactNode;
+  wide?: boolean;
 }) {
   const weekly = (a: Activity) => a.weeks.length >= cycle.length;
   const months = Array.from({ length: MONTHS_SHOWN }, (_, m) =>
@@ -337,7 +340,7 @@ export function Rhythm({
   );
   return (
     <figure>
-      <div data-inview className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
+      <div data-inview className={`grid gap-x-5 gap-y-8 sm:grid-cols-2 ${wide ? "lg:grid-cols-4" : ""}`}>
         {months.map((weeks, m) => (
           <div key={m}>
             <p className="label border-b-2 border-ink pb-2">Month {m + 1}</p>
@@ -350,7 +353,9 @@ export function Rhythm({
                 return (
                   <li
                     key={w}
-                    className={`grid min-h-16 grid-cols-[4.25rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b px-3 py-3 ${
+                    className={`grid items-center gap-x-3 border-b px-3 py-2.5 ${
+                      wide ? "min-h-16 grid-cols-[4.25rem_minmax(0,1fr)]" : "min-h-14 grid-cols-[4.25rem_minmax(0,1fr)_auto]"
+                    } ${
                       mine ? "border-sail-fill bg-sail-fill text-white" : "border-rule bg-paper"
                     }`}
                   >
@@ -367,24 +372,35 @@ export function Rhythm({
                       Week {w + 1}
                     </span>
                     {main.length ? (
-                      <>
-                        <span className="font-display text-[clamp(18px,1.9vw,23px)] leading-tight font-semibold tracking-[-0.018em]">
+                      // in a wide row the weekly tags go under the name, so the name fits on one line
+                      <span className={wide ? "min-w-0" : "contents"}>
+                        <span
+                          className={`block font-display leading-tight font-semibold tracking-[-0.018em] ${
+                            wide ? "text-[clamp(16px,1.4vw,18px)]" : "text-[clamp(18px,1.9vw,21px)]"
+                          }`}
+                        >
                           {main.map((a) => a.name).join(" and ")}
                         </span>
-                        <span className={`text-[13px] font-medium ${mine ? "text-white/85" : "text-ink-2"}`}>
+                        <span
+                          className={`block text-[13px] font-medium ${wide ? "mt-0.5" : ""} ${
+                            mine ? "text-white/85" : "text-ink-2"
+                          }`}
+                        >
                           {every.map((a) => (
                             <span
                               key={a.href}
-                              className={`block ${a.href === own ? "font-semibold text-sail-ink" : ""}`}
+                              className={`${wide ? "mr-2 inline-block" : "block"} ${
+                                a.href === own ? "font-semibold text-sail-ink" : ""
+                              }`}
                             >
                               + {small(a)}
                             </span>
                           ))}
                         </span>
-                      </>
+                      </span>
                     ) : (
                       <span
-                        className={`col-span-2 text-[15px] ${
+                        className={`text-[15px] ${wide ? "" : "col-span-2"} ${
                           every.some((a) => a.href === own) ? "font-semibold text-sail-ink" : "text-ink-2"
                         }`}
                       >
@@ -409,8 +425,8 @@ export function Rhythm({
 }
 
 /**
- * The same two months as a mark (decorative): two rows of four squares, a row per month and a
- * square per week, the activity's weeks in red.
+ * The same four months as a mark (decorative): a square per week, two months to a row with a gap
+ * between them, the activity's weeks in red.
  */
 export function RhythmMark({ weeks, size = "sm" }: { weeks: number[]; size?: "sm" | "lg" }) {
   const lg = size === "lg";
@@ -418,14 +434,14 @@ export function RhythmMark({ weeks, size = "sm" }: { weeks: number[]; size?: "sm
     <span
       aria-hidden="true"
       className={`grid w-max ${lg ? "gap-1.5" : "gap-[3px]"}`}
-      style={{ gridTemplateColumns: `repeat(${WEEKS_PER_MONTH}, auto)` }}
+      style={{ gridTemplateColumns: `repeat(${WEEKS_PER_MONTH * 2}, auto)` }}
     >
       {cycle.map((_, i) => (
         <span
           key={i}
-          className={`pop block ${lg ? "size-6 sm:size-7" : "size-[7px]"} ${
-            weeks.includes(i + 1) ? "bg-sail" : "border border-ink-2/50"
-          }`}
+          className={`pop block ${lg ? "size-5 sm:size-6" : "size-[7px]"} ${
+            i % (WEEKS_PER_MONTH * 2) === WEEKS_PER_MONTH ? (lg ? "ml-2" : "ml-1") : ""
+          } ${weeks.includes(i + 1) ? "bg-sail" : "border border-ink-2/50"}`}
           style={lg ? vars({ "--delay": `${200 + i * 60}ms` }) : undefined}
         />
       ))}

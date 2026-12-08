@@ -13,7 +13,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How much time does it take?",
-    a: "As much or as little as you like. Reading group sessions last about 1.5 hours every other week, meetups and talks are once a month each, lunch is every week, and research projects vary in commitment.",
+    a: "As much or as little as you like. Reading group sessions last about 1.5 hours every other week. There is a talk or a meetup each month and lunch every week, and research projects vary in commitment.",
   },
   {
     q: "Can I get academic credit?",

@@ -610,17 +610,17 @@ export function WhereToStart() {
 
 /** How each activity's mark looks in the chart; an activity not listed gets the last one. */
 const markLooks: Record<string, string> = {
-  "/reading-group": "size-2.5 bg-ink",
-  "/ai-safety-series": "size-3.5 bg-sail",
-  "/meetups": "size-3.5 border-2 border-ink bg-paper",
-  "/lunch": "size-2 border-[1.5px] border-sail bg-paper",
+  "/reading-group": "size-2 bg-ink sm:size-2.5",
+  "/ai-safety-series": "size-2.5 bg-sail sm:size-3.5",
+  "/meetups": "size-2.5 border-2 border-ink bg-paper sm:size-3.5",
+  "/lunch": "size-1.5 border-[1.5px] border-sail bg-paper sm:size-2",
 };
-const otherMark = "size-3 bg-ink-2";
+const otherMark = "size-2.5 bg-ink-2 sm:size-3";
 
 /**
- * How often each activity happens and how they fit together over two months, week by week, from
- * each activity's `weeks`: the reading group every two weeks, with a meetup and a talk taking turns
- * in the weeks between, and lunch every week. Schematic, not a calendar (no dates).
+ * How often each activity happens and how they fit together over four months, week by week, from
+ * each activity's `weeks`: the reading group every two weeks, talks and meetups in alternate months,
+ * and lunch every week. Schematic, not a calendar (no dates).
  */
 export function RhythmChart({ delay = 0 }: { delay?: number }) {
   const weeks = cycle.map((_, w) => w);
@@ -634,14 +634,15 @@ export function RhythmChart({ delay = 0 }: { delay?: number }) {
     <figure>
       <div className="border-t-2 border-ink">
         <div className={`${row} pt-3 pb-2`} aria-hidden="true">
-          <span className="label">Two months</span>
+          <span className="label">How often</span>
           <span className="grid" style={{ gridTemplateColumns: `repeat(${MONTHS_SHOWN}, minmax(0, 1fr))` }}>
             {months.map((m) => (
               <span
                 key={m}
                 className="border-l border-ink-2/60 pl-2 text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase"
               >
-                Month {m + 1}
+                <span className="max-sm:hidden">Month </span>
+                {m + 1}
               </span>
             ))}
           </span>
@@ -669,7 +670,7 @@ export function RhythmChart({ delay = 0 }: { delay?: number }) {
                       <span
                         className={`pop-in absolute top-1/2 left-1/2 -translate-1/2 ${markLooks[a.href] ?? otherMark}`}
                         style={vars({
-                          "--delay": `${delay + Math.round((w + 0.5) * 80) + i * 60}ms`,
+                          "--delay": `${delay + Math.round((w + 0.5) * 50) + i * 60}ms`,
                         })}
                       />
                     )}
