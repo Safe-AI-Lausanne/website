@@ -71,7 +71,7 @@ export default function ContactPage() {
               text: "Talks by experts in AI safety, once a month.",
               href: "/ai-safety-series",
             },
-            { title: "Meetups", text: "Informal evenings with no agenda, once a month.", href: "/meetups" },
+            { title: "Meetups", text: "Informal evenings with no agenda, every two months.", href: "/meetups" },
             {
               title: "Weekly lunch",
               text: "Lunch together every week at the BC cafeteria. Bring your own food.",

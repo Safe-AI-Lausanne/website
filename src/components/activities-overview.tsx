@@ -15,8 +15,11 @@ import { nameMatches, type SailEvent } from "@/lib/luma";
 import { useLiveEvents } from "@/lib/live-events";
 import {
   activities,
+  cycle,
   datesOnLuma,
+  MONTHS_SHOWN,
   rhythm,
+  WEEKS_PER_MONTH,
   type Activity,
 } from "@/content/activities";
 import { papersRead, readingGroup } from "@/content/reading-group";
@@ -604,40 +607,40 @@ export function WhereToStart() {
 
 /* ---------- Rhythm ---------- */
 
-const WEEKS = 4;
-
 /** How each activity's mark looks in the chart; an activity not listed gets the last one. */
 const markLooks: Record<string, string> = {
   "/reading-group": "size-2.5 bg-ink",
-  "/ai-safety-series": "size-4 bg-sail",
-  "/meetups": "size-4 border-2 border-ink bg-paper",
-  "/lunch": "size-2.5 border-2 border-sail bg-paper",
+  "/ai-safety-series": "size-3.5 bg-sail",
+  "/meetups": "size-3.5 border-2 border-ink bg-paper",
+  "/lunch": "size-2 border-[1.5px] border-sail bg-paper",
 };
 const otherMark = "size-3 bg-ink-2";
 
 /**
- * How often each activity happens and how they fit into a month, week by week, from each
- * activity's `weeks`: the reading group in weeks 1 and 3, a talk in week 2, a meetup in week 4,
- * lunch every week. Schematic, not a calendar (no dates).
+ * How often each activity happens and how they fit together over two months, week by week, from
+ * each activity's `weeks`: the reading group every two weeks, a talk in week 2 of each month, a
+ * meetup in week 4 of every other month, lunch every week. Schematic, not a calendar (no dates).
  */
 export function RhythmChart({ delay = 0 }: { delay?: number }) {
-  const weeks = Array.from({ length: WEEKS }, (_, w) => w);
+  const weeks = cycle.map((_, w) => w);
+  const months = Array.from({ length: MONTHS_SHOWN }, (_, m) => m);
+  // a firmer line where a month starts
+  const edge = (w: number) => (w % WEEKS_PER_MONTH === 0 ? "border-l border-ink-2/60" : "border-l border-rule/70");
+  const cols = { gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` };
   const row =
     "grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] items-center gap-x-4 sm:grid-cols-[10rem_minmax(0,1fr)]";
   return (
     <figure>
       <div className="border-t-2 border-ink">
         <div className={`${row} pt-3 pb-2`} aria-hidden="true">
-          <span className="label">A month</span>
-          <span className="grid grid-cols-4">
-            {weeks.map((w) => (
+          <span className="label">Two months</span>
+          <span className="grid" style={{ gridTemplateColumns: `repeat(${MONTHS_SHOWN}, minmax(0, 1fr))` }}>
+            {months.map((m) => (
               <span
-                key={w}
-                className="border-l border-rule pl-2 text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase"
+                key={m}
+                className="border-l border-ink-2/60 pl-2 text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase"
               >
-                <span className="max-sm:hidden">Week </span>
-                <span className="sm:hidden">W</span>
-                {w + 1}
+                Month {m + 1}
               </span>
             ))}
           </span>
@@ -655,16 +658,17 @@ export function RhythmChart({ delay = 0 }: { delay?: number }) {
               </Link>
               <span
                 aria-hidden="true"
-                className="relative grid h-7 grid-cols-4"
+                className="relative grid h-7"
+                style={cols}
               >
                 <span className="absolute inset-x-0 top-1/2 h-px bg-rule" />
                 {weeks.map((w) => (
-                  <span key={w} className="relative border-l border-rule">
+                  <span key={w} className={`relative ${edge(w)}`}>
                     {a.weeks.includes(w + 1) && (
                       <span
                         className={`pop-in absolute top-1/2 left-1/2 -translate-1/2 ${markLooks[a.href] ?? otherMark}`}
                         style={vars({
-                          "--delay": `${delay + Math.round((w + 0.5) * 140) + i * 60}ms`,
+                          "--delay": `${delay + Math.round((w + 0.5) * 80) + i * 60}ms`,
                         })}
                       />
                     )}

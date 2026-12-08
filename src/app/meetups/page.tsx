@@ -22,7 +22,7 @@ const meetups = activities.find((a) => a.href === path)!;
 export const metadata: Metadata = pageMetadata({
   title: "Meetups",
   description:
-    "Informal evenings with no agenda, once a month in Lausanne: meet other people who care about AI safety, whatever your background.",
+    "Informal evenings with no agenda, every two months in Lausanne: meet other people who care about AI safety, whatever your background.",
   path,
 });
 
@@ -53,7 +53,7 @@ export default function MeetupsPage() {
           {
             label: "How often",
             value: meetups.cadence,
-            detail: "In the week with no talk and no reading group, so there is something every week.",
+            detail: "Every other month, in the week with no talk and no reading group.",
             mark: <RhythmMark weeks={meetups.weeks} />,
           },
           {
@@ -88,7 +88,7 @@ export default function MeetupsPage() {
           noun="meetup"
           cadence={meetups.cadence}
           mark={<RhythmMark size="lg" weeks={meetups.weeks} />}
-          emptyText="Meetups are once a month, in the week with no talk and no reading group. Each one is announced on Luma and Telegram: subscribe and you will hear first."
+          emptyText="Meetups are every two months, in a week with no talk and no reading group. Each one is announced on Luma and Telegram: subscribe and you will hear first."
         />
       </Section>
 

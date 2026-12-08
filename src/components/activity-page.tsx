@@ -16,7 +16,7 @@ import { nameMatches, type EventMatch, type SailEvent } from "@/lib/luma";
 import { useLiveEvents } from "@/lib/live-events";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { site } from "@/content/site";
-import { month, type Activity } from "@/content/activities";
+import { cycle, MONTHS_SHOWN, WEEKS_PER_MONTH, type Activity } from "@/content/activities";
 import { followLinks } from "./Luma";
 import { PastRow, UpcomingRow } from "./events";
 import { Arrow, Button, Checker, SectionRule, SmartLink } from "./blocks";
@@ -316,12 +316,12 @@ export function PaperStackFigure({
   );
 }
 
-/* ---------- The rhythm: a month at SAIL, week by week ---------- */
+/* ---------- The rhythm: two months at SAIL, week by week ---------- */
 
 /**
- * A month at SAIL, one row per week: what is on that week, with what happens every week (the
- * lunch) as a small tag on each row. The weeks of the page's own activity are in red; when that
- * activity is every week, its tags are red instead.
+ * Two months at SAIL side by side, one row per week: what is on that week, with what happens
+ * every week (the lunch) as a small tag on each row. The weeks of the page's own activity are in
+ * red; when that activity is every week, its tags are red instead.
  */
 export function Rhythm({
   own,
@@ -331,47 +331,73 @@ export function Rhythm({
   own: string;
   caption?: ReactNode;
 }) {
-  const weekly = (a: Activity) => a.weeks.length >= month.length;
+  const weekly = (a: Activity) => a.weeks.length >= cycle.length;
+  const months = Array.from({ length: MONTHS_SHOWN }, (_, m) =>
+    cycle.slice(m * WEEKS_PER_MONTH, (m + 1) * WEEKS_PER_MONTH),
+  );
   return (
     <figure>
-      <ol data-inview className="border-t-2 border-ink">
-        {month.map((week, i) => {
-          const mine = week.some((a) => a.href === own && !weekly(a));
-          const main = week.filter((a) => !weekly(a));
-          const every = week.filter(weekly);
-          return (
-            <li
-              key={i}
-              className={`grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-x-4 border-b px-4 py-4 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:px-5 sm:py-5 ${
-                mine ? "border-sail-fill bg-sail-fill text-white" : "border-rule bg-paper"
-              }`}
-            >
-              <span
-                className={`flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.12em] uppercase sm:text-[12px] ${
-                  mine ? "" : "text-ink-2"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`pop block size-2 shrink-0 sm:size-2.5 ${mine ? "bg-white" : "border border-current"}`}
-                  style={vars({ "--delay": `${300 + i * 90}ms` })}
-                />
-                Week {i + 1}
-              </span>
-              <span className="font-display text-[clamp(20px,2.4vw,28px)] leading-tight font-semibold tracking-[-0.02em]">
-                {main.map((a) => a.name).join(" and ")}
-              </span>
-              <span className={`text-[13px] font-medium ${mine ? "text-white/85" : "text-ink-2"}`}>
-                {every.map((a) => (
-                  <span key={a.href} className={`block ${a.href === own ? "font-semibold text-sail-ink" : ""}`}>
-                    <span className="sr-only">and </span>+ {a.name.replace(/^weekly /i, "").toLowerCase()}
-                  </span>
-                ))}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
+      <div data-inview className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
+        {months.map((weeks, m) => (
+          <div key={m}>
+            <p className="label border-b-2 border-ink pb-2">Month {m + 1}</p>
+            <ol>
+              {weeks.map((week, w) => {
+                const mine = week.some((a) => a.href === own && !weekly(a));
+                const main = week.filter((a) => !weekly(a));
+                const every = week.filter(weekly);
+                const small = (a: Activity) => a.name.replace(/^weekly /i, "").toLowerCase();
+                return (
+                  <li
+                    key={w}
+                    className={`grid min-h-16 grid-cols-[4.25rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b px-3 py-3 ${
+                      mine ? "border-sail-fill bg-sail-fill text-white" : "border-rule bg-paper"
+                    }`}
+                  >
+                    <span
+                      className={`flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] uppercase ${
+                        mine ? "" : "text-ink-2"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`pop block size-2 shrink-0 ${mine ? "bg-white" : "border border-current"}`}
+                        style={vars({ "--delay": `${300 + (m * WEEKS_PER_MONTH + w) * 70}ms` })}
+                      />
+                      Week {w + 1}
+                    </span>
+                    {main.length ? (
+                      <>
+                        <span className="font-display text-[clamp(18px,1.9vw,23px)] leading-tight font-semibold tracking-[-0.018em]">
+                          {main.map((a) => a.name).join(" and ")}
+                        </span>
+                        <span className={`text-[13px] font-medium ${mine ? "text-white/85" : "text-ink-2"}`}>
+                          {every.map((a) => (
+                            <span
+                              key={a.href}
+                              className={`block ${a.href === own ? "font-semibold text-sail-ink" : ""}`}
+                            >
+                              <span className="sr-only">and </span>+ {small(a)}
+                            </span>
+                          ))}
+                        </span>
+                      </>
+                    ) : (
+                      <span
+                        className={`col-span-2 text-[15px] ${
+                          every.some((a) => a.href === own) ? "font-semibold text-sail-ink" : "text-ink-2"
+                        }`}
+                      >
+                        {every.length ? `Just ${every.map(small).join(" and ")}` : "Nothing planned"}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        ))}
+      </div>
       {caption && (
         <figcaption className="mt-3 flex gap-3 text-[14px] leading-snug text-ink-2">
           <span aria-hidden="true" className="mt-[7px] h-px w-6 shrink-0 bg-sail" />
@@ -382,18 +408,25 @@ export function Rhythm({
   );
 }
 
-/** The same month as a mark (decorative): four squares, one per week, the activity's weeks in red. */
+/**
+ * The same two months as a mark (decorative): two rows of four squares, a row per month and a
+ * square per week, the activity's weeks in red.
+ */
 export function RhythmMark({ weeks, size = "sm" }: { weeks: number[]; size?: "sm" | "lg" }) {
   const lg = size === "lg";
   return (
-    <span aria-hidden="true" className={`grid w-max grid-cols-4 ${lg ? "gap-1.5" : "gap-[3px]"}`}>
-      {month.map((_, i) => (
+    <span
+      aria-hidden="true"
+      className={`grid w-max ${lg ? "gap-1.5" : "gap-[3px]"}`}
+      style={{ gridTemplateColumns: `repeat(${WEEKS_PER_MONTH}, auto)` }}
+    >
+      {cycle.map((_, i) => (
         <span
           key={i}
-          className={`pop block ${lg ? "size-7 sm:size-9" : "size-[9px]"} ${
+          className={`pop block ${lg ? "size-6 sm:size-7" : "size-[7px]"} ${
             weeks.includes(i + 1) ? "bg-sail" : "border border-ink-2/50"
           }`}
-          style={lg ? vars({ "--delay": `${200 + i * 70}ms` }) : undefined}
+          style={lg ? vars({ "--delay": `${200 + i * 60}ms` }) : undefined}
         />
       ))}
     </span>

@@ -20,7 +20,10 @@ export type Activity = {
   cadence: string;
   /** How often and when, in full */
   when?: string;
-  /** The weeks of a four-week month it falls in (1–4), for the rhythm graphics: [2] is the second week of each month */
+  /**
+   * The weeks it falls in over two months of four weeks, for the rhythm graphics: 1–4 are the
+   * first month, 5–8 the second. [2, 6] is the second week of every month.
+   */
   weeks: number[];
   match: EventMatch;
 };
@@ -33,7 +36,7 @@ export const activities: Activity[] = [
     summary: "Every other Wednesday we discuss a recent AI safety paper. Reading it is the only preparation.",
     cadence: "Every two weeks",
     when: readingGroup.when,
-    weeks: [1, 3],
+    weeks: [1, 3, 5, 7],
     match: "reading group",
   },
   {
@@ -44,7 +47,7 @@ export const activities: Activity[] = [
       "Once a month we invite an expert in AI safety, a researcher or specialist with experience in the field, to give a talk, followed by questions and discussion. Open to everyone.",
     cadence: "Every month",
     when: "Every month, in a week with no reading group",
-    weeks: [2],
+    weeks: [2, 6],
     // (the EPFL x MATS Research Talk, November 2026, was part of the series)
     match: ["ai safety series", "epfl x mats research talk"],
   },
@@ -54,8 +57,8 @@ export const activities: Activity[] = [
     short: "Informal evenings, no agenda",
     summary:
       "Informal evenings with no agenda: come and meet other people in Lausanne who care about AI safety, whatever your background.",
-    cadence: "Every month",
-    when: "Every month, in the week with no talk and no reading group",
+    cadence: "Every two months",
+    when: "Every two months, in the week with no talk and no reading group",
     weeks: [4],
     match: "meetup",
   },
@@ -66,20 +69,26 @@ export const activities: Activity[] = [
     summary: `Every week at ${lunch.time} we have lunch together at the ${lunch.place}, ${lunch.campus}. Bring your own food and join us.`,
     cadence: "Every week",
     when: `Every week, ${lunch.day ? `${lunch.day} ` : ""}${lunch.time}, ${lunch.place}, ${lunch.campus}`,
-    weeks: [1, 2, 3, 4],
+    weeks: [1, 2, 3, 4, 5, 6, 7, 8],
     match: "lunch",
   },
 ];
 
 /**
- * A month at SAIL, in one line: the reading group in weeks 1 and 3, a talk in week 2, a meetup in
- * week 4 (the week with neither), and lunch every week
+ * Two months at SAIL, in one line: the reading group in weeks 1 and 3, a talk in week 2, a meetup
+ * in week 4 (the week with neither) of every other month, and lunch every week
  */
 export const rhythm =
-  "There is something every week: the reading group every two weeks, a talk from the AI Safety Series once a month, and a meetup in the week with neither. And lunch together every week.";
+  "The reading group meets every two weeks and the AI Safety Series once a month. Every two months, a meetup takes the week with neither. And there is lunch together every week.";
 
-/** What is on in each week of a four-week month, in order: month[0] is week 1 */
-export const month: Activity[][] = [1, 2, 3, 4].map((w) => activities.filter((a) => a.weeks.includes(w)));
+/** The graphics show two months of four weeks */
+export const WEEKS_PER_MONTH = 4;
+export const MONTHS_SHOWN = 2;
+
+/** What is on in each week of those two months, in order: cycle[0] is week 1 of month 1 */
+export const cycle: Activity[][] = Array.from({ length: WEEKS_PER_MONTH * MONTHS_SHOWN }, (_, i) =>
+  activities.filter((a) => a.weeks.includes(i + 1)),
+);
 
 /** Where the exact dates are */
 export const datesOnLuma = "Dates are announced on Luma and Telegram.";
