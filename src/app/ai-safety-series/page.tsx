@@ -22,7 +22,7 @@ const series = activities.find((a) => a.href === path)!;
 export const metadata: Metadata = pageMetadata({
   title: "AI Safety Series",
   description:
-    "Talks by experts in AI safety, every two months in Lausanne, followed by questions and discussion. Open to everyone; each talk is announced on Luma.",
+    "A monthly series of talks by experts in AI safety in Lausanne, followed by questions and discussion. Open to everyone; each talk is announced on Luma.",
   path,
 });
 
@@ -51,7 +51,7 @@ export default function AiSafetySeriesPage() {
         path={path}
         cadence={series.cadence}
         when={series.when}
-        mark={<RhythmMark />}
+        mark={<RhythmMark weeks={series.weeks} />}
         title="Experts on the problems they work on."
         lead={`${series.summary} We announce each talk on Luma.`}
         actions={
@@ -70,8 +70,8 @@ export default function AiSafetySeriesPage() {
           {
             label: "How often",
             value: series.cadence,
-            detail: "Taking turns with the meetups: a talk one month, a meetup the next.",
-            mark: <RhythmMark />,
+            detail: "One talk a month, in a week with no reading group.",
+            mark: <RhythmMark weeks={series.weeks} />,
           },
           {
             label: "Speakers",
@@ -104,8 +104,8 @@ export default function AiSafetySeriesPage() {
           match={series.match}
           noun="talk"
           cadence={series.cadence}
-          mark={<RhythmMark size="lg" />}
-          emptyText="Talks are every two months, taking turns with the meetups. Each one is announced on Luma and Telegram: subscribe and you will hear first."
+          mark={<RhythmMark size="lg" weeks={series.weeks} />}
+          emptyText="Talks are once a month, in a week with no reading group. Each one is announced on Luma and Telegram: subscribe and you will hear first."
         />
       </Section>
 

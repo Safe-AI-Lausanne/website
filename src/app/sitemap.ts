@@ -11,6 +11,7 @@ const pages = [
   "/reading-group",
   "/ai-safety-series",
   "/meetups",
+  "/lunch",
   "/events",
   "/projects",
   "/resources",

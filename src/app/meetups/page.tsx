@@ -13,7 +13,7 @@ import {
   Sequence,
 } from "@/components/activity-page";
 import { allEvents, builtAt } from "@/lib/events";
-import { meetup, site } from "@/content/site";
+import { site } from "@/content/site";
 import { activities, rhythm } from "@/content/activities";
 
 const path = "/meetups";
@@ -22,7 +22,7 @@ const meetups = activities.find((a) => a.href === path)!;
 export const metadata: Metadata = pageMetadata({
   title: "Meetups",
   description:
-    "Informal evenings with no agenda, every two months in Lausanne: meet other people who care about AI safety, whatever your background.",
+    "Informal evenings with no agenda, once a month in Lausanne: meet other people who care about AI safety, whatever your background.",
   path,
 });
 
@@ -34,7 +34,7 @@ export default function MeetupsPage() {
         path={path}
         cadence={meetups.cadence}
         when={meetups.when}
-        mark={<RhythmMark first={1} />}
+        mark={<RhythmMark weeks={meetups.weeks} />}
         title="Meet the people working on AI safety in Lausanne."
         lead={meetups.summary}
         actions={
@@ -45,7 +45,7 @@ export default function MeetupsPage() {
             </Button>
           </>
         }
-        media={<Rhythm turns={["Meetup", "Talk"]} first={1} caption={rhythm} />}
+        media={<Rhythm own={path} caption={rhythm} />}
       />
 
       <FactStrip
@@ -53,8 +53,8 @@ export default function MeetupsPage() {
           {
             label: "How often",
             value: meetups.cadence,
-            detail: "Taking turns with the AI Safety Series: a meetup one month, a talk the next.",
-            mark: <RhythmMark first={1} />,
+            detail: "In the week with no talk and no reading group, so there is something every week.",
+            mark: <RhythmMark weeks={meetups.weeks} />,
           },
           {
             label: "Format",
@@ -68,7 +68,7 @@ export default function MeetupsPage() {
           },
           {
             label: "Where",
-            value: meetup?.place ?? "Lausanne",
+            value: "Lausanne",
             detail: "The place is on each Luma event.",
           },
         ]}
@@ -87,8 +87,8 @@ export default function MeetupsPage() {
           match={meetups.match}
           noun="meetup"
           cadence={meetups.cadence}
-          mark={<RhythmMark size="lg" first={1} />}
-          emptyText="Meetups are every two months, taking turns with the AI Safety Series. Each one is announced on Luma and Telegram: subscribe and you will hear first."
+          mark={<RhythmMark size="lg" weeks={meetups.weeks} />}
+          emptyText="Meetups are once a month, in the week with no talk and no reading group. Each one is announced on Luma and Telegram: subscribe and you will hear first."
         />
       </Section>
 

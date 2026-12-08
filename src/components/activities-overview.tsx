@@ -32,7 +32,7 @@ const vars = (v: Record<string, string | number>) => v as CSSProperties;
 const pad = (n: number) => String(n).padStart(2, "0");
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** The details of `when` that the short `cadence` doesn't already say ("Alternating with the meetups"). */
+/** The details of `when` that the short `cadence` doesn't already say ("In a week with no reading group"). */
 function whenDetail(a: Activity) {
   if (!a.when) return datesOnLuma;
   if (!a.when.toLowerCase().startsWith(a.cadence.toLowerCase())) return a.when;
@@ -43,7 +43,7 @@ function whenDetail(a: Activity) {
 /* ---------- Per-activity look ---------- */
 
 type Look = {
-  /** One word, echoing the page headline "Read, listen, meet." */
+  /** One word, echoing the page headline "Read, listen, meet, eat." */
   verb: string;
   /** The link at the bottom of the card */
   more: string;
@@ -65,6 +65,11 @@ const looks: Record<string, Look> = {
     verb: "Meet",
     more: "About the meetups",
     visual: () => <MeetupTable />,
+  },
+  "/lunch": {
+    verb: "Eat",
+    more: "About the lunch",
+    visual: () => <LunchTable />,
   },
 };
 
@@ -231,6 +236,115 @@ function MeetupTable() {
   );
 }
 
+/**
+ * Weekly lunch: a long cafeteria table seen from above, people (squares) along both sides, each
+ * with the lunch box they brought, and the time. On hover one more person brings theirs to the
+ * free seat. Fills its parent (which needs `relative` and, for the hover, `group`).
+ */
+export function LunchTable() {
+  const S = 16; // a person
+  const B = { w: 13, h: 9 }; // a lunch box
+  const seats = [130, 170, 210, 250, 290];
+  const person = (cx: number, cy: number) => ({ x: cx - S / 2, y: cy - S / 2, width: S, height: S });
+  const box = (cx: number, cy: number) => ({ x: cx - B.w / 2, y: cy - B.h / 2, width: B.w, height: B.h });
+  const boxStyle = { ...fill("paper"), stroke: "var(--color-ink)" };
+  // who sits where: [x, colour], "free" for the empty seat
+  const top: [number, string][] = [
+    [seats[0], "ink"],
+    [seats[1], "sail"],
+    [seats[2], "ink"],
+    [seats[3], "free"],
+    [seats[4], "ink"],
+  ];
+  const bottom: [number, string][] = [
+    [seats[0], "ink"],
+    [seats[1], "ink"],
+    [seats[2], "logo"],
+    [seats[3], "sail"],
+    [seats[4], "ink"],
+  ];
+  const walk = "transition-transform duration-[1.1s] ease-out-soft";
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="60 30 300 225"
+      preserveAspectRatio="xMidYMid slice"
+      className="absolute inset-0 size-full"
+    >
+      <defs>
+        <pattern id="sail-lunch-floor" width="20" height="20" patternUnits="userSpaceOnUse">
+          <rect x="9" y="9" width="2" height="2" style={fill("rule")} />
+        </pattern>
+      </defs>
+      <rect width="400" height="300" fill="url(#sail-lunch-floor)" />
+
+      {/* the time, as a tag on the floor */}
+      <g transform="translate(78 44)">
+        <rect width="58" height="24" style={{ ...fill("paper"), stroke: "var(--color-ink)" }} strokeWidth="1.2" />
+        <text
+          x="29"
+          y="16.5"
+          textAnchor="middle"
+          style={{ ...fill("ink"), fontFamily: "var(--font-display)", fontWeight: 600 }}
+          fontSize="13"
+        >
+          12:00
+        </text>
+      </g>
+
+      {/* the table */}
+      <rect
+        x="104"
+        y="118"
+        width="212"
+        height="46"
+        style={{ ...fill("paper"), stroke: "var(--color-ink)" }}
+        strokeWidth="1.5"
+      />
+
+      {/* people along the table, each with a lunch box in front of them */}
+      {top.map(([x, who]) =>
+        who === "free" ? (
+          <rect
+            key={`t${x}`}
+            {...person(x, 98)}
+            style={{ fill: "none", stroke: "var(--color-ink-2)" }}
+            strokeDasharray="3 2.5"
+            strokeWidth="1.2"
+          />
+        ) : (
+          <g key={`t${x}`}>
+            <rect {...person(x, 98)} style={fill(who)} />
+            <rect {...box(x, 130)} style={boxStyle} strokeWidth="1.1" />
+          </g>
+        ),
+      )}
+      {bottom.map(([x, who]) => (
+        <g key={`b${x}`}>
+          {who === "logo" ? (
+            // the checkered mark of the logo, as one of the people
+            <g transform={`translate(${x - 8} 176)`}>
+              <rect width="8" height="8" style={fill("sail")} />
+              <rect x="8" y="8" width="8" height="8" style={fill("sail")} />
+              <rect x="8" width="8" height="8" style={fill("ink")} />
+              <rect y="8" width="8" height="8" style={fill("ink")} />
+            </g>
+          ) : (
+            <rect {...person(x, 184)} style={fill(who)} />
+          )}
+          <rect {...box(x, 152)} style={boxStyle} strokeWidth="1.1" />
+        </g>
+      ))}
+
+      {/* someone arriving with their lunch box, for the free seat */}
+      <g className={`${walk} group-hover:translate-x-[-82px] group-hover:translate-y-[52px]`}>
+        <rect {...person(332, 46)} style={fill("sail")} />
+        <rect {...box(332, 78)} style={boxStyle} strokeWidth="1.1" />
+      </g>
+    </svg>
+  );
+}
+
 /** For an activity added later without a visual of its own: a field of checkered marks. */
 function CheckerField() {
   return (
@@ -380,7 +494,7 @@ function ActivityCard({
   );
 }
 
-/** The three activities side by side (stacked, picture beside the text, on tablets). */
+/** The activities side by side (stacked, picture beside the text, on tablets). */
 export function ActivityCards({
   events: built,
   builtAt,
@@ -392,7 +506,7 @@ export function ActivityCards({
   const events = useLiveEvents(built);
   const now = useNow(builtAt);
   return (
-    <div className="grid gap-y-16 md:gap-y-14 xl:grid-cols-3 xl:gap-x-8">
+    <div className="grid gap-y-16 md:gap-y-14 xl:grid-cols-4 xl:gap-x-6">
       {activities.map((a, i) => (
         <ActivityCard
           key={a.href}
@@ -415,6 +529,11 @@ const starts: {
   preparation: string;
   note?: string;
 }[] = [
+  {
+    href: "/lunch",
+    question: "Want to start with lunch?",
+    preparation: "Bring your own food",
+  },
   {
     href: "/meetups",
     question: "Want to meet people first?",
@@ -440,7 +559,7 @@ export function WhereToStart() {
     return a ? [{ ...s, activity: a }] : [];
   });
   return (
-    <ul className="grid border-t border-l border-rule lg:grid-cols-3 lg:grid-rows-[auto_auto]">
+    <ul className="grid border-t border-l border-rule lg:grid-cols-4 lg:grid-rows-[auto_auto]">
       {rows.map((r, i) => (
         <li
           key={r.href}
@@ -485,72 +604,53 @@ export function WhereToStart() {
 
 /* ---------- Rhythm ---------- */
 
-const MONTHS = 4;
+const WEEKS = 4;
 
-/** Marks per month for each activity: positions across the month, from 0 to 1. */
-const rhythmRows: {
-  href: string;
-  marks: (month: number) => number[];
-  mark: string;
-}[] = [
-  // every two weeks: two sessions a month
-  {
-    href: "/reading-group",
-    marks: () => [0.25, 0.75],
-    mark: "size-2.5 bg-ink",
-  },
-  // talks and meetups take turns: one or the other every month
-  {
-    href: "/ai-safety-series",
-    marks: (m) => (m % 2 === 0 ? [0.5] : []),
-    mark: "size-4 bg-sail",
-  },
-  {
-    href: "/meetups",
-    marks: (m) => (m % 2 === 1 ? [0.5] : []),
-    mark: "size-4 border-2 border-ink bg-paper",
-  },
-];
+/** How each activity's mark looks in the chart; an activity not listed gets the last one. */
+const markLooks: Record<string, string> = {
+  "/reading-group": "size-2.5 bg-ink",
+  "/ai-safety-series": "size-4 bg-sail",
+  "/meetups": "size-4 border-2 border-ink bg-paper",
+  "/lunch": "size-2.5 border-2 border-sail bg-paper",
+};
+const otherMark = "size-3 bg-ink-2";
 
 /**
- * How often each activity happens, and how they fit together over a few months, drawn from
- * their cadence only: the reading group every two weeks, talks and meetups in alternate months.
- * Schematic, not a calendar (no dates).
+ * How often each activity happens and how they fit into a month, week by week, from each
+ * activity's `weeks`: the reading group in weeks 1 and 3, a talk in week 2, a meetup in week 4,
+ * lunch every week. Schematic, not a calendar (no dates).
  */
 export function RhythmChart({ delay = 0 }: { delay?: number }) {
-  const rows = rhythmRows.flatMap((r) => {
-    const a = activities.find((x) => x.href === r.href);
-    return a ? [{ ...r, activity: a }] : [];
-  });
-  const months = Array.from({ length: MONTHS }, (_, m) => m);
+  const weeks = Array.from({ length: WEEKS }, (_, w) => w);
   const row =
     "grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] items-center gap-x-4 sm:grid-cols-[10rem_minmax(0,1fr)]";
   return (
     <figure>
       <div className="border-t-2 border-ink">
         <div className={`${row} pt-3 pb-2`} aria-hidden="true">
-          <span className="label">How often</span>
+          <span className="label">A month</span>
           <span className="grid grid-cols-4">
-            {months.map((m) => (
+            {weeks.map((w) => (
               <span
-                key={m}
+                key={w}
                 className="border-l border-rule pl-2 text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase"
               >
-                <span className="max-sm:hidden">Month </span>
-                {m + 1}
+                <span className="max-sm:hidden">Week </span>
+                <span className="sm:hidden">W</span>
+                {w + 1}
               </span>
             ))}
           </span>
         </div>
         <ul>
-          {rows.map((r, i) => (
-            <li key={r.href} className={`${row} border-t border-rule py-3.5`}>
-              <Link href={r.href} className="group/row leading-tight">
+          {activities.map((a, i) => (
+            <li key={a.href} className={`${row} border-t border-rule py-3.5`}>
+              <Link href={a.href} className="group/row leading-tight">
                 <span className="block text-[15px] font-semibold transition-colors group-hover/row:text-sail-ink">
-                  {r.activity.name}
+                  {a.name}
                 </span>
                 <span className="mt-0.5 block text-[14px] text-ink-2">
-                  {r.activity.cadence}
+                  {a.cadence}
                 </span>
               </Link>
               <span
@@ -558,18 +658,16 @@ export function RhythmChart({ delay = 0 }: { delay?: number }) {
                 className="relative grid h-7 grid-cols-4"
               >
                 <span className="absolute inset-x-0 top-1/2 h-px bg-rule" />
-                {months.map((m) => (
-                  <span key={m} className="relative border-l border-rule">
-                    {r.marks(m).map((x) => (
+                {weeks.map((w) => (
+                  <span key={w} className="relative border-l border-rule">
+                    {a.weeks.includes(w + 1) && (
                       <span
-                        key={x}
-                        className={`pop-in absolute top-1/2 -translate-1/2 ${r.mark}`}
+                        className={`pop-in absolute top-1/2 left-1/2 -translate-1/2 ${markLooks[a.href] ?? otherMark}`}
                         style={vars({
-                          left: `${x * 100}%`,
-                          "--delay": `${delay + Math.round((m + x) * 140) + i * 60}ms`,
+                          "--delay": `${delay + Math.round((w + 0.5) * 140) + i * 60}ms`,
                         })}
                       />
-                    ))}
+                    )}
                   </span>
                 ))}
               </span>

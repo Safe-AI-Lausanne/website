@@ -34,7 +34,7 @@ export default function Home() {
           )
         }
         title="Helping make advanced AI safe, starting from Lausanne."
-        lead="Safe AI Lausanne (SAIL) is an AI safety community in Lausanne. We run a reading group, the AI Safety Series of talks and informal meetups, and help members start research projects."
+        lead="Safe AI Lausanne (SAIL) is an AI safety community in Lausanne. We run a reading group, the AI Safety Series of monthly talks, informal meetups and a weekly lunch, and help members start research projects."
         actions={
           <>
             <Button href="/events">See upcoming events</Button>
@@ -76,7 +76,7 @@ export default function Home() {
         id="activities"
         index={2}
         label="Activities"
-        title="Three ways to take part."
+        title="Four ways to take part."
         lead={rhythm}
         aside={
           <Button href="/activities" variant="text">
@@ -86,6 +86,7 @@ export default function Home() {
       >
         <Blocks
           numbered
+          cols={4}
           items={activities.map((a) => ({
             title: a.name,
             text: (

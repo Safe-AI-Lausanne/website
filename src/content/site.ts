@@ -7,7 +7,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lausanne.aisafety.ch",
   // Used for search results, link previews and the web app manifest (not shown on the pages).
   description:
-    "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne: a reading group, expert talks, informal meetups, and help to start research projects.",
+    "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne: a reading group, monthly expert talks, informal meetups, a weekly lunch, and help to start research projects.",
   // Google Search Console: the code from its "HTML tag" verification (the content="..." part). Empty: none.
   googleVerification: "",
   email: "lausanne@aisafety.ch",
@@ -46,10 +46,6 @@ export const funders: { name: string; note?: string; url: string; about: string 
     about: "Runs courses on AI safety and funds people working in the field.",
   },
 ];
-
-// Weekly drop-in meetup. Set to null while there is none (it is hidden everywhere then).
-// Example: { day: "Fridays", time: "12:00–13:00", place: "EPFL" }
-export const meetup: { day: string; time: string; place: string } | null = null;
 
 // Call for volunteers on the home page and the Get involved page. Set to null to hide it.
 export const volunteerCall: { title: string; text: string; formUrl: string } | null = {

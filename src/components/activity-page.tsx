@@ -1,8 +1,8 @@
 "use client";
 
 /*
- * Building blocks for the page of a single activity (AI Safety Series, Meetups, and later the
- * Reading group): a hero with the activity's name and cadence, a strip of key facts, the next
+ * Building blocks for the page of a single activity (Reading group, AI Safety Series, Meetups,
+ * Weekly lunch): a hero with the activity's name and cadence, a strip of key facts, the next
  * date (or what to expect when none is set), past dates, a short sequence of steps, and a
  * closing band to follow the calendar.
  *
@@ -16,6 +16,7 @@ import { nameMatches, type EventMatch, type SailEvent } from "@/lib/luma";
 import { useLiveEvents } from "@/lib/live-events";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { site } from "@/content/site";
+import { month, type Activity } from "@/content/activities";
 import { followLinks } from "./Luma";
 import { PastRow, UpcomingRow } from "./events";
 import { Arrow, Button, Checker, SectionRule, SmartLink } from "./blocks";
@@ -94,8 +95,8 @@ function RiseWords({ text }: { text: string }) {
 const afterWords = (text: string, extra = 0) => `${260 + text.split(" ").length * 55 + extra}ms`;
 
 /**
- * "alternating with the meetups" from cadence "Every two months" and when "Every two months,
- * alternating with the meetups"; the whole of `when` when it says something else
+ * "in a week with no reading group" from cadence "Every month" and when "Every month, in a week
+ * with no reading group"; the whole of `when` when it says something else
  * ("Every other Wednesday, 18:30–20:00, during the semester").
  */
 function whenDetail(cadence: string, when?: string) {
@@ -124,9 +125,9 @@ export function ActivityHero({
   name: string;
   /** The page's address: also describes the breadcrumb to search engines */
   path: string;
-  /** How often, in a few words, shown big in red: "Every two months" */
+  /** How often, in a few words, shown big in red: "Every month" */
   cadence: string;
-  /** How often and when in full: what it adds to `cadence` follows it ("· alternating with the meetups") */
+  /** How often and when in full: what it adds to `cadence` follows it ("· in a week with no reading group") */
   when?: string;
   /** A small mark before the cadence, e.g. <RhythmMark /> (default: the checkered mark) */
   mark?: ReactNode;
@@ -315,59 +316,62 @@ export function PaperStackFigure({
   );
 }
 
-/* ---------- The rhythm: two activities taking turns, month by month ---------- */
+/* ---------- The rhythm: a month at SAIL, week by week ---------- */
 
 /**
- * Two activities that take turns (one or the other every month), drawn as a checkerboard:
- * on a grid three months wide, alternating months fall into the checkered mark of the logo.
- * The page's own activity is in red.
+ * A month at SAIL, one row per week: what is on that week, with what happens every week (the
+ * lunch) as a small tag on each row. The weeks of the page's own activity are in red; when that
+ * activity is every week, its tags are red instead.
  */
 export function Rhythm({
-  turns,
+  own,
   caption,
-  months = 6,
-  first = 0,
 }: {
-  /** The two activities: the first is the page's own, in red */
-  turns: [string, string];
+  /** The page's activity (its href): its weeks are in red */
+  own: string;
   caption?: ReactNode;
-  months?: number;
-  /** Which of `turns` falls in month 1. Every page shows the same order: the talk in month 1, the meetup in month 2 */
-  first?: 0 | 1;
 }) {
-  const cells = Array.from({ length: months }, (_, i) => (i + first) % 2);
+  const weekly = (a: Activity) => a.weeks.length >= month.length;
   return (
     <figure>
-      <div
-        role="img"
-        aria-label={`${turns[0]} and ${turns[1].toLowerCase()} take turns, one or the other every month.`}
-        data-inview
-        className="grid grid-cols-3 border-t border-l border-rule"
-      >
-        {cells.map((t, i) => (
-          <div
-            key={i}
-            className={`relative flex aspect-square flex-col justify-between border-r border-b p-3.5 sm:p-5 ${
-              t === 0 ? "border-sail-fill bg-sail-fill text-white" : "border-rule bg-paper text-ink-2"
-            }`}
-          >
-            <span className="flex items-center justify-between text-[11px] font-semibold tracking-[0.12em] uppercase sm:text-[12px]">
-              <span>Month {i + 1}</span>
-              <span
-                className={`pop block size-2 sm:size-2.5 ${t === 0 ? "bg-white" : "border border-current"}`}
-                style={vars({ "--delay": `${300 + i * 90}ms` })}
-              />
-            </span>
-            <span
-              className={`font-display text-[clamp(20px,3.2vw,34px)] leading-none font-semibold tracking-[-0.02em] ${
-                t === 0 ? "" : "text-ink"
+      <ol data-inview className="border-t-2 border-ink">
+        {month.map((week, i) => {
+          const mine = week.some((a) => a.href === own && !weekly(a));
+          const main = week.filter((a) => !weekly(a));
+          const every = week.filter(weekly);
+          return (
+            <li
+              key={i}
+              className={`grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-x-4 border-b px-4 py-4 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:px-5 sm:py-5 ${
+                mine ? "border-sail-fill bg-sail-fill text-white" : "border-rule bg-paper"
               }`}
             >
-              {turns[t]}
-            </span>
-          </div>
-        ))}
-      </div>
+              <span
+                className={`flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.12em] uppercase sm:text-[12px] ${
+                  mine ? "" : "text-ink-2"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`pop block size-2 shrink-0 sm:size-2.5 ${mine ? "bg-white" : "border border-current"}`}
+                  style={vars({ "--delay": `${300 + i * 90}ms` })}
+                />
+                Week {i + 1}
+              </span>
+              <span className="font-display text-[clamp(20px,2.4vw,28px)] leading-tight font-semibold tracking-[-0.02em]">
+                {main.map((a) => a.name).join(" and ")}
+              </span>
+              <span className={`text-[13px] font-medium ${mine ? "text-white/85" : "text-ink-2"}`}>
+                {every.map((a) => (
+                  <span key={a.href} className={`block ${a.href === own ? "font-semibold text-sail-ink" : ""}`}>
+                    <span className="sr-only">and </span>+ {a.name.replace(/^weekly /i, "").toLowerCase()}
+                  </span>
+                ))}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
       {caption && (
         <figcaption className="mt-3 flex gap-3 text-[14px] leading-snug text-ink-2">
           <span aria-hidden="true" className="mt-[7px] h-px w-6 shrink-0 bg-sail" />
@@ -378,24 +382,16 @@ export function Rhythm({
   );
 }
 
-/** The same rhythm as a mark (decorative): six squares, the page's own months in red (from month 1, or month 2 with `first` 1). */
-export function RhythmMark({
-  months = 6,
-  size = "sm",
-  first = 0,
-}: {
-  months?: number;
-  size?: "sm" | "lg";
-  first?: 0 | 1;
-}) {
+/** The same month as a mark (decorative): four squares, one per week, the activity's weeks in red. */
+export function RhythmMark({ weeks, size = "sm" }: { weeks: number[]; size?: "sm" | "lg" }) {
   const lg = size === "lg";
   return (
-    <span aria-hidden="true" className={`grid w-max grid-cols-3 ${lg ? "gap-1.5" : "gap-[3px]"}`}>
-      {Array.from({ length: months }, (_, i) => (
+    <span aria-hidden="true" className={`grid w-max grid-cols-4 ${lg ? "gap-1.5" : "gap-[3px]"}`}>
+      {month.map((_, i) => (
         <span
           key={i}
           className={`pop block ${lg ? "size-7 sm:size-9" : "size-[9px]"} ${
-            (i + first) % 2 ? "border border-ink-2/50" : "bg-sail"
+            weeks.includes(i + 1) ? "bg-sail" : "border border-ink-2/50"
           }`}
           style={lg ? vars({ "--delay": `${200 + i * 70}ms` }) : undefined}
         />

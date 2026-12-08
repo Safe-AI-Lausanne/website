@@ -8,6 +8,7 @@ import {
   FollowBand,
   NextUp,
   PaperStackFigure,
+  RhythmMark,
   Sequence,
   SplitSection,
 } from "@/components/activity-page";
@@ -41,6 +42,7 @@ export default function ReadingGroupPage() {
         path={path}
         cadence={group.cadence}
         when={group.when}
+        mark={<RhythmMark weeks={group.weeks} />}
         title="One paper, one evening, a good discussion."
         lead="Every other Wednesday during the semester we read a recent AI safety paper and talk it through. Newcomers and experts are equally welcome."
         actions={
@@ -56,7 +58,12 @@ export default function ReadingGroupPage() {
 
       <FactStrip
         facts={[
-          { label: "How often", value: group.cadence, detail: "Wednesdays, 18:30–20:00, during the semester." },
+          {
+            label: "How often",
+            value: group.cadence,
+            detail: "Wednesdays, 18:30–20:00, during the semester.",
+            mark: <RhythmMark weeks={group.weeks} />,
+          },
           { label: "Where", value: "EPFL campus", detail: "The room is on each Luma event." },
           { label: "Format", value: "Paper and discussion", detail: "A short presentation, then open discussion." },
           { label: "Who", value: "Open to all", detail: "Newcomers and experts alike." },
@@ -71,6 +78,7 @@ export default function ReadingGroupPage() {
           match={group.match}
           noun="session"
           cadence={group.cadence}
+          mark={<RhythmMark size="lg" weeks={group.weeks} />}
           emptyText="The reading group meets every other Wednesday during the semester. Each session is on Luma, and its paper is announced on Telegram."
         />
       </Section>

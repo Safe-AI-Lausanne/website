@@ -48,7 +48,7 @@ export default function ContactPage() {
             { title: "Join the Telegram group", text: "Announcements, papers and discussion all happen there." },
             {
               title: "Come to an event",
-              text: "A reading-group session, a talk or a meetup is a good first step. Upcoming dates are on the Events page.",
+              text: "A lunch, a reading-group session, a talk or a meetup is a good first step. Upcoming dates are on the Events page.",
             },
             {
               title: "Find your thing",
@@ -68,10 +68,15 @@ export default function ContactPage() {
             },
             {
               title: "AI Safety Series",
-              text: "Talks by experts in AI safety, every two months.",
+              text: "Talks by experts in AI safety, once a month.",
               href: "/ai-safety-series",
             },
-            { title: "Meetups", text: "Informal evenings with no agenda, every two months.", href: "/meetups" },
+            { title: "Meetups", text: "Informal evenings with no agenda, once a month.", href: "/meetups" },
+            {
+              title: "Weekly lunch",
+              text: "Lunch together every week at the BC cafeteria. Bring your own food.",
+              href: "/lunch",
+            },
             {
               title: "Research",
               text: "Selected papers by SAIL members on AI safety.",
