@@ -22,6 +22,7 @@ import {
   WEEKS_PER_MONTH,
   type Activity,
 } from "@/content/activities";
+import { lunch } from "@/content/lunch";
 import { papersRead, readingGroup } from "@/content/reading-group";
 import { Arrow, Checker } from "./blocks";
 
@@ -283,15 +284,15 @@ export function LunchTable() {
 
       {/* the time, as a tag on the floor */}
       <g transform="translate(78 44)">
-        <rect width="58" height="24" style={{ ...fill("paper"), stroke: "var(--color-ink)" }} strokeWidth="1.2" />
+        <rect width={lunch.day ? 80 : 58} height="24" style={{ ...fill("paper"), stroke: "var(--color-ink)" }} strokeWidth="1.2" />
         <text
-          x="29"
+          x={lunch.day ? 40 : 29}
           y="16.5"
           textAnchor="middle"
           style={{ ...fill("ink"), fontFamily: "var(--font-display)", fontWeight: 600 }}
           fontSize="13"
         >
-          12:00
+          {lunch.day ? `${lunch.day.slice(0, 3)} ${lunch.time}` : lunch.time}
         </text>
       </g>
 

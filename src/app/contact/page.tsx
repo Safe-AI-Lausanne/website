@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { Blocks, Button, Faq, InfoRows, NumberedSteps, PageHeader, RowList, Section } from "@/components/blocks";
 import { site, volunteerCall } from "@/content/site";
 import { faqs } from "@/content/faq";
+import { lunch, lunchEvery } from "@/content/lunch";
 
 const path = "/contact";
 
@@ -74,7 +75,7 @@ export default function ContactPage() {
             },
             {
               title: "Weekly lunch",
-              text: "Lunch together every week at the BC cafeteria. Bring your own food.",
+              text: `Lunch together ${lunchEvery} at ${lunch.time} at the ${lunch.place}. Bring your own food.`,
               href: "/lunch",
             },
             {

@@ -5,17 +5,14 @@ import { ActivityHero, FactStrip, FollowBand, Rhythm, RhythmMark, Sequence } fro
 import { LunchTable } from "@/components/activities-overview";
 import { site } from "@/content/site";
 import { activities, rhythm } from "@/content/activities";
-import { lunch } from "@/content/lunch";
+import { lunch, lunchEvery, lunchWhen } from "@/content/lunch";
 
 const path = "/lunch";
 const weekly = activities.find((a) => a.href === path)!;
 
-// "12:00", or "Thursdays at 12:00" once the day is set in src/content/lunch.ts
-const when = lunch.day ? `${lunch.day} at ${lunch.time}` : lunch.time;
-
 export const metadata: Metadata = pageMetadata({
   title: "Weekly lunch",
-  description: `Lunch together every week at ${lunch.time} at the ${lunch.place}, ${lunch.campus}. Bring your own food and meet other people interested in AI safety. Open to everyone.`,
+  description: `Lunch together ${lunchEvery} at ${lunch.time} at the ${lunch.place}, ${lunch.campus}. Bring your own food and meet other people interested in AI safety. Open to everyone.`,
   path,
 });
 
@@ -46,7 +43,8 @@ export default function LunchPage() {
             <figcaption className="mt-3 flex gap-3 text-[14px] leading-snug text-ink-2">
               <span aria-hidden="true" className="mt-[7px] h-px w-6 shrink-0 bg-sail" />
               <span>
-                Every week at {lunch.time}, {lunch.place}, {lunch.campus}.
+                {lunchEvery.charAt(0).toUpperCase() + lunchEvery.slice(1)} at {lunch.time}, {lunch.place},{" "}
+                {lunch.campus}.
               </span>
             </figcaption>
           </figure>
@@ -58,7 +56,7 @@ export default function LunchPage() {
           {
             label: "How often",
             value: weekly.cadence,
-            detail: `${when}, every week.`,
+            detail: `${lunchWhen}, every week.`,
             mark: <RhythmMark weeks={weekly.weeks} />,
           },
           {
@@ -92,8 +90,8 @@ export default function LunchPage() {
               text: "Pack a lunch or bring whatever you like to eat.",
             },
             {
-              title: `Come at ${lunch.time}`,
-              text: `To the ${lunch.place}, ${lunch.campus}${lunch.day ? `, on ${lunch.day.toLowerCase()}` : ""}.`,
+              title: `Come ${lunch.day ? `on ${lunchWhen}` : `at ${lunch.time}`}`,
+              text: `To the ${lunch.place}, ${lunch.campus}.`,
             },
             {
               title: "Join us",

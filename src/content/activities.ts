@@ -7,7 +7,7 @@
 // e.g. "AI Safety Series: <title>", or add an event's name to the list.
 
 import type { EventMatch } from "@/lib/luma";
-import { lunch } from "./lunch";
+import { lunch, lunchEvery, lunchWhen } from "./lunch";
 import { readingGroup } from "./reading-group";
 
 export type Activity = {
@@ -67,9 +67,9 @@ export const activities: Activity[] = [
     name: "Weekly lunch",
     href: "/lunch",
     short: "Lunch together, bring your own food",
-    summary: `Every week at ${lunch.time} we have lunch together at the ${lunch.place}, ${lunch.campus}. Bring your own food and join us.`,
+    summary: `${lunchEvery.charAt(0).toUpperCase()}${lunchEvery.slice(1)} at ${lunch.time} we have lunch together at the ${lunch.place}, ${lunch.campus}. Bring your own food and join us.`,
     cadence: "Every week",
-    when: `Every week, ${lunch.day ? `${lunch.day} ` : ""}${lunch.time}, ${lunch.place}, ${lunch.campus}`,
+    when: `Every week, ${lunchWhen}, ${lunch.place}, ${lunch.campus}`,
     weeks: [1, 2, 3, 4, 5, 6, 7, 8],
     match: "lunch",
   },
