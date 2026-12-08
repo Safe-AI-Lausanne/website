@@ -22,7 +22,7 @@ const meetups = activities.find((a) => a.href === path)!;
 export const metadata: Metadata = pageMetadata({
   title: "Meetups",
   description:
-    "Informal evenings with no agenda, every two months in Lausanne: meet other people who care about AI safety, whatever your background.",
+    "Relaxed evenings with no agenda, once a month in Lausanne: hang out with other people who care about AI safety, whatever your background.",
   path,
 });
 
@@ -53,13 +53,13 @@ export default function MeetupsPage() {
           {
             label: "How often",
             value: meetups.cadence,
-            detail: "Every other month, in the week with no talk and no reading group.",
+            detail: "Taking turns with the talks, in the weeks between reading-group sessions.",
             mark: <RhythmMark weeks={meetups.weeks} />,
           },
           {
             label: "Format",
-            value: "Informal, no agenda",
-            detail: "No set programme and no preparation: just conversation.",
+            value: "Relaxed, no agenda",
+            detail: "No programme, no talk and no preparation: just hanging out.",
           },
           {
             label: "Who",
@@ -88,14 +88,14 @@ export default function MeetupsPage() {
           noun="meetup"
           cadence={meetups.cadence}
           mark={<RhythmMark size="lg" weeks={meetups.weeks} />}
-          emptyText="Meetups are every two months, in a week with no talk and no reading group. Each one is announced on Luma and Telegram: subscribe and you will hear first."
+          emptyText="Meetups are once a month, taking turns with the talks in the weeks between reading-group sessions. Each one is announced on Luma and Telegram: subscribe and you will hear first."
         />
       </Section>
 
       <Section
         index={2}
         label="How it works"
-        title="No agenda, no preparation. Just come and talk."
+        title="No agenda, no preparation. Just come and hang out."
         lead="Talk about what you are reading or working on, ask questions, and find people to work with."
       >
         <Sequence

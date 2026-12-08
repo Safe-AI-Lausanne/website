@@ -46,7 +46,7 @@ function whenDetail(a: Activity) {
 /* ---------- Per-activity look ---------- */
 
 type Look = {
-  /** One word, echoing the page headline "Read, listen, meet, eat." */
+  /** One word, echoing the page headline "Read, meet, listen, eat." */
   verb: string;
   /** The link at the bottom of the card */
   more: string;
@@ -618,8 +618,8 @@ const otherMark = "size-3 bg-ink-2";
 
 /**
  * How often each activity happens and how they fit together over two months, week by week, from
- * each activity's `weeks`: the reading group every two weeks, a talk in week 2 of each month, a
- * meetup in week 4 of every other month, lunch every week. Schematic, not a calendar (no dates).
+ * each activity's `weeks`: the reading group every two weeks, with a meetup and a talk taking turns
+ * in the weeks between, and lunch every week. Schematic, not a calendar (no dates).
  */
 export function RhythmChart({ delay = 0 }: { delay?: number }) {
   const weeks = cycle.map((_, w) => w);

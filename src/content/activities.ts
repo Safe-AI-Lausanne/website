@@ -1,4 +1,5 @@
-// SAIL's regular activities: the Activities menu, the Activities page and the home page list them.
+// SAIL's regular activities: the Activities menu, the Activities page and the home page list them,
+// in the order of a month: reading group (week 1), meetup (week 2), reading group, talk (week 4).
 // Each one also has its own page (src/app/<page>/page.tsx).
 //
 // `match` picks the activity's events from the Luma calendar: an event belongs to it when its name
@@ -40,27 +41,27 @@ export const activities: Activity[] = [
     match: "reading group",
   },
   {
+    name: "Meetups",
+    href: "/meetups",
+    short: "Relaxed evenings, just to hang out",
+    summary:
+      "Relaxed evenings with no agenda, just to hang out: meet other people in Lausanne who care about AI safety, whatever your background.",
+    cadence: "Every month",
+    when: "Every month, taking turns with the talks",
+    weeks: [2, 6],
+    match: "meetup",
+  },
+  {
     name: "AI Safety Series",
     href: "/ai-safety-series",
     short: "Monthly talks by experts in AI safety",
     summary:
       "Once a month we invite an expert in AI safety, a researcher or specialist with experience in the field, to give a talk, followed by questions and discussion. Open to everyone.",
     cadence: "Every month",
-    when: "Every month, in a week with no reading group",
-    weeks: [2, 6],
+    when: "Every month, taking turns with the meetups",
+    weeks: [4, 8],
     // (the EPFL x MATS Research Talk, November 2026, was part of the series)
     match: ["ai safety series", "epfl x mats research talk"],
-  },
-  {
-    name: "Meetups",
-    href: "/meetups",
-    short: "Informal evenings, no agenda",
-    summary:
-      "Informal evenings with no agenda: come and meet other people in Lausanne who care about AI safety, whatever your background.",
-    cadence: "Every two months",
-    when: "Every two months, in the week with no talk and no reading group",
-    weeks: [4],
-    match: "meetup",
   },
   {
     name: "Weekly lunch",
@@ -75,11 +76,11 @@ export const activities: Activity[] = [
 ];
 
 /**
- * Two months at SAIL, in one line: the reading group in weeks 1 and 3, a talk in week 2, a meetup
- * in week 4 (the week with neither) of every other month, and lunch every week
+ * A month at SAIL, in one line: the reading group in weeks 1 and 3, a meetup in week 2, a talk in
+ * week 4, and lunch every week
  */
 export const rhythm =
-  "The reading group meets every two weeks and the AI Safety Series once a month. Every two months, a meetup takes the week with neither. And there is lunch together every week.";
+  "The reading group meets every two weeks. In the weeks between, a meetup and a talk from the AI Safety Series take turns, so each is once a month. And there is lunch together every week.";
 
 /** The graphics show two months of four weeks */
 export const WEEKS_PER_MONTH = 4;

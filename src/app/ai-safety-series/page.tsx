@@ -70,7 +70,7 @@ export default function AiSafetySeriesPage() {
           {
             label: "How often",
             value: series.cadence,
-            detail: "One talk a month, in a week with no reading group.",
+            detail: "Taking turns with the meetups, in the weeks between reading-group sessions.",
             mark: <RhythmMark weeks={series.weeks} />,
           },
           {
@@ -105,7 +105,7 @@ export default function AiSafetySeriesPage() {
           noun="talk"
           cadence={series.cadence}
           mark={<RhythmMark size="lg" weeks={series.weeks} />}
-          emptyText="Talks are once a month, in a week with no reading group. Each one is announced on Luma and Telegram: subscribe and you will hear first."
+          emptyText="Talks are once a month, taking turns with the meetups in the weeks between reading-group sessions. Each one is announced on Luma and Telegram: subscribe and you will hear first."
         />
       </Section>
 

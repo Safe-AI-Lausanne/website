@@ -17,7 +17,7 @@ const path = "/activities";
 export const metadata: Metadata = pageMetadata({
   title: "Activities",
   description:
-    "Four ways to take part in AI safety in Lausanne: a reading group every two weeks, monthly expert talks, meetups every two months and lunch together every week. Open to everyone.",
+    "Four ways to take part in AI safety in Lausanne: a reading group every two weeks, a meetup and an expert talk each month, and lunch together every week. Open to everyone.",
   path,
 });
 
@@ -38,7 +38,7 @@ export default function ActivitiesPage() {
     <>
       <JsonLd data={breadcrumbJsonLd("Activities", path)} />
       <ActivitiesHero
-        title="Read, listen, meet, eat."
+        title="Read, meet, listen, eat."
         lead="SAIL, the AI safety community in Lausanne, has four regular activities, so there is something every week. None of them needs a background in AI: start with whichever suits you."
         actions={
           <>
