@@ -8,13 +8,14 @@ import {
   FollowBand,
   NextUp,
   PaperStackFigure,
+  Rhythm,
   RhythmMark,
   Sequence,
   SplitSection,
 } from "@/components/activity-page";
 import { allEvents, builtAt } from "@/lib/events";
 import { site } from "@/content/site";
-import { activities } from "@/content/activities";
+import { activities, rhythm } from "@/content/activities";
 import { papersRead } from "@/content/reading-group";
 import { resourceGroups } from "@/content/resources";
 
@@ -83,7 +84,13 @@ export default function ReadingGroupPage() {
         />
       </Section>
 
-      <Section index={2} label="How it works" title="Read the paper, then come and discuss it.">
+      <Section index={2} label="The schedule" title="Where the reading group fits in the month.">
+        <div className="max-w-4xl">
+          <Rhythm own={path} caption={rhythm} />
+        </div>
+      </Section>
+
+      <Section index={3} label="How it works" title="Read the paper, then come and discuss it.">
         <Sequence
           steps={[
             { title: "Join the Telegram group", text: "The paper for each session is announced there." },
@@ -94,7 +101,7 @@ export default function ReadingGroupPage() {
         />
       </Section>
 
-      <Section index={3} label="Papers we’ve read" title="Recent sessions.">
+      <Section index={4} label="Papers we’ve read" title="Recent sessions.">
         <ol className="border-t border-rule">
           {papersRead.map((p) => (
             <li key={p.url} className="border-b border-rule" data-reveal>
@@ -120,7 +127,7 @@ export default function ReadingGroupPage() {
 
       {startHere && (
         <SplitSection
-          index={4}
+          index={5}
           label="New to the field?"
           title="Good reading before your first session."
           lead="No background is needed to join. If you would like some context first, start here."
@@ -130,7 +137,7 @@ export default function ReadingGroupPage() {
       )}
 
       <SplitSection
-        index={5}
+        index={6}
         label="Get involved"
         title="Which paper should we read next?"
         lead={

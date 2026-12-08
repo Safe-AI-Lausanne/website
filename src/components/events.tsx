@@ -34,10 +34,13 @@ function fullWhen(e: SailEvent) {
 }
 
 /** The kind of event: as set in src/content/event-kinds.ts, else roughly, from its name. */
-function kind(e: SailEvent) {
+export function eventKind(e: Pick<SailEvent, "id" | "name">) {
   if (eventKinds[e.id]) return eventKinds[e.id];
   const n = e.name.toLowerCase();
   if (n.includes("reading group")) return "Reading group";
+  if (n.includes("meetup")) return "Meetup";
+  if (n.includes("lunch")) return "Lunch";
+  if (n.includes("ai safety series")) return "Talk";
   if (/\bhackathon\b/.test(n)) return "Hackathon";
   if (n.includes("workshop")) return "Workshop";
   if (n.includes("fellowship")) return "Fellowship";
@@ -89,6 +92,7 @@ export function UpcomingRow({ event: e, now }: { event: SailEvent; now: number }
       data-reveal
     >
       <div>
+        <p className="label mb-1.5 text-sail-ink">{eventKind(e)}</p>
         <p className="font-semibold tabular-nums">{fullWhen(e)}</p>
         {live && (
           <p className="mt-2">
@@ -145,7 +149,7 @@ export function PastRow({
           <span className="block font-medium transition-colors duration-300 group-hover:text-sail-ink">{e.name}</span>
           {e.location && <span className="block text-[14.5px] text-ink-2">{e.location}</span>}
         </span>
-        {showKind && <span className="label hidden pt-[4px] sm:block">{kind(e)}</span>}
+        {showKind && <span className="label hidden pt-[4px] sm:block">{eventKind(e)}</span>}
       </a>
     </li>
   );
@@ -319,7 +323,7 @@ export function NextEventCard({
       <div className="p-5 pr-12">
         <p className="label flex items-center gap-2.5 text-sail-ink">
           <span className="pulse-dot" aria-hidden="true" />
-          {kind(e)} · {shortDate(e)}
+          {eventKind(e)} · {shortDate(e)}
         </p>
         <p className="mt-3 font-display text-[21px] leading-tight font-semibold tracking-[-0.012em]">{e.name}</p>
         {e.location && <p className="mt-1.5 text-[14px] text-ink-2">{e.location}</p>}

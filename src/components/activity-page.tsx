@@ -18,7 +18,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import { cycle, MONTHS_SHOWN, WEEKS_PER_MONTH, type Activity } from "@/content/activities";
 import { followLinks } from "./Luma";
-import { PastRow, UpcomingRow } from "./events";
+import { eventKind, PastRow, UpcomingRow } from "./events";
 import { Arrow, Button, Checker, SectionRule, SmartLink } from "./blocks";
 import JsonLd from "./JsonLd";
 
@@ -321,14 +321,14 @@ export function PaperStackFigure({
 /**
  * Two months at SAIL side by side, one row per week: what is on that week, with what happens
  * every week (the lunch) as a small tag on each row. The weeks of the page's own activity are in
- * red; when that activity is every week, its tags are red instead.
+ * red; when that activity is every week, its tags are red instead. Without `own`, nothing is red.
  */
 export function Rhythm({
   own,
   caption,
 }: {
   /** The page's activity (its href): its weeks are in red */
-  own: string;
+  own?: string;
   caption?: ReactNode;
 }) {
   const weekly = (a: Activity) => a.weeks.length >= cycle.length;
@@ -377,7 +377,7 @@ export function Rhythm({
                               key={a.href}
                               className={`block ${a.href === own ? "font-semibold text-sail-ink" : ""}`}
                             >
-                              <span className="sr-only">and </span>+ {small(a)}
+                              + {small(a)}
                             </span>
                           ))}
                         </span>
@@ -607,12 +607,15 @@ export function NextUp({
   emptyText,
   mark,
   limit = 2,
+  showKind = false,
 }: {
   events: SailEvent[];
   builtAt: string;
   match?: EventMatch;
   /** "talk", "meetup": "Next talk" */
   noun: string;
+  /** Say what kind of event the next one is ("Next event · Meetup"), for a list of every kind */
+  showKind?: boolean;
   /** How often: shown when no date is set yet */
   cadence: string;
   /** What to say when no date is set yet */
@@ -685,6 +688,7 @@ export function NextUp({
         <p className="label flex items-center gap-2.5 text-sail-ink">
           <span className="pulse-dot" aria-hidden="true" />
           {live ? "Happening now" : `Next ${noun}`}
+          {showKind && ` · ${eventKind(next)}`}
         </p>
         <h3 className="mt-3 text-[clamp(26px,2.6vw,36px)] leading-[1.1]">
           <a

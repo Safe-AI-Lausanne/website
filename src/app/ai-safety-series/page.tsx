@@ -9,12 +9,13 @@ import {
   NextUp,
   PastEvents,
   PhotoFigure,
+  Rhythm,
   RhythmMark,
   SplitSection,
 } from "@/components/activity-page";
 import { allEvents, builtAt } from "@/lib/events";
 import { site } from "@/content/site";
-import { activities } from "@/content/activities";
+import { activities, rhythm } from "@/content/activities";
 
 const path = "/ai-safety-series";
 const series = activities.find((a) => a.href === path)!;
@@ -109,18 +110,24 @@ export default function AiSafetySeriesPage() {
         />
       </Section>
 
+      <Section index={2} label="The schedule" title="Where the talks fit in the month.">
+        <div className="max-w-4xl">
+          <Rhythm own={path} caption={rhythm} />
+        </div>
+      </Section>
+
       <PastEvents
         events={allEvents}
         builtAt={builtAt}
         match={series.match}
-        index={2}
+        index={3}
         label="Past talks"
         noun="talk"
         photos={pastPhotos}
       />
 
       <SplitSection
-        index={3}
+        index={4}
         label="Get involved"
         title="Who should we hear from next?"
         lead={
