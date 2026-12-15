@@ -174,44 +174,123 @@ export function PageHeader({
   );
 }
 
-/** Home hero: an optional notice, a headline that rises in, the lead and actions, and the 3D model of the Rolex Learning Center. */
+/** Line icons for the hero's activity strip (24px grid, drawn in the current colour). */
+const HERO_ICONS: Record<HeroHighlight["icon"], ReactNode> = {
+  talks: (
+    <>
+      <rect x="9" y="2" width="6" height="12" rx="3" />
+      <path d="M5 10a7 7 0 0 0 14 0" />
+      <path d="M12 17v5" />
+      <path d="M8 22h8" />
+    </>
+  ),
+  reading: (
+    <>
+      <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+      <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+    </>
+  ),
+  meetups: (
+    <>
+      <circle cx="9" cy="7" r="4" />
+      <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+    </>
+  ),
+};
+
+export type HeroHighlight = { icon: "talks" | "reading" | "meetups"; title: string; text: string; href: string };
+
+/** Home hero: an optional notice, a headline that rises in, the crossbar, the lead and actions, a strip of activities, and the 3D model of the Rolex Learning Center. */
 export function HomeHero({
   title,
   lead,
   actions,
   notice,
+  highlights,
 }: {
   title: string;
   lead: ReactNode;
   actions?: ReactNode;
   /** A short line above the headline, e.g. a call for volunteers */
   notice?: ReactNode;
+  /** Activities shown as a strip of linked tiles under the actions */
+  highlights?: HeroHighlight[];
 }) {
+  const short = title.length <= 24;
   return (
     <section className="overflow-x-clip">
       <div className="wrap lg:grid lg:min-h-[min(680px,calc(100svh-72px-110px))] lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:gap-x-14">
-        <div className="pt-12 pb-14 sm:pt-16 sm:pb-20 lg:self-center lg:py-24">
+        <div className="pt-12 pb-14 sm:pt-16 sm:pb-20 lg:self-center lg:py-20">
           {notice && <div className="fade-in mb-8 sm:mb-10">{notice}</div>}
-          {/* A short headline ("Make AI safe.") is set larger, so it fills the space a long one would */}
+          {/* A short headline ("Make AI safe.") is set much larger, as a poster line */}
           <h1
             className={
-              title.length <= 24
-                ? "text-[clamp(56px,9vw,124px)] leading-[0.98]"
+              short
+                ? "text-[clamp(64px,10vw,136px)] leading-[0.94] tracking-[-0.035em]"
                 : "text-[clamp(40px,5vw,68px)] leading-[1.02]"
             }
           >
             <RiseWords text={title} />
           </h1>
-          <p className="lead fade-in mt-7 max-w-xl" style={vars({ "--delay": afterWords(title) })}>
+          {/* The crossbar of the logo's A: a red rule that draws out under the headline, with the checkered mark */}
+          <div className="mt-7 flex items-center gap-3 sm:mt-9" aria-hidden="true">
+            <span className="checker shrink-0" />
+            <span
+              className="draw-in-x block h-[6px] flex-1 bg-sail"
+              style={vars({ "--delay": afterWords(title, -80) })}
+            />
+          </div>
+          <p
+            className="fade-in mt-7 max-w-xl text-[clamp(19px,1.7vw,23px)] leading-[1.45] text-ink sm:mt-8"
+            style={vars({ "--delay": afterWords(title) })}
+          >
             {lead}
           </p>
           {actions && (
             <div
-              className="fade-in mt-10 flex flex-wrap items-center gap-3"
+              className="fade-in mt-9 flex flex-wrap items-center gap-3"
               style={vars({ "--delay": afterWords(title, 150) })}
             >
               {actions}
             </div>
+          )}
+          {highlights && highlights.length > 0 && (
+            <ul
+              className="fade-in mt-10 grid gap-px border border-rule bg-rule sm:mt-12 sm:grid-cols-3"
+              style={vars({ "--delay": afterWords(title, 300) })}
+            >
+              {highlights.map((h) => (
+                <li key={h.href} className="bg-paper">
+                  <SmartLink
+                    href={h.href}
+                    className="group flex h-full items-center gap-3 p-3.5 transition-colors duration-300 hover:bg-mist sm:flex-col sm:items-start sm:gap-3.5 sm:p-5"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center bg-sail-fill text-white transition-colors duration-300 group-hover:bg-sail-fill-hover">
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="size-5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        {HERO_ICONS[h.icon]}
+                      </svg>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[15.5px] leading-tight font-semibold group-hover:text-sail-ink">
+                        {h.title}
+                      </span>
+                      <span className="mt-1 block text-[13.5px] leading-snug text-ink-2">{h.text}</span>
+                    </span>
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
         <HeroModel />

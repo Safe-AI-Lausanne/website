@@ -35,6 +35,11 @@ export default function Home() {
         }
         title="Make AI safe."
         lead="Lausanne’s AI safety community. Talks, a reading group and meetups, open to everyone."
+        highlights={[
+          { icon: "talks", title: "AI Safety Series", text: "Talks by experts", href: "/ai-safety-series" },
+          { icon: "reading", title: "Reading group", text: "A paper, discussed together", href: "/reading-group" },
+          { icon: "meetups", title: "Meetups", text: "Meet the community", href: "/meetups" },
+        ]}
         actions={
           <>
             <Button href="/events">See upcoming events</Button>
