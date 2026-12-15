@@ -218,20 +218,22 @@ export function HomeHero({
   /** Activities shown as a strip of linked tiles under the actions */
   highlights?: HeroHighlight[];
 }) {
-  const short = title.length <= 24;
+  // Up to three words: a huge poster line. A short sentence (up to about 32 characters): large,
+  // sized so its longest word still fits the column. Anything longer: the regular headline size.
+  const words = title.split(" ").length;
+  const size =
+    words <= 3
+      ? "text-[clamp(64px,10vw,136px)] leading-[0.94] tracking-[-0.035em]"
+      : title.length <= 32
+        ? "text-[clamp(52px,7.2vw,104px)] leading-[0.95] tracking-[-0.032em]"
+        : "text-[clamp(40px,5vw,68px)] leading-[1.02]";
   return (
     <section className="overflow-x-clip">
       <div className="wrap lg:grid lg:min-h-[min(680px,calc(100svh-72px-110px))] lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:gap-x-14">
         <div className="pt-12 pb-14 sm:pt-16 sm:pb-20 lg:self-center lg:py-20">
           {notice && <div className="fade-in mb-8 sm:mb-10">{notice}</div>}
-          {/* A short headline ("Make AI safe.") is set much larger, as a poster line */}
-          <h1
-            className={
-              short
-                ? "text-[clamp(64px,10vw,136px)] leading-[0.94] tracking-[-0.035em]"
-                : "text-[clamp(40px,5vw,68px)] leading-[1.02]"
-            }
-          >
+          {/* A short headline is set much larger, as a poster line */}
+          <h1 className={size}>
             <RiseWords text={title} />
           </h1>
           {/* The crossbar of the logo's A: a red rule that draws out under the headline, with the checkered mark */}
