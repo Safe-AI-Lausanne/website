@@ -192,7 +192,14 @@ export function HomeHero({
       <div className="wrap lg:grid lg:min-h-[min(680px,calc(100svh-72px-110px))] lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:gap-x-14">
         <div className="pt-12 pb-14 sm:pt-16 sm:pb-20 lg:self-center lg:py-24">
           {notice && <div className="fade-in mb-8 sm:mb-10">{notice}</div>}
-          <h1 className="text-[clamp(40px,5vw,68px)] leading-[1.02]">
+          {/* A short headline ("Make AI safe.") is set larger, so it fills the space a long one would */}
+          <h1
+            className={
+              title.length <= 24
+                ? "text-[clamp(56px,9vw,124px)] leading-[0.98]"
+                : "text-[clamp(40px,5vw,68px)] leading-[1.02]"
+            }
+          >
             <RiseWords text={title} />
           </h1>
           <p className="lead fade-in mt-7 max-w-xl" style={vars({ "--delay": afterWords(title) })}>

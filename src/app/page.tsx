@@ -33,8 +33,8 @@ export default function Home() {
             </Notice>
           )
         }
-        title="Helping make advanced AI safe, starting from Lausanne."
-        lead="Safe AI Lausanne (SAIL) is an AI safety community in Lausanne. We run a reading group, the AI Safety Series of talks, relaxed meetups and a weekly lunch, and help members start research projects."
+        title="Make AI safe."
+        lead="Lausanne’s AI safety community. Talks, a reading group and meetups, open to everyone."
         actions={
           <>
             <Button href="/events">See upcoming events</Button>
