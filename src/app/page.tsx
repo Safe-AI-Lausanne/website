@@ -33,7 +33,7 @@ export default function Home() {
             </Notice>
           )
         }
-        title="Make AI safe for everyone."
+        title="Steer AI before it steers us."
         lead="Lausanne’s AI safety community. Talks, a reading group and meetups, open to all."
         highlights={[
           { icon: "talks", title: "AI Safety Series", text: "Talks by experts", href: "/ai-safety-series" },
