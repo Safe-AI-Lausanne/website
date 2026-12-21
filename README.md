@@ -1,6 +1,6 @@
 # Safe AI Lausanne website
 
-The site at [lausanne.aisafety.ch](https://lausanne.aisafety.ch). Built with Next.js and Tailwind CSS, exported as static files and served by GitHub Pages.
+The site at [www.sailausanne.ch](https://www.sailausanne.ch), built with Next.js and Tailwind CSS and served by Vercel. The old address, lausanne.aisafety.ch, forwards there (see Deploy).
 
 ## Run it locally
 
@@ -61,8 +61,10 @@ To add a page, create `src/app/<name>/page.tsx`, build it from the blocks in `sr
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds the site and publishes `out/` to GitHub Pages.
+Vercel serves www.sailausanne.ch (and sailausanne.ch, which leads there): `npx vercel --prod` from this folder.
 
-One-time setup: in the repository on GitHub, go to **Settings → Pages** and set **Source** to **GitHub Actions**. The custom domain comes from `public/CNAME`.
+The old address, lausanne.aisafety.ch, is on GitHub Pages (the `gh-pages` branch; its DNS, in the aisafety.ch zone, is not SAIL's). It only forwards visitors to the same page on www.sailausanne.ch: `npm run build && node scripts/redirect-site.mjs out redirect-out` writes those pages, then publish `redirect-out/` to the `gh-pages` branch. Run it again after adding a page, so the new page's old address forwards too (other addresses forward to the home page).
+
+`.github/workflows/deploy.yml` (on `main`) is from when GitHub Pages served the whole site.
 
 Old addresses such as `/events.html` still work.

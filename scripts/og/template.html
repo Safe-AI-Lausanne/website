@@ -331,7 +331,7 @@
         }
         if (v.type === "rhythm") {
           return `<div class="og-rhythm">${Array.from({ length: 6 }, (_, i) => {
-            const t = (i + (v.first || 0)) % 2;
+            const t = (i + (v.first || 0)) % v.turns.length;
             return `<div class="${t === 0 ? "og-own" : ""}"><small>Month ${i + 1}</small><strong>${esc(v.turns[t])}</strong></div>`;
           }).join("")}</div>`;
         }

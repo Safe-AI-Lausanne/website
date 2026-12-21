@@ -69,10 +69,10 @@ export default function ContactPage() {
             },
             {
               title: "AI Safety Series",
-              text: "Talks by experts in AI safety, every two months.",
+              text: "Talks by experts in AI safety, every month.",
               href: "/ai-safety-series",
             },
-            { title: "Meetups", text: "Relaxed evenings with no agenda, every two months.", href: "/meetups" },
+            { title: "Meetups", text: "Relaxed evenings with no agenda, every month.", href: "/meetups" },
             {
               title: "Weekly lunch",
               text: `Lunch together ${lunchEvery} at ${lunch.time} at the ${lunch.place}. Bring your own food.`,

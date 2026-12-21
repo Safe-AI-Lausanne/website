@@ -134,8 +134,9 @@ export default function LegalPage() {
 
           <h3>Visiting this website</h3>
           <p>
-            This website is hosted on GitHub Pages, a service of GitHub, Inc. (USA), at lausanne.aisafety.ch, and on
-            Vercel, a service of Vercel Inc. (USA), at sailausanne.ch. To deliver the pages and keep them secure, they
+            This website is hosted on Vercel, a service of Vercel Inc. (USA), at sailausanne.ch. Our old address,
+            lausanne.aisafety.ch, is on GitHub Pages, a service of GitHub, Inc. (USA), and only forwards visitors to
+            sailausanne.ch. To deliver the pages and keep them secure, they
             process technical data such as your IP address, the time of your visit and your browser type, and may keep
             it in server logs. See the{" "}
             <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" {...ext}>

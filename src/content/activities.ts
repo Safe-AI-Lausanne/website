@@ -44,10 +44,9 @@ export const activities: Activity[] = [
     href: "/ai-safety-series",
     short: "Talks by experts in AI safety",
     summary:
-      "Every two months we invite an expert in AI safety, a researcher or specialist with experience in the field, to give a talk, followed by questions and discussion. Open to everyone.",
-    cadence: "Every two months",
-    when: "Every two months, taking turns with the meetups",
-    weeks: [2, 10],
+      "Every month we invite an expert in AI safety, a researcher or specialist with experience in the field, to give a talk, followed by questions and discussion. Open to everyone.",
+    cadence: "Every month",
+    weeks: [2, 6, 10, 14],
     // (the EPFL x MATS Research Talk, November 2026, was part of the series)
     match: ["ai safety series", "epfl x mats research talk"],
   },
@@ -57,9 +56,8 @@ export const activities: Activity[] = [
     short: "Relaxed evenings, just to hang out",
     summary:
       "Relaxed evenings with no agenda, just to hang out: meet other people in Lausanne who care about AI safety, whatever your background.",
-    cadence: "Every two months",
-    when: "Every two months, taking turns with the AI Safety Series",
-    weeks: [6, 14],
+    cadence: "Every month",
+    weeks: [4, 8, 12, 16],
     match: "meetup",
   },
   {
@@ -75,11 +73,11 @@ export const activities: Activity[] = [
 ];
 
 /**
- * The rhythm of the year, in one line: the reading group every two weeks, talks and meetups in
- * alternate months, so there is one or the other every month, and lunch every week
+ * The rhythm of the year, in one line: the reading group every two weeks, a talk and a meetup
+ * every month, and lunch every week
  */
 export const rhythm =
-  "The reading group meets every two weeks. The AI Safety Series and the meetups take turns, each every two months, so there is one or the other every month. And there is lunch together every week.";
+  "The reading group meets every two weeks. Every month there is a talk in the AI Safety Series and a meetup. And there is lunch together every week.";
 
 /** The graphics show four months of four weeks */
 export const WEEKS_PER_MONTH = 4;

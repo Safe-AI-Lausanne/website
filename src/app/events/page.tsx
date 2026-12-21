@@ -25,7 +25,7 @@ export default function EventsPage() {
         crumb="Events"
         path={path}
         title="What’s on at SAIL."
-        lead={`Lunch ${lunchEvery} at ${lunch.time}, the reading group every two weeks, and each month a talk or a meetup. Each event is on Luma, where you register.`}
+        lead={`Lunch ${lunchEvery} at ${lunch.time}, the reading group every two weeks, and each month a talk and a meetup. Each event is on Luma, where you register.`}
       />
 
       <Section

@@ -66,8 +66,7 @@ export function pageMetadata({
 
 /**
  * The page's own link-preview image (its name, headline and how often it happens, beside a photo
- * or graphic): public/og/<address>/<name>.jpg, "home" for /. The address is written on each image,
- * so each address has its own set. Made by scripts/og/render.mjs: run it again after adding a page
+ * or graphic): public/og/<address>/<name>.jpg, "home" for /. The address is written on each image. Made by scripts/og/render.mjs: run it again after adding a page
  * or changing a headline.
  */
 function pagePreview(path: string, alt: string) {

@@ -3,8 +3,8 @@
 export const site = {
   name: "Safe AI Lausanne",
   shortName: "SAIL",
-  // lausanne.aisafety.ch, or www.sailausanne.ch for the copy on Vercel: set in next.config.ts
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lausanne.aisafety.ch",
+  // www.sailausanne.ch: set in next.config.ts
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.sailausanne.ch",
   // Used for search results, link previews and the web app manifest (not shown on the pages).
   description:
     "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne: a reading group, expert talks and meetups, a weekly lunch, and help to start research projects.",

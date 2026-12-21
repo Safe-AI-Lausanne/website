@@ -619,7 +619,7 @@ const otherMark = "size-2.5 bg-ink-2 sm:size-3";
 
 /**
  * How often each activity happens and how they fit together over four months, week by week, from
- * each activity's `weeks`: the reading group every two weeks, talks and meetups in alternate months,
+ * each activity's `weeks`: the reading group every two weeks, a talk and a meetup every month,
  * and lunch every week. Schematic, not a calendar (no dates).
  */
 export function RhythmChart({ delay = 0 }: { delay?: number }) {

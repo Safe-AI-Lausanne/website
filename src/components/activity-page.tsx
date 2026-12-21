@@ -95,8 +95,8 @@ function RiseWords({ text }: { text: string }) {
 const afterWords = (text: string, extra = 0) => `${260 + text.split(" ").length * 55 + extra}ms`;
 
 /**
- * "taking turns with the meetups" from cadence "Every two months" and when "Every two months,
- * taking turns with the meetups"; the whole of `when` when it says something else
+ * "18:30–20:00" from cadence "Every week" and when "Every week, 18:30–20:00"; the whole of `when`
+ * when it says something else
  * ("Every other Wednesday, 18:30–20:00, during the semester").
  */
 function whenDetail(cadence: string, when?: string) {
@@ -125,7 +125,7 @@ export function ActivityHero({
   name: string;
   /** The page's address: also describes the breadcrumb to search engines */
   path: string;
-  /** How often, in a few words, shown big in red: "Every two months" */
+  /** How often, in a few words, shown big in red: "Every month" */
   cadence: string;
   /** How often and when in full: what it adds to `cadence` follows it ("· in a week with no reading group") */
   when?: string;

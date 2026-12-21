@@ -17,7 +17,7 @@ const path = "/activities";
 export const metadata: Metadata = pageMetadata({
   title: "Activities",
   description:
-    "Four ways to take part in AI safety in Lausanne: a reading group every two weeks, an expert talk or a meetup each month, and lunch together every week. Open to everyone.",
+    "Four ways to take part in AI safety in Lausanne: a reading group every two weeks, an expert talk and a meetup each month, and lunch together every week. Open to everyone.",
   path,
 });
 

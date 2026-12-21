@@ -47,7 +47,7 @@ const pages = [
     path: "/ai-safety-series",
     eyebrow: "AI Safety Series",
     title: "Experts on the problems they work on.",
-    cadence: "Every two months",
+    cadence: "Every month",
     detail: "talk and discussion",
     visual: photo("talk-speaker", "64% 50%"),
   },
@@ -56,9 +56,9 @@ const pages = [
     path: "/meetups",
     eyebrow: "Meetups",
     title: "Meet the people working on AI safety in Lausanne.",
-    cadence: "Every two months",
+    cadence: "Every month",
     detail: "informal, no agenda",
-    visual: { type: "rhythm", turns: ["Meetup", "Talk"], first: 1 },
+    visual: { type: "rhythm", turns: ["Meetup"] },
   },
   {
     name: "events",
@@ -109,12 +109,9 @@ const css = join(root, "out/_next/static/chunks");
 const sheets = readdirSync(css).filter((f) => f.endsWith(".css"));
 if (!sheets.length) throw new Error("No build found: run `npm run build` first.");
 
-// The site's addresses (see next.config.ts): one set of images each, as the address is on them.
-// The images show the address people type (sailausanne.ch leads to www.sailausanne.ch).
-const hosts = [
-  { dir: "lausanne.aisafety.ch", shown: "lausanne.aisafety.ch" },
-  { dir: "www.sailausanne.ch", shown: "sailausanne.ch" },
-];
+// The site's address (see next.config.ts), which is written on the images: they show the address
+// people type (sailausanne.ch leads to www.sailausanne.ch).
+const hosts = [{ dir: "www.sailausanne.ch", shown: "sailausanne.ch" }];
 
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = 9300 + Math.floor(Math.random() * 600);

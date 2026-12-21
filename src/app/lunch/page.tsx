@@ -105,7 +105,7 @@ export default function LunchPage() {
         index={2}
         label="Four months at SAIL"
         title="Lunch every week, whatever else is on."
-        lead="Besides lunch, there is the reading group every two weeks, and each month a talk or a meetup."
+        lead="Besides lunch, there is the reading group every two weeks, and each month a talk and a meetup."
       >
         <Rhythm own={path} caption={rhythm} wide />
       </Section>
