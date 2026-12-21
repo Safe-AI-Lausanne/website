@@ -32,7 +32,7 @@ export const activities: Activity[] = [
     name: "Reading group",
     href: "/reading-group",
     short: "A recent paper, discussed together",
-    summary: "Every two weeks we discuss a recent AI safety paper. Reading it is the only preparation.",
+    summary: "A recent AI safety paper, discussed together. Reading it is all the preparation you need.",
     cadence: "Every two weeks",
     when: readingGroup.when,
     weeks: [1, 3, 5, 7, 9, 11, 13, 15],
@@ -42,8 +42,7 @@ export const activities: Activity[] = [
     name: "AI Safety Series",
     href: "/ai-safety-series",
     short: "Talks by experts in AI safety",
-    summary:
-      "Every month we invite an expert in AI safety, a researcher or specialist with experience in the field, to give a talk, followed by questions and discussion. Open to everyone.",
+    summary: "An expert in AI safety gives a talk, then takes your questions. Open to everyone.",
     cadence: "Every month",
     weeks: [2, 6, 10, 14],
     // (the EPFL x MATS Research Talk, November 2026, was part of the series)
@@ -53,8 +52,7 @@ export const activities: Activity[] = [
     name: "Meetups",
     href: "/meetups",
     short: "Relaxed evenings, just to hang out",
-    summary:
-      "Relaxed evenings with no agenda, just to hang out: meet other people in Lausanne who care about AI safety, whatever your background.",
+    summary: "A relaxed evening with no agenda. Just come and talk, whatever your background.",
     cadence: "Every month",
     weeks: [4, 8, 12, 16],
     match: "meetup",

@@ -52,8 +52,8 @@ export default function AiSafetySeriesPage() {
         cadence={series.cadence}
         when={series.when}
         mark={<RhythmMark weeks={series.weeks} />}
-        title="Experts on the problems they work on."
-        lead={`${series.summary} We announce each talk on Luma.`}
+        title="Hear it from the experts."
+        lead={`${series.summary} Free, in English, and announced on Luma.`}
         actions={
           <>
             <Button href={site.links.luma}>See the dates on Luma</Button>
@@ -70,18 +70,18 @@ export default function AiSafetySeriesPage() {
           {
             label: "How often",
             value: series.cadence,
-            detail: "And a meetup every month too.",
+            detail: "Plus a meetup every month.",
             mark: <RhythmMark weeks={series.weeks} />,
           },
           {
             label: "Speakers",
             value: "Experts",
-            detail: "Researchers and specialists with experience in AI safety.",
+            detail: "Researchers and specialists in AI safety.",
           },
           {
             label: "Format",
             value: "Talk and discussion",
-            detail: "A talk, then questions and open discussion.",
+            detail: "A talk, then questions and discussion.",
           },
           {
             label: "Who",
@@ -105,7 +105,7 @@ export default function AiSafetySeriesPage() {
           noun="talk"
           cadence={series.cadence}
           mark={<RhythmMark size="lg" weeks={series.weeks} />}
-          emptyText="There is a talk every month. Each one is announced on Luma and Telegram: subscribe and you will hear first."
+          emptyText="A talk every month, announced on Luma and Telegram. Follow either to hear first."
         />
       </Section>
 
@@ -141,17 +141,17 @@ export default function AiSafetySeriesPage() {
           items={[
             {
               title: "Suggest a speaker",
-              text: "Know someone whose work on AI safety should be heard in Lausanne? Tell us.",
+              text: "Know someone whose AI safety work should be heard in Lausanne? Tell us.",
               href: mail("AI Safety Series: a speaker suggestion"),
             },
             {
               title: "Give a talk",
-              text: "Working on AI safety yourself? Interested? Please fill in this short form.",
+              text: "Working on AI safety yourself? Fill in this short form.",
               href: site.links.speakerForm,
             },
             {
               title: "Bring a friend",
-              text: "Talks are free, in English and open to everyone: send them the date on Luma.",
+              text: "Talks are free, in English and open to all. Send them the Luma link.",
               href: site.links.luma,
             },
           ]}
@@ -160,7 +160,7 @@ export default function AiSafetySeriesPage() {
 
       <FollowBand
         title="Hear about the next talk first."
-        text="New dates are published on Luma and announced on Telegram."
+        text="New dates go up on Luma and Telegram."
       />
     </>
   );

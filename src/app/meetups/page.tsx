@@ -22,7 +22,7 @@ const meetups = activities.find((a) => a.href === path)!;
 export const metadata: Metadata = pageMetadata({
   title: "Meetups",
   description:
-    "Relaxed evenings with no agenda, every month in Lausanne: hang out with other people who care about AI safety, whatever your background.",
+    "A relaxed evening every month in Lausanne, with no agenda: meet people who care about AI safety, whatever your background.",
   path,
 });
 
@@ -51,7 +51,7 @@ export default function MeetupsPage() {
         cadence={meetups.cadence}
         when={meetups.when}
         mark={<RhythmMark weeks={meetups.weeks} />}
-        title="Meet the people working on AI safety in Lausanne."
+        title="Meet people who care about AI safety."
         lead={meetups.summary}
         actions={
           <>
@@ -69,18 +69,18 @@ export default function MeetupsPage() {
           {
             label: "How often",
             value: meetups.cadence,
-            detail: "And a talk in the AI Safety Series every month too.",
+            detail: "Plus a talk every month in the AI Safety Series.",
             mark: <RhythmMark weeks={meetups.weeks} />,
           },
           {
             label: "Format",
             value: "Relaxed, no agenda",
-            detail: "No programme, no talk and no preparation: just hanging out.",
+            detail: "No talk and nothing to prepare.",
           },
           {
             label: "Who",
             value: "Open to all",
-            detail: "Anyone interested in AI safety, whatever your background.",
+            detail: "Whatever your background.",
           },
           {
             label: "Where",
@@ -104,29 +104,29 @@ export default function MeetupsPage() {
           noun="meetup"
           cadence={meetups.cadence}
           mark={<RhythmMark size="lg" weeks={meetups.weeks} />}
-          emptyText="There is a meetup every month. Each one is announced on Luma and Telegram: subscribe and you will hear first."
+          emptyText="A meetup every month, announced on Luma and Telegram. Follow either to hear first."
         />
       </Section>
 
       <Section
         index={2}
         label="How it works"
-        title="No agenda, no preparation. Just come and hang out."
-        lead="Talk about what you are reading or working on, ask questions, and find people to work with."
+        title="Just come and talk."
+        lead="Share what you’re reading or working on, ask questions, and find people to work with."
       >
         <Sequence
           steps={[
             {
-              title: "Find the next date",
-              text: "Meetups are on the SAIL calendar on Luma and announced on Telegram.",
+              title: "Find a date",
+              text: "On Luma, and announced on Telegram.",
             },
             {
               title: "Register on Luma",
-              text: "So we know how many people to expect.",
+              text: "So we know how many to expect.",
             },
             {
               title: "Come along",
-              text: "Come for as long as you like, on your own or with a friend.",
+              text: "Stay as long as you like. Bring a friend.",
             },
           ]}
         />
@@ -144,7 +144,7 @@ export default function MeetupsPage() {
 
       <FollowBand
         title="Hear about the next meetup first."
-        text="New dates are published on Luma and announced on Telegram."
+        text="New dates go up on Luma and Telegram."
       />
     </>
   );

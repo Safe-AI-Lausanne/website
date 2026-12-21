@@ -41,8 +41,8 @@ export default function ReadingGroupPage() {
         cadence={group.cadence}
         when={group.when}
         mark={<RhythmMark weeks={group.weeks} />}
-        title="One paper, one evening, a good discussion."
-        lead="Every two weeks during the semester we read a recent AI safety paper and talk it through. Newcomers and experts are equally welcome."
+        title="One paper, one evening."
+        lead="We read a recent AI safety paper and talk it through. New to the field? You’re welcome too."
         actions={
           <>
             <Button href={site.links.telegram}>{telegramCta}</Button>
@@ -59,7 +59,7 @@ export default function ReadingGroupPage() {
           {
             label: "How often",
             value: group.cadence,
-            detail: "During the semester. The day of each session is announced in advance.",
+            detail: "In the semester, on a day announced in advance.",
             mark: <RhythmMark weeks={group.weeks} />,
           },
           { label: "Where", value: "EPFL campus", detail: "The room is on each Luma event." },
@@ -77,17 +77,17 @@ export default function ReadingGroupPage() {
           noun="session"
           cadence={group.cadence}
           mark={<RhythmMark size="lg" weeks={group.weeks} />}
-          emptyText="The reading group meets every two weeks during the semester. Each session’s day is announced in advance on Luma, and its paper on Telegram."
+          emptyText="Every two weeks in the semester. Each day is announced on Luma, and each paper on Telegram."
         />
       </Section>
 
-      <Section index={2} label="How it works" title="Read the paper, then come and discuss it.">
+      <Section index={2} label="How it works" title="Read it, then talk it through.">
         <Sequence
           steps={[
-            { title: "Join the Telegram group", text: "The paper for each session is announced there." },
-            { title: "Register on Luma", text: "So we know how many people to expect, and you get the room and a reminder." },
-            { title: "Read the paper", text: "Skimming is fine. Note what surprised you or what you didn’t follow." },
-            { title: "Come and discuss", text: "A member presents the key ideas, then we open it up for discussion." },
+            { title: "Join the Telegram group", text: "Each paper is announced there." },
+            { title: "Register on Luma", text: "For the room and a reminder." },
+            { title: "Read the paper", text: "Skimming is fine. Note what surprised you." },
+            { title: "Come and discuss", text: "Someone presents the key ideas, then we discuss." },
           ]}
         />
       </Section>
@@ -119,8 +119,8 @@ export default function ReadingGroupPage() {
       <Section
         index={4}
         label="New to the field?"
-        title="No background is needed to join."
-        lead="If you would like some context before your first session, our Resources page has a short list to read in order."
+        title="No background needed."
+        lead="Want some context first? Our Resources page has a short reading list."
       >
         <Button href="/resources" variant="text">
           Start with the Resources page
@@ -145,24 +145,24 @@ export default function ReadingGroupPage() {
           items={[
             {
               title: "Suggest a paper",
-              text: "Found something worth discussing? Send it to us by email.",
+              text: "Found something worth discussing? Email us.",
               href: `mailto:${site.email}?subject=${encodeURIComponent("Reading group: a paper to suggest")}`,
             },
             {
               title: "Present a paper",
-              text: "Presenting is the best way to understand a paper deeply. Tell us which one you’d like to take.",
+              text: "The best way to really understand a paper. Tell us which one you’d take.",
               href: mail("Reading group: presenting a paper"),
             },
             {
               title: "Bring a friend",
-              text: "No background needed. Sessions are designed so that newcomers can follow and contribute.",
+              text: "Sessions are made so newcomers can follow and join in.",
               href: site.links.luma,
             },
           ]}
         />
       </SplitSection>
 
-      <FollowBand title="Get the next paper first." text="Each paper is announced on Telegram, and each session is on Luma." />
+      <FollowBand title="Get the next paper first." text="Papers are announced on Telegram, sessions on Luma." />
     </>
   );
 }
