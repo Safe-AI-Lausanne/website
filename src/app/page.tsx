@@ -81,7 +81,7 @@ export default function Home() {
         id="activities"
         index={2}
         label="Activities"
-        title="Four ways to take part."
+        title="Three ways to take part."
         lead={rhythm}
         aside={
           <Button href="/activities" variant="text">
@@ -91,7 +91,7 @@ export default function Home() {
       >
         <Blocks
           numbered
-          cols={4}
+          cols={3}
           items={activities.map((a) => ({
             title: a.name,
             text: (

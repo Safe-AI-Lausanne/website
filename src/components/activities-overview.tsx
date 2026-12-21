@@ -22,7 +22,6 @@ import {
   WEEKS_PER_MONTH,
   type Activity,
 } from "@/content/activities";
-import { lunch } from "@/content/lunch";
 import { papersRead, readingGroup } from "@/content/reading-group";
 import { Arrow, Checker } from "./blocks";
 
@@ -47,7 +46,7 @@ function whenDetail(a: Activity) {
 /* ---------- Per-activity look ---------- */
 
 type Look = {
-  /** One word, echoing the page headline "Read, meet, listen, eat." */
+  /** One word, echoing the page headline "Read, listen, meet." */
   verb: string;
   /** The link at the bottom of the card */
   more: string;
@@ -69,11 +68,6 @@ const looks: Record<string, Look> = {
     verb: "Meet",
     more: "About the meetups",
     visual: () => <MeetupTable />,
-  },
-  "/lunch": {
-    verb: "Eat",
-    more: "About the lunch",
-    visual: () => <LunchTable />,
   },
 };
 
@@ -240,115 +234,6 @@ function MeetupTable() {
   );
 }
 
-/**
- * Weekly lunch: a long cafeteria table seen from above, people (squares) along both sides, each
- * with the lunch box they brought, and the time. On hover one more person brings theirs to the
- * free seat. Fills its parent (which needs `relative` and, for the hover, `group`).
- */
-export function LunchTable() {
-  const S = 16; // a person
-  const B = { w: 13, h: 9 }; // a lunch box
-  const seats = [130, 170, 210, 250, 290];
-  const person = (cx: number, cy: number) => ({ x: cx - S / 2, y: cy - S / 2, width: S, height: S });
-  const box = (cx: number, cy: number) => ({ x: cx - B.w / 2, y: cy - B.h / 2, width: B.w, height: B.h });
-  const boxStyle = { ...fill("paper"), stroke: "var(--color-ink)" };
-  // who sits where: [x, colour], "free" for the empty seat
-  const top: [number, string][] = [
-    [seats[0], "ink"],
-    [seats[1], "sail"],
-    [seats[2], "ink"],
-    [seats[3], "free"],
-    [seats[4], "ink"],
-  ];
-  const bottom: [number, string][] = [
-    [seats[0], "ink"],
-    [seats[1], "ink"],
-    [seats[2], "logo"],
-    [seats[3], "sail"],
-    [seats[4], "ink"],
-  ];
-  const walk = "transition-transform duration-[1.1s] ease-out-soft";
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="60 30 300 225"
-      preserveAspectRatio="xMidYMid slice"
-      className="absolute inset-0 size-full"
-    >
-      <defs>
-        <pattern id="sail-lunch-floor" width="20" height="20" patternUnits="userSpaceOnUse">
-          <rect x="9" y="9" width="2" height="2" style={fill("rule")} />
-        </pattern>
-      </defs>
-      <rect width="400" height="300" fill="url(#sail-lunch-floor)" />
-
-      {/* the time, as a tag on the floor */}
-      <g transform="translate(78 44)">
-        <rect width={lunch.day ? 80 : 58} height="24" style={{ ...fill("paper"), stroke: "var(--color-ink)" }} strokeWidth="1.2" />
-        <text
-          x={lunch.day ? 40 : 29}
-          y="16.5"
-          textAnchor="middle"
-          style={{ ...fill("ink"), fontFamily: "var(--font-display)", fontWeight: 600 }}
-          fontSize="13"
-        >
-          {lunch.day ? `${lunch.day.slice(0, 3)} ${lunch.time}` : lunch.time}
-        </text>
-      </g>
-
-      {/* the table */}
-      <rect
-        x="104"
-        y="118"
-        width="212"
-        height="46"
-        style={{ ...fill("paper"), stroke: "var(--color-ink)" }}
-        strokeWidth="1.5"
-      />
-
-      {/* people along the table, each with a lunch box in front of them */}
-      {top.map(([x, who]) =>
-        who === "free" ? (
-          <rect
-            key={`t${x}`}
-            {...person(x, 98)}
-            style={{ fill: "none", stroke: "var(--color-ink-2)" }}
-            strokeDasharray="3 2.5"
-            strokeWidth="1.2"
-          />
-        ) : (
-          <g key={`t${x}`}>
-            <rect {...person(x, 98)} style={fill(who)} />
-            <rect {...box(x, 130)} style={boxStyle} strokeWidth="1.1" />
-          </g>
-        ),
-      )}
-      {bottom.map(([x, who]) => (
-        <g key={`b${x}`}>
-          {who === "logo" ? (
-            // the checkered mark of the logo, as one of the people
-            <g transform={`translate(${x - 8} 176)`}>
-              <rect width="8" height="8" style={fill("sail")} />
-              <rect x="8" y="8" width="8" height="8" style={fill("sail")} />
-              <rect x="8" width="8" height="8" style={fill("ink")} />
-              <rect y="8" width="8" height="8" style={fill("ink")} />
-            </g>
-          ) : (
-            <rect {...person(x, 184)} style={fill(who)} />
-          )}
-          <rect {...box(x, 152)} style={boxStyle} strokeWidth="1.1" />
-        </g>
-      ))}
-
-      {/* someone arriving with their lunch box, for the free seat */}
-      <g className={`${walk} group-hover:translate-x-[-82px] group-hover:translate-y-[52px]`}>
-        <rect {...person(332, 46)} style={fill("sail")} />
-        <rect {...box(332, 78)} style={boxStyle} strokeWidth="1.1" />
-      </g>
-    </svg>
-  );
-}
-
 /** For an activity added later without a visual of its own: a field of checkered marks. */
 function CheckerField() {
   return (
@@ -510,7 +395,7 @@ export function ActivityCards({
   const events = useLiveEvents(built);
   const now = useNow(builtAt);
   return (
-    <div className="grid gap-y-16 md:gap-y-14 xl:grid-cols-4 xl:gap-x-6">
+    <div className="grid gap-y-16 md:gap-y-14 xl:grid-cols-3 xl:gap-x-6">
       {activities.map((a, i) => (
         <ActivityCard
           key={a.href}
@@ -533,11 +418,6 @@ const starts: {
   preparation: string;
   note?: string;
 }[] = [
-  {
-    href: "/lunch",
-    question: "Want to start with lunch?",
-    preparation: "Bring your own food",
-  },
   {
     href: "/meetups",
     question: "Want to meet people first?",
@@ -563,7 +443,7 @@ export function WhereToStart() {
     return a ? [{ ...s, activity: a }] : [];
   });
   return (
-    <ul className="grid border-t border-l border-rule lg:grid-cols-4 lg:grid-rows-[auto_auto]">
+    <ul className="grid border-t border-l border-rule lg:grid-cols-3 lg:grid-rows-[auto_auto]">
       {rows.map((r, i) => (
         <li
           key={r.href}
@@ -613,14 +493,13 @@ const markLooks: Record<string, string> = {
   "/reading-group": "size-2 bg-ink sm:size-2.5",
   "/ai-safety-series": "size-2.5 bg-sail sm:size-3.5",
   "/meetups": "size-2.5 border-2 border-ink bg-paper sm:size-3.5",
-  "/lunch": "size-1.5 border-[1.5px] border-sail bg-paper sm:size-2",
 };
 const otherMark = "size-2.5 bg-ink-2 sm:size-3";
 
 /**
  * How often each activity happens and how they fit together over four months, week by week, from
- * each activity's `weeks`: the reading group every two weeks, a talk and a meetup every month,
- * and lunch every week. Schematic, not a calendar (no dates).
+ * each activity's `weeks`: the reading group every two weeks, a talk and a meetup every month.
+ * Schematic, not a calendar (no dates).
  */
 export function RhythmChart({ delay = 0 }: { delay?: number }) {
   const weeks = cycle.map((_, w) => w);

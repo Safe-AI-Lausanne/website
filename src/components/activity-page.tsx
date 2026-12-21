@@ -1,8 +1,8 @@
 "use client";
 
 /*
- * Building blocks for the page of a single activity (Reading group, AI Safety Series, Meetups,
- * Weekly lunch): a hero with the activity's name and cadence, a strip of key facts, the next
+ * Building blocks for the page of a single activity (Reading group, AI Safety Series, Meetups):
+ * a hero with the activity's name and cadence, a strip of key facts, the next
  * date (or what to expect when none is set), past dates, a short sequence of steps, and a
  * closing band to follow the calendar.
  *
@@ -319,8 +319,8 @@ export function PaperStackFigure({
 /* ---------- The rhythm: four months at SAIL, week by week ---------- */
 
 /**
- * Four months at SAIL side by side, one row per week: what is on that week, with what happens
- * every week (the lunch) as a small tag on each row. The weeks of the page's own activity are in
+ * Four months at SAIL side by side, one row per week: what is on that week, with anything that
+ * happens every week as a small tag on each row. The weeks of the page's own activity are in
  * red; when that activity is every week, its tags are red instead. Without `own`, nothing is red.
  * Two months to a row; `wide` puts all four in one row on large screens.
  */

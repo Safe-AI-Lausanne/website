@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   // GitHub Pages serves /events.html for both /events and /events.html,
   // so keeping trailingSlash off preserves the old site's URLs.
   trailingSlash: false,
+  // Pages that are gone (only on Vercel: a static export has no redirects): the weekly lunch,
+  // no longer on the site.
+  ...(vercel ? { redirects: async () => [{ source: "/lunch", destination: "/activities", permanent: true }] } : {}),
   images: { unoptimized: true },
   turbopack: {
     rules: {

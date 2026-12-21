@@ -6,7 +6,6 @@
 // e.g. "AI Safety Series: <title>", or add an event's name to the list.
 
 import type { EventMatch } from "@/lib/luma";
-import { lunch, lunchEvery, lunchWhen } from "./lunch";
 import { readingGroup } from "./reading-group";
 
 export type Activity = {
@@ -60,24 +59,11 @@ export const activities: Activity[] = [
     weeks: [4, 8, 12, 16],
     match: "meetup",
   },
-  {
-    name: "Weekly lunch",
-    href: "/lunch",
-    short: "Lunch together, bring your own food",
-    summary: `${lunchEvery.charAt(0).toUpperCase()}${lunchEvery.slice(1)} at ${lunch.time} we have lunch together at the ${lunch.place}, ${lunch.campus}. Bring your own food and join us.`,
-    cadence: "Every week",
-    when: `Every week, ${lunchWhen}, ${lunch.place}, ${lunch.campus}`,
-    weeks: Array.from({ length: 16 }, (_, i) => i + 1),
-    match: "lunch",
-  },
 ];
 
-/**
- * The rhythm of the year, in one line: the reading group every two weeks, a talk and a meetup
- * every month, and lunch every week
- */
+/** The rhythm of the year, in one line: the reading group every two weeks, a talk and a meetup every month */
 export const rhythm =
-  "The reading group meets every two weeks. Every month there is a talk in the AI Safety Series and a meetup. And there is lunch together every week.";
+  "The reading group meets every two weeks, and every month there is a talk in the AI Safety Series and a meetup.";
 
 /** The graphics show four months of four weeks */
 export const WEEKS_PER_MONTH = 4;

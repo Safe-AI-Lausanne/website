@@ -7,14 +7,13 @@ import { StayInTheLoop, SubscribeLinks } from "@/components/Luma";
 import { PageHeader, RowList, Section } from "@/components/blocks";
 import { allEvents, builtAt } from "@/lib/events";
 import { activities, rhythm } from "@/content/activities";
-import { lunch, lunchEvery } from "@/content/lunch";
 
 const path = "/events";
 
 export const metadata: Metadata = pageMetadata({
   title: "Events",
   description:
-    "Upcoming and past SAIL events in Lausanne: the reading group, AI Safety Series talks and meetups, lunch every week, and hackathons. Register on Luma.",
+    "Upcoming and past SAIL events in Lausanne: the reading group, AI Safety Series talks and meetups, and hackathons. Register on Luma.",
   path,
 });
 
@@ -25,7 +24,7 @@ export default function EventsPage() {
         crumb="Events"
         path={path}
         title="What’s on at SAIL."
-        lead={`Lunch ${lunchEvery} at ${lunch.time}, the reading group every two weeks, and each month a talk and a meetup. Each event is on Luma, where you register.`}
+        lead="The reading group every two weeks, and each month a talk and a meetup. Each event is on Luma, where you register."
       />
 
       <Section
@@ -41,7 +40,7 @@ export default function EventsPage() {
           builtAt={builtAt}
           noun="event"
           showKind
-          cadence="Every week"
+          cadence="Almost every week"
           limit={6}
           emptyText="New dates are published on Luma and announced on Telegram. Subscribe and you will hear first."
         />

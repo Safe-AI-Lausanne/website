@@ -17,7 +17,7 @@ const path = "/activities";
 export const metadata: Metadata = pageMetadata({
   title: "Activities",
   description:
-    "Four ways to take part in AI safety in Lausanne: a reading group every two weeks, an expert talk and a meetup each month, and lunch together every week. Open to everyone.",
+    "Three ways to take part in AI safety in Lausanne: a reading group every two weeks, and an expert talk and a meetup each month. Open to everyone.",
   path,
 });
 
@@ -38,8 +38,8 @@ export default function ActivitiesPage() {
     <>
       <JsonLd data={breadcrumbJsonLd("Activities", path)} />
       <ActivitiesHero
-        title="Read, listen, meet, eat."
-        lead="SAIL, the AI safety community in Lausanne, has four regular activities, so there is something every week. None of them needs a background in AI: start with whichever suits you."
+        title="Read, listen, meet."
+        lead="SAIL, the AI safety community in Lausanne, has three regular activities, so there is something almost every week. None of them needs a background in AI: start with whichever suits you."
         actions={
           <>
             <Button href="#coming-up">What’s coming up</Button>
@@ -59,7 +59,7 @@ export default function ActivitiesPage() {
         index={2}
         label="Where to start"
         title="Not sure which one to try first?"
-        lead="Lunch, talks and meetups need no preparation at all. For the reading group, you read the paper beforehand. Newcomers are welcome at all four."
+        lead="Talks and meetups need no preparation at all. For the reading group, you read the paper beforehand. Newcomers are welcome at all three."
       >
         <WhereToStart />
       </Section>

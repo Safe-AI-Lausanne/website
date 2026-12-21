@@ -4,7 +4,6 @@ import JsonLd from "@/components/JsonLd";
 import { Blocks, Button, Faq, InfoRows, NumberedSteps, PageHeader, RowList, Section } from "@/components/blocks";
 import { site, volunteerCall } from "@/content/site";
 import { faqs } from "@/content/faq";
-import { lunch, lunchEvery } from "@/content/lunch";
 
 const path = "/contact";
 
@@ -49,7 +48,7 @@ export default function ContactPage() {
             { title: "Join the Telegram group", text: "Announcements, papers and discussion all happen there. Ask for the link with a short form, or in person at an event." },
             {
               title: "Come to an event",
-              text: "A lunch, a reading-group session, a talk or a meetup is a good first step. Upcoming dates are on the Events page.",
+              text: "A reading-group session, a talk or a meetup is a good first step. Upcoming dates are on the Events page.",
             },
             {
               title: "Find your thing",
@@ -73,11 +72,6 @@ export default function ContactPage() {
               href: "/ai-safety-series",
             },
             { title: "Meetups", text: "Relaxed evenings with no agenda, every month.", href: "/meetups" },
-            {
-              title: "Weekly lunch",
-              text: `Lunch together ${lunchEvery} at ${lunch.time} at the ${lunch.place}. Bring your own food.`,
-              href: "/lunch",
-            },
             {
               title: "Research",
               text: "Selected papers by SAIL members on AI safety.",
