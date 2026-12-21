@@ -508,7 +508,7 @@
   .motion .tb-card:not(.is-in) .tb-lead {
     transform: scaleX(0);
   }
-  .tb-card:is(:hover, :focus-within, .is-match) .tb-lead {
+  .tb-card:is(:hover, :focus-within) .tb-lead {
     width: calc(100% - 9px);
   }
 
@@ -565,7 +565,7 @@
     color: var(--color-ink-2);
     transition: color 0.3s;
   }
-  .tb-card:is(:hover, :focus-within, .is-match) .tb-num {
+  .tb-card:is(:hover, :focus-within) .tb-num {
     color: var(--color-sail-ink);
   }
 
@@ -593,7 +593,7 @@
     filter: grayscale(1);
     transition: filter 0.5s;
   }
-  .tb-card:is(:hover, :focus-within, .is-match) .tb-photo {
+  .tb-card:is(:hover, :focus-within) .tb-photo {
     filter: none;
   }
 
@@ -616,7 +616,7 @@
   .motion .tb-card:not(.is-in) .tb-dots {
     clip-path: inset(0 0 100% 0);
   }
-  .tb-card:is(:hover, :focus-within, .is-match) .tb-dots {
+  .tb-card:is(:hover, :focus-within) .tb-dots {
     --tb-figure: var(--color-sail);
   }
 
@@ -626,14 +626,64 @@
     font-weight: 600;
     letter-spacing: -0.014em;
   }
-  .tb-focus {
-    margin-top: 18px;
-    font-size: 15.5px;
-    line-height: 1.55;
+  /* About the person: in place of the portrait and name while the card is hovered or focused
+     (stacked in the same grid row, so the card keeps its height); under them on touch screens */
+  .tb-about {
+    grid-column: 1 / -1;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+  .tb-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tb-interests > li {
+    padding: 3px 8px;
+    border: 1px solid var(--color-rule);
+    font-size: 12.5px;
+    line-height: 1.4;
     color: var(--color-ink-2);
   }
+  .tb-card:focus-visible {
+    outline: 2px solid var(--color-sail);
+    outline-offset: -2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tb-about {
+      grid-row: 2;
+      align-self: center;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition:
+        opacity 0.35s var(--ease-out-soft),
+        transform 0.5s var(--ease-out-soft);
+    }
+    .tb-head > :is(.tb-portrait, .tb-who) {
+      transition:
+        opacity 0.3s var(--ease-out-soft),
+        transform 0.5s var(--ease-out-soft);
+    }
+    .tb-card:is(:hover, :focus-within) .tb-head:has(.tb-about) > :is(.tb-portrait, .tb-who) {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    .tb-card:is(:hover, :focus-within) .tb-about {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.08s;
+    }
+  }
+  @media not ((hover: hover) and (pointer: fine)) {
+    .tb-about {
+      color: var(--color-ink-2);
+    }
+  }
 
-  /* Links to what the person looks after */
+  /* The person's profiles (LinkedIn and others) */
   .tb-links {
     display: flex;
     flex-wrap: wrap;
@@ -661,35 +711,11 @@
     border-color: var(--color-ink);
     color: var(--color-sail-ink);
   }
-  .tb-chip-icon {
-    width: 36px;
-    justify-content: center;
-    padding: 0;
-  }
-  .tb-chip-arrow {
-    color: var(--color-sail-ink);
-    transition: transform 0.3s;
-  }
-  .tb-chip:hover .tb-chip-arrow {
-    transform: translateX(3px);
-  }
   @media (pointer: coarse) {
     .tb-chip {
       height: 44px;
       padding: 0 14px;
     }
-    .tb-chip-icon {
-      width: 44px;
-      padding: 0;
-    }
-  }
-
-  /* Pointing at a link: the cards of everyone who looks after it stay, the others fade back */
-  .tb-card > * {
-    transition: opacity 0.4s var(--ease-out-soft);
-  }
-  .tb-board.has-match .tb-card:not(.is-match) > :not(.tb-edge) {
-    opacity: 0.4;
   }
 
   /* ---------- Scroll animations ----------

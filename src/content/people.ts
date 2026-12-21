@@ -3,61 +3,50 @@
 export type Person = {
   name: string;
   role: string;
-  /** What they look after, as a short sentence (shown on their card on the About page) */
+  /** What they look after, in one sentence of about the same length for everyone (shown on hover) */
   focus?: string;
-  /** Pages about what they look after, e.g. { label: "Reading group", href: "/reading-group" } */
-  links?: { label: string; href: string }[];
+  /** A few things they are interested in, e.g. ["Interpretability", "AI governance"] (shown on hover) */
+  interests?: string[];
   /** What they study or work on, e.g. "MSc Computer Science, EPFL" (shown only when filled in) */
   studies?: string;
   bio?: string; // a one-line bio (used by PersonCard)
   photo?: string; // square, in public/team/: write "/team/name.jpg"
-  linkedin?: string; // full URL of their LinkedIn profile
+  /** Full addresses of their profiles; each one filled in shows as a button on their card */
+  social?: { linkedin?: string; github?: string; x?: string; scholar?: string; website?: string };
 };
-
-const community = [
-  { label: "Reading group", href: "/reading-group" },
-  { label: "Meetups", href: "/meetups" },
-];
 
 // The team, in the order shown on the About page (which shows a Team section only when this list is not empty).
 // Photos: square, in public/team/ ("/team/name.jpg"), shown in black and white. Without one, a placeholder is shown.
-// People who share a link (e.g. the reading group) are highlighted together when a visitor points at it.
 export const team: Person[] = [
   {
     name: "Chengheng Li Chen",
     role: "President",
-    focus: "Leads SAIL and its team.",
-    links: [{ label: "Contact", href: "/contact" }],
+    focus: "Leads SAIL, sets its direction and keeps the whole team working together.",
   },
   {
     name: "Yao-an Yang",
     role: "Events & Communications Lead",
-    focus: "Looks after the AI Safety Series talks, and SAIL on Luma, Telegram and LinkedIn.",
-    links: [{ label: "AI Safety Series", href: "/ai-safety-series" }],
+    focus: "Runs the AI Safety Series talks and SAIL's Luma, Telegram and LinkedIn.",
   },
   {
     name: "Ning Yang",
     role: "Partnerships Lead",
-    focus: "Looks after partnerships with other groups and organisations.",
-    links: [{ label: "For organisations", href: "/contact#organisations" }],
+    focus: "Builds SAIL's partnerships with other groups and organisations in AI safety.",
   },
   {
     name: "Ghita Mikou",
     role: "Community Lead",
-    focus: "Looks after the reading group and meetups.",
-    links: community,
+    focus: "Leads the community team that runs the reading group and the meetups.",
   },
   {
     name: "Maciej Jalocha",
     role: "Community Organiser",
-    focus: "Looks after the reading group and meetups, with Ghita.",
-    links: community,
+    focus: "Organises reading group sessions and meetups with the community team.",
   },
   {
     name: "Hampus Serneke",
     role: "Community Organiser",
-    focus: "Looks after the reading group and meetups, with Ghita.",
-    links: community,
+    focus: "Organises reading group sessions and meetups with the community team.",
   },
 ];
 

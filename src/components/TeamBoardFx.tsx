@@ -12,13 +12,17 @@ function placeLight(board: HTMLElement, p: { x: number; y: number }) {
 }
 
 /**
- * The list of team cards, with two touches for a mouse or pen (nothing changes on touch screens):
- * - a soft light follows the pointer across the board, and lights the card edges near it
- *   (each card gets the pointer position in --x / --y, and the board .is-lit);
- * - pointing at or focusing a link (e.g. Reading group) highlights every card with the same link,
- *   so a visitor sees who looks after it (the cards get .is-match, the board .has-match).
+ * The list of team cards. With a mouse or pen, a soft light follows the pointer across the board
+ * and lights the card edges near it (each card gets the pointer position in --x / --y, and the
+ * board .is-lit). Nothing changes on touch screens.
  */
-export default function TeamBoardFx({ className, children }: { className?: string; children: ReactNode }) {
+export default function TeamBoardFx({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLUListElement>(null);
   const frame = useRef(0);
   const pointer = useRef<{ x: number; y: number } | null>(null);
@@ -28,7 +32,8 @@ export default function TeamBoardFx({ className, children }: { className?: strin
     const update = () => {
       cancelAnimationFrame(frame.current);
       frame.current = requestAnimationFrame(() => {
-        if (pointer.current && ref.current) placeLight(ref.current, pointer.current);
+        if (pointer.current && ref.current)
+          placeLight(ref.current, pointer.current);
       });
     };
     const board = ref.current;
@@ -54,25 +59,8 @@ export default function TeamBoardFx({ className, children }: { className?: strin
     };
   }, []);
 
-  const highlight = (target: EventTarget | null) => {
-    const board = ref.current;
-    if (!board) return;
-    const area = target instanceof Element ? target.closest<HTMLElement>("[data-area]")?.dataset.area : undefined;
-    board.classList.toggle("has-match", !!area);
-    for (const card of Array.from(board.children) as HTMLElement[]) {
-      card.classList.toggle("is-match", !!area && (card.dataset.areas ?? "").split(" ").includes(area));
-    }
-  };
-
   return (
-    <ul
-      ref={ref}
-      className={className}
-      onPointerOver={(e) => e.pointerType !== "touch" && highlight(e.target)}
-      onPointerOut={(e) => e.pointerType !== "touch" && highlight(e.relatedTarget)}
-      onFocus={(e) => highlight(e.target)}
-      onBlur={(e) => highlight(e.relatedTarget)}
-    >
+    <ul ref={ref} className={className}>
       {children}
     </ul>
   );
