@@ -20,10 +20,15 @@ export default function ResourcesPage() {
         crumb="Resources"
         path={path}
         title="Where to start with AI safety."
-        lead="A short, opinionated list of the reading, courses and communities our members found most useful."
+        lead="A short list of the reading, courses and communities we recommend, from a first read to a research programme."
       />
       {resourceGroups.map((group, i) => (
-        <Section key={group.title} index={i + 1} label={group.title} lead={group.intro}>
+        <Section
+          key={group.title}
+          index={i + 1}
+          label={group.title}
+          lead={group.intro}
+        >
           <ResourceList items={group.items} numbered={group.numbered} />
         </Section>
       ))}
@@ -35,7 +40,10 @@ export default function ResourcesPage() {
       >
         <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
           <Button href="/reading-group">See the reading group</Button>
-          <Button href={`mailto:${site.email}?subject=${encodeURIComponent("A question about AI safety")}`} variant="text">
+          <Button
+            href={`mailto:${site.email}?subject=${encodeURIComponent("A question about AI safety")}`}
+            variant="text"
+          >
             Ask us by email
           </Button>
         </div>
