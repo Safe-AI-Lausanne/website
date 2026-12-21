@@ -22,7 +22,7 @@ import {
   WEEKS_PER_MONTH,
   type Activity,
 } from "@/content/activities";
-import { papersRead, readingGroup } from "@/content/reading-group";
+import { readingGroup } from "@/content/reading-group";
 import { Arrow, Checker } from "./blocks";
 
 /** What a card needs to know about an event (the page passes only events that had not ended at build time). */
@@ -57,7 +57,7 @@ const looks: Record<string, Look> = {
   "/reading-group": {
     verb: "Read",
     more: "About the reading group",
-    visual: () => <PaperStack />,
+    visual: () => <ReadingScene />,
   },
   "/ai-safety-series": {
     verb: "Listen",
@@ -80,50 +80,128 @@ const fallbackLook = (a: Activity): Look => ({
 /* ---------- Visuals ---------- */
 
 /**
- * Reading group: a small stack of papers, the top one listing papers the group has read. The
- * sheets settle in, the latest paper is marked in red, then a red mark goes down the list, one
- * paper after another, as if someone were reading through it.
+ * Reading group: the paper on the table and the group around it, each with a copy. One line
+ * after another is marked in red, with a tick in the margin, and someone at the table speaks up
+ * about it; then the paper is clean again for the next session.
  */
-function PaperStack() {
-  const [first, ...rest] = papersRead;
+function ReadingScene() {
+  const S = 16; // a person
+  const ink = fill("ink");
+  const lineY = (i: number) => 112 + i * 16;
+  const widths = [92, 84, 96, 70, 88, 80, 94, 60];
+  // the lines marked, one after another, and who at the table speaks up about each
+  const marks = [
+    { line: 1, by: 3 },
+    { line: 4, by: 1 },
+    { line: 6, by: 5 },
+  ];
+  const people = [
+    { x: 100, y: 96 },
+    { x: 100, y: 152 },
+    { x: 100, y: 208 },
+    { x: 300, y: 96 },
+    { x: 300, y: 152 },
+    { x: 300, y: 208 },
+  ];
   return (
-    <div aria-hidden="true" className="absolute inset-0">
-      <span className="ps-sheet absolute top-[17%] right-[5%] left-[19%] h-full border border-rule bg-paper" />
-      <span
-        className="ps-sheet absolute top-[13%] right-[8.5%] left-[15.5%] h-full border border-rule bg-paper"
-        style={vars({ "--s": 1 })}
-      />
-      <div
-        className="ps-sheet absolute top-[9%] right-[12%] left-[12%] h-full border border-rule bg-paper px-[7%] pt-[6%] transition-[translate] duration-700 ease-out-soft group-hover:-translate-y-2"
-        style={vars({ "--s": 2 })}
-      >
-        <p className="label flex items-center gap-2 text-[10.5px]">
-          <Checker className="shrink-0" />
-          Papers we’ve read
-        </p>
-        {first && (
-          <div className="mt-4">
-            <p className="font-display text-[clamp(20px,2vw,24px)] leading-[1.1] font-semibold tracking-[-0.015em]">
-              <span className="ps-mark">{first.title}</span>
-            </p>
-            {first.venue && (
-              <p className="mt-1.5 text-[12px] text-ink-2">{first.venue}</p>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 400 300"
+      preserveAspectRatio="xMidYMid slice"
+      className="absolute inset-0 size-full"
+    >
+      <defs>
+        <pattern id="sail-reading-floor" width="20" height="20" patternUnits="userSpaceOnUse">
+          <rect x="9" y="9" width="2" height="2" style={fill("rule")} />
+        </pattern>
+      </defs>
+      <rect width="400" height="300" fill="url(#sail-reading-floor)" />
+
+      {/* the paper, on two sheets behind it */}
+      <rect x="148" y="52" width="120" height="216" style={{ ...fill("paper"), stroke: "var(--color-rule)" }} />
+      <rect x="144" y="48" width="120" height="216" style={{ ...fill("paper"), stroke: "var(--color-rule)" }} />
+      <rect x="140" y="44" width="120" height="216" style={{ ...fill("paper"), stroke: "var(--color-ink)" }} strokeWidth="1.5" />
+      <rect x="140" y="43" width="30" height="3" style={fill("sail")} />
+      <g transform="translate(152 58)">
+        <rect width="5" height="5" style={fill("sail")} />
+        <rect x="5" y="5" width="5" height="5" style={fill("sail")} />
+        <rect x="5" width="5" height="5" style={ink} />
+        <rect y="5" width="5" height="5" style={ink} />
+      </g>
+      <rect x="152" y="76" width="72" height="7" style={ink} />
+      <rect x="152" y="89" width="40" height="3" style={fill("ink-2")} />
+
+      {/* the marks: behind the text lines */}
+      {marks.map((m, k) => (
+        <g key={k}>
+          <rect
+            className={`rg-mark rg-mark-${k}`}
+            x="149"
+            y={lineY(m.line) - 3.5}
+            width={widths[m.line] + 6}
+            height="9"
+            style={{ fill: "color-mix(in srgb, var(--color-sail) 26%, transparent)" }}
+          />
+          <rect className={`rg-tick rg-tick-${k}`} x="143.5" y={lineY(m.line) - 3} width="3" height="8" style={fill("sail")} />
+        </g>
+      ))}
+      {widths.map((w, i) => (
+        <rect key={i} x="152" y={lineY(i)} width={w} height="2.5" style={fill("ink-2")} />
+      ))}
+
+      {/* the group around the table, each with a copy */}
+      {people.map((p, i) => {
+        const left = p.x < 200;
+        const copy = { x: left ? p.x + 14 : p.x - 24, y: p.y - 7, width: 10, height: 14 };
+        return (
+          <g key={i}>
+            <rect {...copy} style={{ ...fill("paper"), stroke: "var(--color-ink-2)" }} strokeWidth="1" />
+            <rect x={copy.x + 2} y={copy.y + 3} width="6" height="1.2" style={fill("ink-2")} />
+            <rect x={copy.x + 2} y={copy.y + 6} width="5" height="1.2" style={fill("ink-2")} />
+            {i === 5 ? (
+              // the checkered mark of the logo, as one of the people
+              <g transform={`translate(${p.x - S / 2} ${p.y - S / 2})`}>
+                <rect width="8" height="8" style={fill("sail")} />
+                <rect x="8" y="8" width="8" height="8" style={fill("sail")} />
+                <rect x="8" width="8" height="8" style={ink} />
+                <rect y="8" width="8" height="8" style={ink} />
+              </g>
+            ) : (
+              <rect x={p.x - S / 2} y={p.y - S / 2} width={S} height={S} style={fill(i === 0 ? "sail" : "ink")} />
             )}
-          </div>
-        )}
-        <ul className="mt-4 [mask-image:linear-gradient(#000_30%,transparent_95%)]">
-          {rest.slice(0, 3).map((p, r) => (
-            <li
-              key={p.url}
-              className="ps-row relative border-t border-rule py-2 text-[12.5px] leading-snug"
-              style={vars({ "--r": r })}
-            >
-              <span className="line-clamp-1 font-medium">{p.title}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+          </g>
+        );
+      })}
+
+      {/* who speaks up about each mark: a dotted line to it, and a speech bubble */}
+      {marks.map((m, k) => {
+        const p = people[m.by];
+        const left = p.x < 200;
+        const bx = p.x + 2;
+        const by = p.y - 10;
+        return (
+          <g key={k} className="rg-say" style={vars({ "--i": k })}>
+            <line
+              x1={left ? p.x + 26 : p.x - 26}
+              y1={p.y}
+              x2={left ? 140 : 260}
+              y2={lineY(m.line)}
+              style={{ stroke: "var(--color-sail)" }}
+              strokeWidth="1"
+              strokeDasharray="2 2.5"
+            />
+            <path
+              d={`M${bx - 4} ${by - 18} h22 v12 h-16 l-4 5 v-5 h-2 z`}
+              style={{ ...fill("paper"), stroke: "var(--color-ink)" }}
+              strokeWidth="1"
+            />
+            {[0, 1, 2].map((d) => (
+              <rect key={d} x={bx + 1 + d * 5} y={by - 13} width="2" height="2" style={ink} />
+            ))}
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 
