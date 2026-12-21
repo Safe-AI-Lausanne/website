@@ -161,43 +161,52 @@ export function ActivityHero({
           </ol>
         </nav>
 
-        <p
-          className="fade-in mt-10 flex items-center gap-3 font-display text-[17px] font-semibold tracking-[-0.01em] sm:mt-12 sm:text-[19px]"
-          style={vars({ "--delay": "80ms" })}
+        {/* On computers the text and the picture sit side by side, and the picture is sized by the
+            screen's height as well as its width, so that the headline, the actions and the whole
+            picture with its caption are all on the first screen. Phones and tablets: one column. */}
+        <div
+          className={`mt-10 grid gap-y-12 sm:mt-12 lg:mt-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 ${media ? "" : "lg:[&>*]:col-span-8"}`}
         >
-          <Checker />
-          {name}
-        </p>
-        <h1 className="mt-5 max-w-[17ch] text-[clamp(40px,5.8vw,80px)] leading-[0.98] tracking-[-0.032em]">
-          <RiseWords text={title} />
-        </h1>
-        <p
-          className="fade-in mt-7 flex items-start gap-4 border-l-[3px] border-sail py-1 pl-4 font-display text-[clamp(22px,2.4vw,32px)] leading-[1.15] font-semibold tracking-[-0.018em] sm:mt-8 sm:pl-5"
-          style={vars({ "--delay": afterWords(title, -80) })}
-        >
-          {mark && <span className="mt-[0.3em] hidden shrink-0 sm:block">{mark}</span>}
-          <span>
-            <span className="text-sail-ink">{cadence}</span>
-            {detail && (
-              <>
-                <span aria-hidden="true" className="text-ink-2/70">
-                  {" · "}
-                </span>
-                <span className="sr-only">, </span>
-                <span className="font-medium">{detail}</span>
-              </>
-            )}
-          </span>
-        </p>
-
-        <div className="mt-10 grid gap-x-6 gap-y-12 sm:mt-12 lg:grid-cols-12">
-          <div className={media ? "lg:col-span-5 xl:col-span-4" : "lg:col-span-7"}>
-            <p className="lead fade-in" style={vars({ "--delay": afterWords(title) })}>
+          <div className={media ? "lg:col-span-5" : ""}>
+            <p
+              className="fade-in flex items-center gap-3 font-display text-[17px] font-semibold tracking-[-0.01em] sm:text-[19px]"
+              style={vars({ "--delay": "80ms" })}
+            >
+              <Checker />
+              {name}
+            </p>
+            <h1
+              className={`mt-5 max-w-[17ch] text-[clamp(40px,5.8vw,80px)] leading-[0.98] tracking-[-0.032em] ${media ? "lg:mt-4 lg:max-w-none lg:text-[clamp(38px,min(4.3vw,7.6vh),72px)]" : ""}`}
+            >
+              <RiseWords text={title} />
+            </h1>
+            <p
+              className="fade-in mt-7 flex items-start gap-4 border-l-[3px] border-sail py-1 pl-4 font-display text-[clamp(22px,2.4vw,32px)] leading-[1.15] font-semibold tracking-[-0.018em] sm:mt-8 sm:pl-5 lg:mt-[clamp(20px,3.4vh,32px)] lg:text-[clamp(20px,min(2vw,3.6vh),28px)]"
+              style={vars({ "--delay": afterWords(title, -80) })}
+            >
+              {mark && <span className="mt-[0.3em] hidden shrink-0 sm:block">{mark}</span>}
+              <span>
+                <span className="text-sail-ink">{cadence}</span>
+                {detail && (
+                  <>
+                    <span aria-hidden="true" className="text-ink-2/70">
+                      {" · "}
+                    </span>
+                    <span className="sr-only">, </span>
+                    <span className="font-medium">{detail}</span>
+                  </>
+                )}
+              </span>
+            </p>
+            <p
+              className="lead fade-in mt-8 max-w-[34rem] sm:mt-10 lg:mt-[clamp(20px,3.6vh,36px)]"
+              style={vars({ "--delay": afterWords(title) })}
+            >
               {lead}
             </p>
             {actions && (
               <div
-                className="fade-in mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"
+                className="fade-in mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-[clamp(20px,3.6vh,32px)]"
                 style={vars({ "--delay": afterWords(title, 150) })}
               >
                 {actions}
@@ -205,8 +214,8 @@ export function ActivityHero({
             )}
           </div>
           {media && (
-            <div className="fade-in lg:col-span-7 xl:col-span-8" style={vars({ "--delay": afterWords(title, 80) })}>
-              {media}
+            <div className="fade-in lg:col-span-7" style={vars({ "--delay": afterWords(title, 80) })}>
+              <div className="lg:ml-auto lg:w-[min(100%,calc((100svh-16rem)*4/3))]">{media}</div>
             </div>
           )}
         </div>
@@ -229,7 +238,7 @@ export type Photo = {
 export function PhotoFigure({
   photo,
   caption,
-  sizes = "(min-width: 1536px) 870px, (min-width: 1280px) 64vw, (min-width: 1024px) 56vw, 100vw",
+  sizes = "(min-width: 1024px) min(56vw, 790px), 100vw",
   eager = false,
   className = "",
 }: {
