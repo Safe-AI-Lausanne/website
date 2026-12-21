@@ -512,27 +512,39 @@
     width: calc(100% - 9px);
   }
 
-  /* The head of a card: the role on the top line, then the portrait with the name beside it */
+  /* The head of a card: the role on the top line, then the portrait, with the name beside it and
+     the person's profiles under the name */
   .tb-head {
+    --pic: 60px;
+    --pic-gap: 14px;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
     grid-template-areas:
       "role role"
-      "pic who";
-    gap: 18px 14px;
+      "pic who"
+      "pic nets";
+    column-gap: var(--pic-gap);
     align-items: center;
   }
   @media (min-width: 740px) {
     .tb-head {
-      gap: 20px 16px;
+      --pic: 72px;
+      --pic-gap: 16px;
     }
   }
   /* The role. Set a little smaller than other labels so that the longest role fits on one line;
      full size on wide screens. */
   .tb-role {
     grid-area: role;
+    margin-bottom: 18px;
     font-size: 11px;
     letter-spacing: 0.11em;
+  }
+  @media (min-width: 740px) {
+    .tb-role {
+      margin-bottom: 20px;
+    }
   }
   @media (min-width: 1280px) {
     .tb-role {
@@ -549,16 +561,10 @@
     grid-area: pic;
     position: relative;
     display: block;
-    width: 60px;
-    height: 60px;
+    width: var(--pic);
+    height: var(--pic);
     overflow: hidden;
     background: var(--color-mist);
-  }
-  @media (min-width: 740px) {
-    .tb-portrait {
-      width: 72px;
-      height: 72px;
-    }
   }
   .tb-photo {
     display: block;
@@ -629,7 +635,7 @@
   @media (hover: hover) and (pointer: fine) {
     .tb-about {
       grid-row: 2;
-      align-self: center;
+      align-self: end;
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -651,46 +657,59 @@
       transform: none;
       transition-delay: 0.08s;
     }
+    /* The profiles stay, and slide left to sit under the line about the person */
+    .tb-nets {
+      transition: transform 0.5s var(--ease-out-soft);
+    }
+    .tb-card:is(:hover, :focus-within) .tb-head:has(.tb-about) > .tb-nets {
+      transform: translateX(calc(-1 * (var(--pic) + var(--pic-gap))));
+    }
   }
   @media not ((hover: hover) and (pointer: fine)) {
     .tb-about {
+      grid-row: 4;
+      margin-top: 16px;
       color: var(--color-ink-2);
     }
   }
 
-  /* The person's profiles (LinkedIn and others) */
-  .tb-links {
+  /* The person's profiles, under the name: the network's mark in red and its name */
+  .tb-nets {
+    grid-area: nets;
+    align-self: start;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 20px;
+    gap: 4px 18px;
+    margin-top: 8px;
   }
-  .tb-chip {
+  .tb-net {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    height: 36px;
-    padding: 0 12px;
-    border: 1px solid var(--color-rule);
-    font-size: 14px;
+    gap: 7px;
+    font-size: 13.5px;
     font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-    color: var(--color-ink);
-    transition:
-      border-color 0.3s,
-      color 0.3s;
+    line-height: 20px;
+    color: var(--color-ink-2);
+    transition: color 0.3s;
   }
-  .tb-chip:hover {
-    border-color: var(--color-ink);
+  .tb-net::after {
+    content: ""; /* a larger area to tap */
+    position: absolute;
+    inset: -12px -8px;
+  }
+  .tb-net:hover {
     color: var(--color-sail-ink);
   }
-  @media (pointer: coarse) {
-    .tb-chip {
-      height: 44px;
-      padding: 0 14px;
-    }
+  .tb-net:focus-visible {
+    outline: 2px solid var(--color-sail);
+    outline-offset: 3px;
+  }
+  .tb-net-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--color-sail-ink);
   }
 
   /* ---------- Scroll animations ----------

@@ -180,12 +180,23 @@ const networks: { key: Network; label: string; icon: React.ReactNode }[] = [
   },
 ];
 
-/** The person's profiles, as small buttons with the network's mark and name. */
+const NetworkIcon = ({ icon }: { icon: React.ReactNode }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    className="tb-net-icon"
+    fill="currentColor"
+  >
+    {icon}
+  </svg>
+);
+
+/** The person's profiles, under their name: each network's mark and name. */
 function SocialLinks({ person }: { person: Person }) {
   const links = networks.filter((n) => person.social?.[n.key]);
   if (!links.length) return null;
   return (
-    <ul className="tb-links">
+    <ul className="tb-nets">
       {links.map((n) => (
         <li key={n.key}>
           <a
@@ -193,16 +204,9 @@ function SocialLinks({ person }: { person: Person }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${person.name} on ${n.label}`}
-            className="tb-chip"
+            className="tb-net"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="size-[14px] shrink-0"
-              fill="currentColor"
-            >
-              {n.icon}
-            </svg>
+            <NetworkIcon icon={n.icon} />
             {n.label}
           </a>
         </li>
@@ -214,12 +218,12 @@ function SocialLinks({ person }: { person: Person }) {
 /* ---------- The board ---------- */
 
 /**
- * The team as a board of equal cards. Each card has a small portrait, the role and name, what the
- * person looks after and links to it. The top edge of each card is a small crossbar (the checkered
- * mark and a red lead) that runs across the card on hover or focus. On computers a soft light
- * follows the pointer across the board and lights the hairlines near it, and pointing at a link
- * (e.g. Reading group) highlights everyone who looks after it (TeamBoardFx). On phones everything
- * is simply shown.
+ * The team as a board of equal cards. Each card has the role, a small portrait and the name; on
+ * hover or focus, a line about the person in their place. Their profiles (LinkedIn and others) are
+ * links under the name, and stay while the line is shown. The top edge of each card is a small
+ * crossbar (the checkered mark and a red lead) that runs across the card on hover or focus. On
+ * computers a soft light follows the pointer across the board and lights the hairlines near it
+ * (TeamBoardFx).
  */
 export function TeamBoard({ people }: { people: Person[] }) {
   return (
@@ -231,7 +235,12 @@ export function TeamBoard({ people }: { people: Person[] }) {
             key={person.name}
             className="tb-card"
             data-reveal
-            tabIndex={person.focus || person.interests?.length ? 0 : undefined}
+            tabIndex={
+              !networks.some((n) => person.social?.[n.key]) &&
+              (person.focus || person.interests?.length)
+                ? 0
+                : undefined
+            }
             style={{ "--d": i } as CSSProperties}
           >
             <span aria-hidden="true" className="tb-edge">
@@ -239,7 +248,7 @@ export function TeamBoard({ people }: { people: Person[] }) {
               <Checker className="pop absolute -top-[5px] -left-[5px]" />
             </span>
 
-            {/* The role on the top line, then the portrait with the name (the heading, so first here) */}
+            {/* The role on the top line, then the portrait with the name and profiles beside it (the name is the heading, so first here) */}
             <div className="tb-head">
               <div className="tb-who">
                 <h3 className="tb-name">{person.name}</h3>
@@ -249,6 +258,7 @@ export function TeamBoard({ people }: { people: Person[] }) {
                   </p>
                 )}
               </div>
+              <SocialLinks person={person} />
               <p className="tb-role label text-sail-ink">{person.role}</p>
               <Portrait person={person} />
               {(person.focus || person.interests?.length) && (
@@ -264,8 +274,6 @@ export function TeamBoard({ people }: { people: Person[] }) {
                 </div>
               )}
             </div>
-
-            <SocialLinks person={person} />
           </li>
         ))}
       </TeamBoardFx>
