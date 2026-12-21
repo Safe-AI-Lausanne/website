@@ -29,20 +29,19 @@ export default function Home() {
         notice={
           volunteerCall && (
             <Notice href={volunteerCall.formUrl} action="Apply">
-              Volunteers wanted for next semester
+              Volunteers wanted<span className="max-sm:hidden"> for next semester</span>
             </Notice>
           )
         }
         title="Steer AI before it steers us."
         lead="Lausanne’s AI safety community. Talks, a reading group and meetups, open to all."
-        highlights={[
-          { icon: "talks", title: "AI Safety Series", text: "Talks by experts", href: "/ai-safety-series" },
-          { icon: "reading", title: "Reading group", text: "A paper, discussed together", href: "/reading-group" },
-          { icon: "meetups", title: "Meetups", text: "Meet the community", href: "/meetups" },
-        ]}
         actions={
           <>
-            <Button href="/events">See upcoming events</Button>
+            <Button href="/events">
+              <span>
+                See <span className="max-sm:hidden">upcoming </span>events
+              </span>
+            </Button>
             <Button href="/contact" variant="outline">
               Get involved
             </Button>

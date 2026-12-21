@@ -128,6 +128,8 @@ interface Options {
   onState?: (state: SceneState) => void;
   /** The wheel was turned over the model without engaging it: show how to zoom */
   onHint?: () => void;
+  /** Double-clicking the ground walks there (the street view). Off where the page shows no way back to the orbit. */
+  walkOnDoubleClick?: boolean;
 }
 
 const AZ = 0.55; // from the north-west, looking south-east over the lake to the Alps
@@ -158,6 +160,7 @@ export function createScene({
   onInteract,
   onState,
   onHint,
+  walkOnDoubleClick = true,
 }: Options): SceneHandle {
   const panel = panelOpt ?? el.parentElement ?? el;
   const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -714,7 +717,7 @@ export function createScene({
 
   // Double-click anywhere on the site (or on the roof) to stand there at eye level
   const onDouble = (e: MouseEvent) => {
-    if (mode === "street") return; // a click already walks there
+    if (!walkOnDoubleClick || mode === "street") return; // a click already walks there
     const at = pickAt(e.clientX, e.clientY);
     if (!at) return;
     e.preventDefault();

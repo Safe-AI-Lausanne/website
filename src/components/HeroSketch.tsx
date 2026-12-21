@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { sketch } from "./rlc-drawing";
 
 /*
  * The hero panel: an architect's sketch of the Rolex Learning Center at EPFL, drawn
  * stroke by stroke on a Swiss grid. The ground line is SAIL red, with a signal running
- * along it; a small figure walks under the arches. "Redraw" plays the drawing again.
+ * along it; a small figure walks under the arches. Shown where the 3D model cannot run (no WebGL).
  */
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -55,7 +55,6 @@ function Person({ lines, head, delay }: { lines: readonly string[]; head: readon
 }
 
 export default function HeroSketch() {
-  const [run, setRun] = useState(0);
   const g = sketch.ground;
   const walker = sketch.people[0];
 
@@ -80,7 +79,6 @@ export default function HeroSketch() {
       ))}
 
       <svg
-        key={run}
         viewBox={sketch.viewBox}
         role="img"
         aria-label="Sketch of the Rolex Learning Center at EPFL, with the Alps behind"
@@ -127,42 +125,6 @@ export default function HeroSketch() {
         </g>
       </svg>
 
-      {/* Plate captions, as on a Swiss poster */}
-      <span
-        className="fade-in label absolute top-5 left-5 max-w-[60%] text-[10.5px]"
-        style={vars({ "--delay": "900ms" })}
-      >
-        Fig. 1 — Rolex Learning Center, EPFL
-      </span>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="sk-target absolute top-4 right-4 size-6 text-ink-2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1"
-      >
-        <circle cx="12" cy="12" r="6.5" pathLength={1} />
-        <path d="M12 1v22M1 12h22" pathLength={1} />
-      </svg>
-      <span
-        className="fade-in label absolute bottom-5 left-5 text-[10.5px] leading-relaxed tabular-nums"
-        style={vars({ "--delay": "1000ms" })}
-      >
-        EPFL, Lausanne
-        <br />
-        46.519° N, 6.567° E
-      </span>
-      <span className="fade-in absolute right-5 bottom-4 flex items-center gap-4" style={vars({ "--delay": "1100ms" })}>
-        <span className="label hidden text-[10.5px] sm:inline">SANAA, 2010</span>
-        <button
-          type="button"
-          onClick={() => setRun((r) => r + 1)}
-          className="label -my-2 py-2 text-[10.5px] text-sail-ink transition-colors hover:text-sail-dark"
-        >
-          Redraw ↻
-        </button>
-      </span>
     </div>
   );
 }
