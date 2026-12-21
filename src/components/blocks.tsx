@@ -116,6 +116,50 @@ const afterWords = (text: string, extra = 0) => `${260 + text.split(" ").length 
 
 /* ---------- Page structure ---------- */
 
+/**
+ * A photo (800w and 1600w JPEGs, 5:4) in an offset red frame, with the section mark on its top edge
+ * and the caption under the frame. The photo wipes up into place and settles; on hover it zooms in
+ * a little and the frame closes in. Static for visitors who ask for reduced motion.
+ */
+export function FramedPhoto({
+  photo,
+  caption,
+  sizes = "(min-width: 1024px) 50vw, 100vw",
+}: {
+  photo: { src: string; alt: string };
+  caption?: ReactNode;
+  sizes?: string;
+}) {
+  return (
+    <figure className="framed">
+      <div className="relative">
+        <span aria-hidden="true" className="framed-back" />
+        <div className="framed-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+          <img
+            src={`${photo.src}-1600.jpg`}
+            srcSet={`${photo.src}-800.jpg 800w, ${photo.src}-1600.jpg 1600w`}
+            sizes={sizes}
+            width={1600}
+            height={1280}
+            alt={photo.alt}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
+        <span aria-hidden="true" className="framed-mark absolute -top-[2px] left-[14px] h-[3px] w-12 bg-sail" />
+        <Checker className="framed-mark absolute -top-[6px] left-0" />
+      </div>
+      {caption && (
+        <figcaption className="framed-tag">
+          <Checker className="shrink-0 scale-75" />
+          <span>{caption}</span>
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 /** Text page header: breadcrumb, a big headline that rises in, and a rule that draws across. */
 export function PageHeader({
   crumb,
@@ -123,6 +167,7 @@ export function PageHeader({
   title,
   lead,
   actions,
+  media,
 }: {
   /** Page name shown in the breadcrumb */
   crumb: string;
@@ -131,7 +176,29 @@ export function PageHeader({
   title: string;
   lead?: ReactNode;
   actions?: ReactNode;
+  /** A photo beside the headline on wide screens (under it on narrow ones) */
+  media?: ReactNode;
 }) {
+  const text = (
+    <>
+      <h1 className={media ? "" : "mt-14 max-w-5xl sm:mt-20"}>
+        <RiseWords text={title} />
+      </h1>
+      {lead && (
+        <p className="lead fade-in mt-7 max-w-2xl" style={vars({ "--delay": afterWords(title) })}>
+          {lead}
+        </p>
+      )}
+      {actions && (
+        <div
+          className="fade-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-4"
+          style={vars({ "--delay": afterWords(title, 150) })}
+        >
+          {actions}
+        </div>
+      )}
+    </>
+  );
   return (
     <header className="relative">
       {path && <JsonLd data={breadcrumbJsonLd(crumb, path)} />}
@@ -149,21 +216,15 @@ export function PageHeader({
             </li>
           </ol>
         </nav>
-        <h1 className="mt-14 max-w-5xl sm:mt-20">
-          <RiseWords text={title} />
-        </h1>
-        {lead && (
-          <p className="lead fade-in mt-7 max-w-2xl" style={vars({ "--delay": afterWords(title) })}>
-            {lead}
-          </p>
-        )}
-        {actions && (
-          <div
-            className="fade-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-4"
-            style={vars({ "--delay": afterWords(title, 150) })}
-          >
-            {actions}
+        {media ? (
+          <div className="mt-14 grid gap-x-12 gap-y-12 sm:mt-20 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6">{text}</div>
+            <div className="fade-in lg:col-span-6" style={vars({ "--delay": afterWords(title, 80) })}>
+              {media}
+            </div>
           </div>
+        ) : (
+          text
         )}
       </div>
       <div aria-hidden="true" className="relative h-px">

@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import {
   Blocks,
   Button,
+  FramedPhoto,
   InfoRows,
   LogoMarquee,
   PageHeader,
@@ -17,7 +18,6 @@ import {
   volunteerCall,
 } from "@/content/site";
 import { partners, team } from "@/content/people";
-import { PhotoFigure } from "@/components/activity-page";
 
 const path = "/about";
 
@@ -41,8 +41,9 @@ const teamPhoto = {
 };
 
 export default function AboutPage() {
-  // Names and roles are shown under the team photo once the list in src/content/people.ts is filled in.
+  // The team section is shown only when the list in src/content/people.ts is filled in; later sections shift their numbers by one.
   const hasTeam = team.length > 0;
+  const t = hasTeam ? 1 : 0;
   return (
     <>
       <PageHeader
@@ -53,10 +54,18 @@ export default function AboutPage() {
         actions={
           <>
             <Button href="/contact">Get involved</Button>
-            <Button href="#team" variant="outline">
-              Meet the team
-            </Button>
+            {hasTeam && (
+              <Button href="#team" variant="outline">
+                Meet the team
+              </Button>
+            )}
           </>
+        }
+        media={
+          <FramedPhoto
+            photo={teamPhoto}
+            caption="The SAIL team at EPFL, December 2026"
+          />
         }
       />
 
@@ -84,30 +93,24 @@ export default function AboutPage() {
         />
       </Section>
 
-      <Section
-        id="team"
-        index={2}
-        label="Team"
-        title="The people behind SAIL."
-        lead="SAIL is run by a team of volunteers."
-      >
-        <PhotoFigure
-          photo={teamPhoto}
-          caption="The SAIL team at EPFL, December 2026."
-          sizes="(min-width: 1024px) 896px, 100vw"
-          className="max-w-4xl"
-        />
-        {hasTeam && (
-          <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
+      {hasTeam && (
+        <Section
+          id="team"
+          index={2}
+          label="Team"
+          title="The people behind SAIL."
+          lead="SAIL is run by a team of volunteers."
+        >
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
             {team.map((p) => (
               <PersonCard key={p.name} {...p} />
             ))}
           </div>
-        )}
-      </Section>
+        </Section>
+      )}
 
       <Section
-        index={3}
+        index={2 + t}
         label="Join the team"
         title={volunteerCall?.title ?? "Want to join the team?"}
         lead={
@@ -123,7 +126,7 @@ export default function AboutPage() {
         }
       />
 
-      <Section index={4} label="How we work">
+      <Section index={3 + t} label="How we work">
         <Blocks
           cols={4}
           items={[
@@ -147,7 +150,7 @@ export default function AboutPage() {
         />
       </Section>
 
-      <Section index={5} label="Where we are">
+      <Section index={4 + t} label="Where we are">
         <InfoRows
           rows={[
             {
@@ -191,7 +194,7 @@ export default function AboutPage() {
 
       <LogoMarquee items={partners} label="Funders and partners" />
 
-      <Section index={6} label="Contact">
+      <Section index={5 + t} label="Contact">
         <InfoRows
           rows={[
             {
