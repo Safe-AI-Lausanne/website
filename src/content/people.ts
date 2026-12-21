@@ -3,24 +3,42 @@
 export type Person = {
   name: string;
   role: string;
-  bio?: string;
-  photo?: string; // put the image in public/team/ and write "/team/name.jpg"
+  focus?: string; // what they look after, in a few words
+  bio?: string; // a one-line bio (used by PersonCard)
+  photo?: string; // square, in public/team/: write "/team/name.jpg"
   linkedin?: string;
+  team?: Person[]; // the people on their team, shown under them
 };
 
-// The team, in the order shown on the About page (which shows a Team section only when this list is not empty).
-// For each person: name and role; a LinkedIn link, a photo and a one-line bio if you like.
-// Photos: put the image in public/team/ and write "/team/name.jpg" (portrait, 4:5, shown in black and white).
-// Example:
-// { name: "Jane Doe", role: "President", linkedin: "https://www.linkedin.com/in/...", photo: "/team/jane.jpg" },
-// Without a photo, the card shows the person's initials in its place.
-export const team: Person[] = [
-  { name: "Chengheng Li Chen", role: "President" },
-  { name: "Yao-an Yang", role: "Events & Communications Lead" },
-  { name: "Ning Yang", role: "Partnerships Lead" },
-  { name: "Ghita Mikou", role: "Community Lead" },
-  { name: "Maciej Jalocha", role: "Community Organiser" },
-  { name: "Hampus Serneke", role: "Community Organiser" },
+// Who runs SAIL, shown as a tree on the About page (which shows its Team section only when teamHead is set):
+// the head at the top, the leads under them, and each lead's team under that lead.
+// Photos: square, in public/team/ ("/team/name.jpg"), shown in black and white. Without one, a placeholder is shown.
+export const teamHead: Person | null = {
+  name: "Chengheng Li Chen",
+  role: "President",
+  focus: "Leads SAIL and its team.",
+};
+
+export const teamLeads: Person[] = [
+  {
+    name: "Yao-an Yang",
+    role: "Events & Communications Lead",
+    focus: "The AI Safety Series and SAIL's channels.",
+  },
+  {
+    name: "Ning Yang",
+    role: "Partnerships Lead",
+    focus: "Partnerships with other groups and organisations.",
+  },
+  {
+    name: "Ghita Mikou",
+    role: "Community Lead",
+    focus: "The reading group and meetups.",
+    team: [
+      { name: "Maciej Jalocha", role: "Community Organiser" },
+      { name: "Hampus Serneke", role: "Community Organiser" },
+    ],
+  },
 ];
 
 // Funders, partners and collaborators, shown in the sliding logo band on the home and About pages.

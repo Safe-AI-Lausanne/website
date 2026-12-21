@@ -7,7 +7,6 @@ import {
   InfoRows,
   LogoMarquee,
   PageHeader,
-  PersonCard,
   Section,
 } from "@/components/blocks";
 import {
@@ -17,7 +16,8 @@ import {
   telegramCta,
   volunteerCall,
 } from "@/content/site";
-import { partners, team } from "@/content/people";
+import { partners, teamHead, teamLeads } from "@/content/people";
+import { TeamTree } from "@/components/Team";
 
 const path = "/about";
 
@@ -41,8 +41,11 @@ const teamPhoto = {
 };
 
 export default function AboutPage() {
-  // The team section is shown only when the list in src/content/people.ts is filled in; later sections shift their numbers by one.
-  const hasTeam = team.length > 0;
+  // The team section is shown only when teamHead is set in src/content/people.ts; later sections shift their numbers by one.
+  const hasTeam = !!teamHead;
+  const teamSize = teamHead
+    ? 1 + teamLeads.reduce((n, p) => n + 1 + (p.team?.length ?? 0), 0)
+    : 0;
   const t = hasTeam ? 1 : 0;
   return (
     <>
@@ -93,19 +96,23 @@ export default function AboutPage() {
         />
       </Section>
 
-      {hasTeam && (
+      {teamHead && (
         <Section
           id="team"
           index={2}
           label="Team"
-          title="The people behind SAIL."
-          lead="SAIL is run by a team of volunteers."
+          title="The team behind SAIL."
+          lead="SAIL is run entirely by volunteers, with one person looking after each part of what we do."
+          aside={
+            <p className="flex items-baseline gap-3">
+              <span className="font-display text-[clamp(48px,5vw,72px)] leading-none font-medium tracking-[-0.04em]">
+                {teamSize}
+              </span>
+              <span className="label text-ink-2">volunteers</span>
+            </p>
+          }
         >
-          <div className="grid max-w-5xl grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12">
-            {team.map((p) => (
-              <PersonCard key={p.name} {...p} />
-            ))}
-          </div>
+          <TeamTree head={teamHead} leads={teamLeads} />
         </Section>
       )}
 
