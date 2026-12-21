@@ -362,7 +362,7 @@ export function Section({
   // Without a title the label is the section's heading (an h2 that looks like the label)
   const Label = title ? "p" : "h2";
   return (
-    <section id={id} className={`py-14 lg:py-20 ${className}`}>
+    <section id={id} className={`py-11 sm:py-14 lg:py-20 ${className}`}>
       <div className="wrap">
         <SectionRule>
           <Label className={title ? "label" : "label font-sans leading-[1.6]"} data-reveal>
