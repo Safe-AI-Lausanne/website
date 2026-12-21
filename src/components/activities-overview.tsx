@@ -62,7 +62,7 @@ const looks: Record<string, Look> = {
   "/ai-safety-series": {
     verb: "Listen",
     more: "About the series",
-    visual: () => <TalkPhoto />,
+    visual: () => <TalkScene />,
   },
   "/meetups": {
     verb: "Meet",
@@ -79,14 +79,24 @@ const fallbackLook = (a: Activity): Look => ({
 
 /* ---------- Visuals ---------- */
 
-/** Reading group: a small stack of papers, the top one listing papers the group has read. */
+/**
+ * Reading group: a small stack of papers, the top one listing papers the group has read. The
+ * sheets settle in, the latest paper is marked in red, then a red mark goes down the list, one
+ * paper after another, as if someone were reading through it.
+ */
 function PaperStack() {
   const [first, ...rest] = papersRead;
   return (
     <div aria-hidden="true" className="absolute inset-0">
-      <span className="absolute top-[17%] right-[5%] left-[19%] h-full border border-rule bg-paper" />
-      <span className="absolute top-[13%] right-[8.5%] left-[15.5%] h-full border border-rule bg-paper" />
-      <div className="absolute top-[9%] right-[12%] left-[12%] h-full border border-rule bg-paper px-[7%] pt-[6%] transition-transform duration-700 ease-out-soft group-hover:-translate-y-2">
+      <span className="ps-sheet absolute top-[17%] right-[5%] left-[19%] h-full border border-rule bg-paper" />
+      <span
+        className="ps-sheet absolute top-[13%] right-[8.5%] left-[15.5%] h-full border border-rule bg-paper"
+        style={vars({ "--s": 1 })}
+      />
+      <div
+        className="ps-sheet absolute top-[9%] right-[12%] left-[12%] h-full border border-rule bg-paper px-[7%] pt-[6%] transition-[translate] duration-700 ease-out-soft group-hover:-translate-y-2"
+        style={vars({ "--s": 2 })}
+      >
         <p className="label flex items-center gap-2 text-[10.5px]">
           <Checker className="shrink-0" />
           Papers we’ve read
@@ -94,7 +104,7 @@ function PaperStack() {
         {first && (
           <div className="mt-4">
             <p className="font-display text-[clamp(20px,2vw,24px)] leading-[1.1] font-semibold tracking-[-0.015em]">
-              {first.title}
+              <span className="ps-mark">{first.title}</span>
             </p>
             {first.venue && (
               <p className="mt-1.5 text-[12px] text-ink-2">{first.venue}</p>
@@ -102,10 +112,11 @@ function PaperStack() {
           </div>
         )}
         <ul className="mt-4 [mask-image:linear-gradient(#000_30%,transparent_95%)]">
-          {rest.slice(0, 3).map((p) => (
+          {rest.slice(0, 3).map((p, r) => (
             <li
               key={p.url}
-              className="border-t border-rule py-2 text-[12.5px] leading-snug"
+              className="ps-row relative border-t border-rule py-2 text-[12.5px] leading-snug"
+              style={vars({ "--r": r })}
             >
               <span className="line-clamp-1 font-medium">{p.title}</span>
             </li>
@@ -116,32 +127,129 @@ function PaperStack() {
   );
 }
 
-// Photo from a past talk, in public/ai-safety-series/ (as <name>-800.jpg and <name>-1600.jpg)
-const talkPhoto = {
-  src: "/ai-safety-series/talk-speaker",
-  alt: "A speaker presents “Capability sandbagging vs. safety-critical sandbagging” to a seated audience at the EPFL AI Center",
-  caption: "EPFL x MATS Research Talk, 17.11.2026",
-};
-
-/** AI Safety Series: a photo from the last talk. */
-function TalkPhoto() {
+/**
+ * AI Safety Series: a talk. The speaker (red) stands at the lectern beside the screen and the
+ * audience sits in rows. The slides change every few seconds: points that build up, a chart
+ * whose bars grow, then questions, when someone in the audience raises a hand.
+ */
+function TalkScene() {
+  const P = 12; // a person in the audience
+  const cols = [140, 166, 192, 218, 244, 270, 296];
+  const rows = [198, 226, 254];
+  const empty = new Set(["1-1", "2-5", "0-6"]);
+  const asker = "0-4"; // raises a hand at question time
+  const logo = "2-3"; // the checkered mark of the logo, as one of the people
+  const ink = fill("ink");
   return (
-    <figure className="absolute inset-0">
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-      <img
-        src={`${talkPhoto.src}-1600.jpg`}
-        srcSet={`${talkPhoto.src}-800.jpg 800w, ${talkPhoto.src}-1600.jpg 1600w`}
-        sizes="(min-width: 1280px) 384px, (min-width: 768px) 40vw, 100vw"
-        width={1600}
-        height={1200}
-        alt={talkPhoto.alt}
-        decoding="async"
-        className="size-full object-cover transition-transform duration-[1.2s] ease-out-soft group-hover:scale-[1.035]"
-      />
-      <figcaption className="absolute bottom-3 left-3 bg-paper px-2.5 py-1.5 text-[12.5px] leading-tight font-medium">
-        {talkPhoto.caption}
-      </figcaption>
-    </figure>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 400 300"
+      preserveAspectRatio="xMidYMid slice"
+      className="absolute inset-0 size-full"
+    >
+      <defs>
+        <pattern id="sail-talk-floor" width="20" height="20" patternUnits="userSpaceOnUse">
+          <rect x="9" y="9" width="2" height="2" style={fill("rule")} />
+        </pattern>
+      </defs>
+      <rect width="400" height="300" fill="url(#sail-talk-floor)" />
+
+      {/* the screen */}
+      <rect x="125" y="34" width="190" height="112" style={{ ...fill("paper"), stroke: "var(--color-ink)" }} strokeWidth="1.5" />
+      <g transform="translate(137 46)">
+        <rect width="6" height="6" style={fill("sail")} />
+        <rect x="6" y="6" width="6" height="6" style={fill("sail")} />
+        <rect x="6" width="6" height="6" style={ink} />
+        <rect y="6" width="6" height="6" style={ink} />
+      </g>
+      {[0, 1, 2].map((k) => (
+        <rect key={k} x={285 + k * 8} y="48" width="5" height="5" style={fill("rule")} />
+      ))}
+
+      {/* slide 1: points that build up */}
+      <g className="ts-slide ts-slide-1">
+        <rect x="285" y="48" width="5" height="5" style={fill("sail")} />
+        <rect x="137" y="68" width="96" height="7" style={ink} />
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <rect x="137" y={88 + i * 14} width="4" height="4" style={fill("sail")} />
+            <rect
+              className="ts-line"
+              x="147"
+              y={88 + i * 14}
+              width={[124, 100, 112][i]}
+              height="4"
+              style={{ ...fill("ink-2"), ...vars({ "--i": i }) }}
+            />
+          </g>
+        ))}
+      </g>
+
+      {/* slide 2: a chart */}
+      <g className="ts-slide ts-slide-2">
+        <rect x="293" y="48" width="5" height="5" style={fill("sail")} />
+        <rect x="137" y="68" width="70" height="7" style={ink} />
+        <rect x="137" y="132" width="166" height="1.5" style={fill("ink-2")} />
+        {[18, 30, 24, 40, 50].map((h, i) => (
+          <rect
+            key={i}
+            className="ts-bar"
+            x={152 + i * 28}
+            y={132 - h}
+            width="16"
+            height={h}
+            style={{ ...fill(i === 4 ? "sail" : "ink"), ...vars({ "--i": i }) }}
+          />
+        ))}
+      </g>
+
+      {/* slide 3: questions */}
+      <g className="ts-slide ts-slide-3">
+        <rect x="301" y="48" width="5" height="5" style={fill("sail")} />
+        <g className="ts-bubble">
+          <path
+            d="M178 66 h84 v42 h-46 l-10 10 v-10 h-28 z"
+            style={{ ...fill("paper"), stroke: "var(--color-ink)" }}
+            strokeWidth="1.5"
+            strokeLinejoin="miter"
+          />
+          {[0, 1, 2].map((i) => (
+            <circle key={i} className="ts-dot" cx={206 + i * 14} cy="87" r="3.5" style={{ ...fill("sail"), ...vars({ "--i": i }) }} />
+          ))}
+        </g>
+      </g>
+
+      {/* the speaker, behind the lectern */}
+      <rect className="ts-speaker" x="88" y="112" width="16" height="16" style={fill("sail")} />
+      <rect x="82" y="124" width="28" height="22" style={{ ...fill("paper"), stroke: "var(--color-ink)" }} strokeWidth="1.5" />
+
+      {/* the audience */}
+      {rows.map((y, r) =>
+        cols.map((x, c) => {
+          const key = `${r}-${c}`;
+          const box = { x: x - P / 2, y: y - P / 2, width: P, height: P };
+          if (empty.has(key))
+            return (
+              <rect key={key} {...box} style={{ fill: "none", stroke: "var(--color-ink-2)" }} strokeDasharray="3 2.5" strokeWidth="1.2" />
+            );
+          if (key === logo)
+            return (
+              <g key={key} transform={`translate(${box.x} ${box.y})`}>
+                <rect width="6" height="6" style={fill("sail")} />
+                <rect x="6" y="6" width="6" height="6" style={fill("sail")} />
+                <rect x="6" width="6" height="6" style={ink} />
+                <rect y="6" width="6" height="6" style={ink} />
+              </g>
+            );
+          return (
+            <Fragment key={key}>
+              {key === asker && <rect className="ts-hand" x={x - 2} y={y - P / 2 - 9} width="4" height="7" style={fill("sail")} />}
+              <rect {...box} style={ink} />
+            </Fragment>
+          );
+        }),
+      )}
+    </svg>
   );
 }
 
@@ -150,8 +258,8 @@ const fill = (color: string): CSSProperties => ({
 });
 
 /**
- * Meetups: a table with people (squares) around it, on a dotted floor. Two seats are free;
- * on hover two more people walk over and take them.
+ * Meetups: a table with people (squares) around it, on a dotted floor. Two people walk over and
+ * take the free seats, then conversations start around the table, one after another.
  */
 export function MeetupTable() {
   const S = 16; // a person
@@ -161,7 +269,19 @@ export function MeetupTable() {
     width: S,
     height: S,
   });
-  const walk = "transition-transform duration-[1.1s] ease-out-soft";
+  // A speech bubble with three dots, its tail at (x, y): above someone's head
+  const bubble = (x: number, y: number, i: number) => (
+    <g className="mt-talk" style={vars({ "--i": i })}>
+      <path
+        d={`M${x - 4} ${y - 18} h22 v12 h-16 l-4 5 v-5 h-2 z`}
+        style={{ ...fill("paper"), stroke: "var(--color-ink)" }}
+        strokeWidth="1"
+      />
+      {[0, 1, 2].map((k) => (
+        <rect key={k} x={x + 1 + k * 5} y={y - 13} width="2" height="2" style={fill(i === 1 ? "sail" : "ink")} />
+      ))}
+    </g>
+  );
   return (
     <svg
       aria-hidden="true"
@@ -205,31 +325,30 @@ export function MeetupTable() {
         <rect y="8" width="8" height="8" style={fill("ink")} />
       </g>
 
-      {/* free seats */}
+      {/* free seats, until the two people below take them */}
       <rect
         {...seat(170, 90)}
         style={{ fill: "none", stroke: "var(--color-ink-2)" }}
         strokeDasharray="3 2.5"
         strokeWidth="1.2"
+        className="mt-free"
       />
       <rect
         {...seat(296, 140)}
         style={{ fill: "none", stroke: "var(--color-ink-2)" }}
         strokeDasharray="3 2.5"
         strokeWidth="1.2"
+        className="mt-free"
       />
 
-      {/* people arriving */}
-      <rect
-        {...seat(84, 56)}
-        style={fill("sail")}
-        className={`${walk} group-hover:translate-x-[86px] group-hover:translate-y-[34px]`}
-      />
-      <rect
-        {...seat(334, 230)}
-        style={fill("ink")}
-        className={`${walk} delay-150 group-hover:-translate-x-[38px] group-hover:-translate-y-[90px]`}
-      />
+      {/* people arriving: drawn in their seats, and walking there from (84, 56) and (334, 230) */}
+      <rect {...seat(170, 90)} style={fill("sail")} className="mt-arrive mt-arrive-1" />
+      <rect {...seat(296, 140)} style={fill("ink")} className="mt-arrive mt-arrive-2" />
+
+      {/* conversations */}
+      {bubble(258, 82, 0)}
+      {bubble(130, 132, 1)}
+      {bubble(302, 132, 2)}
     </svg>
   );
 }

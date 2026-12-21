@@ -712,6 +712,126 @@
     color: var(--color-sail-ink);
   }
 
+  /* ---------- The pictures on the Activities page (activities-overview.tsx) ----------
+     Each starts when its card scrolls into view (.is-in), then goes on gently. Without
+     JavaScript or with reduced motion, each is a still picture: the stack of papers, the first
+     slide of the talk, everyone seated around the table. */
+
+  /* Reading group: the sheets settle in, the latest paper is marked, a red mark reads down the list */
+  .motion .ps-sheet {
+    animation: ps-in 0.9s var(--ease-out-soft) calc(var(--s, 0) * 0.12s + 0.1s) both paused;
+  }
+  .motion .is-in .ps-sheet {
+    animation-play-state: running;
+  }
+  .ps-mark {
+    background: linear-gradient(color-mix(in srgb, var(--color-sail) 22%, transparent) 0 0) 0 90% / 100% 0.38em
+      no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-size 1.3s var(--ease-draw) 0.8s;
+  }
+  .motion [data-reveal]:not(.is-in) .ps-mark {
+    background-size: 0% 0.38em;
+  }
+  .ps-row::before {
+    content: ""; /* a red line drawn across the row's top rule */
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-sail);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .motion .is-in .ps-row::before {
+    animation: ps-read 7.5s var(--ease-out-soft) calc(2.2s + var(--r) * 2.5s) infinite both;
+  }
+
+  /* AI Safety Series: three slides of 4 seconds each (points, a chart, questions), the speaker
+     shifting at the lectern, and a hand going up at question time */
+  .ts-slide-2,
+  .ts-slide-3,
+  .ts-hand {
+    opacity: 0;
+  }
+  .ts-line,
+  .ts-bar,
+  .ts-bubble,
+  .ts-speaker,
+  .ts-hand {
+    transform-box: fill-box;
+  }
+  .ts-line {
+    transform-origin: left center;
+  }
+  .ts-bar {
+    transform-origin: center bottom;
+  }
+  .ts-bubble {
+    transform-origin: center;
+  }
+  .motion .is-in .ts-slide {
+    animation: ts-show 12s linear infinite both;
+  }
+  .motion .is-in .ts-slide-2 {
+    animation-delay: -8s;
+  }
+  .motion .is-in .ts-slide-3 {
+    animation-delay: -4s;
+  }
+  .motion .is-in .ts-line {
+    animation: ts-line 12s var(--ease-out-soft) calc(0.5s + var(--i) * 0.35s) infinite both;
+  }
+  .motion .is-in .ts-bar {
+    animation: ts-bar 12s var(--ease-out-soft) calc(4.2s + var(--i) * 0.12s) infinite both;
+  }
+  .motion .is-in .ts-bubble {
+    animation: ts-bubble 12s var(--ease-out-soft) 8s infinite both;
+  }
+  .motion .is-in .ts-dot {
+    animation: ts-dot 1.2s ease-in-out calc(var(--i) * 0.2s) infinite both;
+  }
+  .motion .is-in .ts-hand {
+    animation: ts-hand 12s var(--ease-out-soft) 8s infinite both;
+  }
+  .motion .is-in .ts-speaker {
+    animation: ts-sway 3.2s ease-in-out infinite alternate both;
+  }
+
+  /* Meetups: two people walk over to the free seats, then conversations start around the table */
+  .mt-arrive,
+  .mt-talk {
+    transform-box: fill-box;
+  }
+  .mt-talk {
+    opacity: 0;
+    transform-origin: left bottom;
+  }
+  .motion .mt-arrive-1 {
+    animation: mt-arrive-1 1.8s var(--ease-out-soft) 0.5s both paused;
+  }
+  .motion .mt-arrive-2 {
+    animation: mt-arrive-2 1.8s var(--ease-out-soft) 0.75s both paused;
+  }
+  .motion .is-in .mt-arrive {
+    animation-play-state: running;
+  }
+  /* the free seats they take: shown until they arrive */
+  .mt-free {
+    opacity: 0;
+  }
+  .motion .mt-free {
+    animation: mt-free 0.4s linear 2s both paused;
+  }
+  .motion .is-in .mt-free {
+    animation-play-state: running;
+  }
+  .motion .is-in .mt-talk {
+    animation: mt-talk 7.5s var(--ease-out-soft) calc(2.4s + var(--i) * 2.5s) infinite both;
+  }
+
   /* ---------- Scroll animations ----------
      Motion.tsx adds .motion to <html> once the page is interactive, and .is-in to
      [data-reveal] / [data-inview] elements as they enter the viewport. Without
@@ -964,5 +1084,145 @@
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* The pictures on the Activities page */
+@keyframes ps-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes ps-read {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  10%,
+  28% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  34%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes ts-show {
+  0%,
+  31% {
+    opacity: 1;
+  }
+  33.4%,
+  97.6% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes ts-line {
+  0% {
+    transform: scaleX(0);
+  }
+  6%,
+  32% {
+    transform: scaleX(1);
+  }
+  33%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes ts-bar {
+  0% {
+    transform: scaleY(0);
+  }
+  6%,
+  32% {
+    transform: scaleY(1);
+  }
+  34%,
+  100% {
+    transform: scaleY(0);
+  }
+}
+@keyframes ts-bubble {
+  0% {
+    transform: scale(0.6);
+  }
+  5%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes ts-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes ts-hand {
+  0%,
+  10% {
+    transform: translateY(7px);
+    opacity: 0;
+  }
+  15%,
+  29% {
+    transform: none;
+    opacity: 1;
+  }
+  33%,
+  100% {
+    transform: translateY(7px);
+    opacity: 0;
+  }
+}
+@keyframes ts-sway {
+  from {
+    transform: translateX(-2px);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+@keyframes mt-arrive-1 {
+  from {
+    transform: translate(-86px, -34px);
+  }
+}
+@keyframes mt-arrive-2 {
+  from {
+    transform: translate(38px, 90px);
+  }
+}
+@keyframes mt-free {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mt-talk {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  5%,
+  27% {
+    opacity: 1;
+    transform: none;
+  }
+  32%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
   }
 }
