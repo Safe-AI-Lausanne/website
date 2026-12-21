@@ -9,9 +9,9 @@
 //   2. iCal feed (the "Subscribe" link Luma shows on the calendar page): standard
 //      RFC 5545, fewer fields (no cover image), used if (1) fails or changes shape.
 
-export const SAIL_CALENDAR_ID = "cal-UkfZ6ju1mKE7Qic"; // luma.com/safe-ai-lausanne
+export const SAIL_CALENDAR_ID = "cal-UkfZ6ju1mKE7Qic"; // luma.com/sailausanne
 export const SAIL_HOST_USER_ID = "usr-Caxtg5becqS1UJh"; // luma.com/user/safeai_lausanne
-export const SAIL_CALENDAR_URL = "https://luma.com/safe-ai-lausanne";
+export const SAIL_CALENDAR_URL = "https://luma.com/sailausanne";
 
 const API = "https://api.luma.com";
 const UA = `SAIL-website-build (+${process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.sailausanne.ch"})`;

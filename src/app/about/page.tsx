@@ -188,7 +188,7 @@ export default function AboutPage() {
               label: "Events",
               value: (
                 <a href={site.links.luma} {...ext}>
-                  luma.com/safe-ai-lausanne
+                  luma.com/sailausanne
                 </a>
               ),
             },

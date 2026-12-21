@@ -32,7 +32,7 @@ Page layouts live in `src/app/<page>/page.tsx`. The logo, favicon and other stat
 
 ## Events come from Luma
 
-Every **public** event on the [SAIL Luma calendar](https://luma.com/safe-ai-lausanne) shows up on the site. Nothing to edit here.
+Every **public** event on the [SAIL Luma calendar](https://luma.com/sailausanne) shows up on the site. Nothing to edit here.
 
 - **Events page, "Coming up":** a live embed of the Luma calendar. A new event appears there as soon as you publish it on Luma, and people can register without leaving the site.
 - **Home page and past events:** fetched when the site is built (`scripts/fetch-events.ts`) and saved to `src/data/events.json`. The site rebuilds every morning (04:17 UTC) and on every push to `main`. To update straight away, run the workflow by hand: **Actions → Deploy site to GitHub Pages → Run workflow**.

@@ -18,9 +18,9 @@ export const site = {
     telegram: "https://forms.sailausanne.ch/telegram",
     linkedin: "https://www.linkedin.com/company/safe-ai-lausanne/",
     // Public Luma calendar (events on the site are pulled from it, see src/lib/luma.ts)
-    luma: "https://luma.com/safe-ai-lausanne",
+    luma: "https://luma.com/sailausanne",
     // Every past event, on that calendar
-    lumaPast: "https://luma.com/safe-ai-lausanne?period=past",
+    lumaPast: "https://luma.com/sailausanne?period=past",
     // Live list of upcoming events, embedded on the Events page (updates as soon as you publish on Luma)
     lumaEmbed: "https://luma.com/embed/calendar/cal-UkfZ6ju1mKE7Qic/events?lt=light",
     // "Subscribe" links: add the SAIL calendar to Apple/Outlook (webcal) or Google Calendar
