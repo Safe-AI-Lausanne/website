@@ -709,7 +709,16 @@ export function NoteBox({ children }: { children: ReactNode }) {
 
 /* ---------- People and projects ---------- */
 
-/** A team member: photo (optional), role, name and a link to their LinkedIn. */
+/** "Ghita Mikou" -> "GM": the first letters of the first two words of a name */
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
+}
+
+/** A team member: photo (or their initials until there is one), role, name and a link to their LinkedIn. */
 export function PersonCard({
   name,
   role,
@@ -725,13 +734,23 @@ export function PersonCard({
 }) {
   return (
     <div className="group border-t border-ink pt-5" data-reveal>
-      {photo && (
+      {photo ? (
         // eslint-disable-next-line @next/next/no-img-element -- static export
         <img
           src={photo}
           alt={name}
+          loading="lazy"
+          decoding="async"
           className="mb-5 aspect-[4/5] w-full object-cover grayscale transition duration-500 group-hover:grayscale-0"
         />
+      ) : (
+        <div aria-hidden="true" className="relative mb-5 grid aspect-[4/5] w-full place-items-center overflow-hidden bg-mist">
+          <span className="font-display text-[clamp(44px,6vw,76px)] font-medium tracking-[-0.04em] text-ink/15 transition-colors duration-500 group-hover:text-sail/80">
+            {initials(name)}
+          </span>
+          <Checker className="absolute top-3 left-3" />
+          <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-sail transition-transform duration-500 group-hover:scale-x-100" />
+        </div>
       )}
       <p className="label text-sail-ink">{role}</p>
       <div className="mt-2 flex items-start justify-between gap-3">

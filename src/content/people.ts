@@ -13,7 +13,15 @@ export type Person = {
 // Photos: put the image in public/team/ and write "/team/name.jpg" (portrait, 4:5, shown in black and white).
 // Example:
 // { name: "Jane Doe", role: "President", linkedin: "https://www.linkedin.com/in/...", photo: "/team/jane.jpg" },
-export const team: Person[] = [];
+// Without a photo, the card shows the person's initials in its place.
+export const team: Person[] = [
+  { name: "Chengheng Li Chen", role: "President" },
+  { name: "Yao-an Yang", role: "Events & Communications Lead" },
+  { name: "Ning Yang", role: "Partnerships Lead" },
+  { name: "Ghita Mikou", role: "Community Lead" },
+  { name: "Maciej Jalocha", role: "Community Organiser" },
+  { name: "Hampus Serneke", role: "Community Organiser" },
+];
 
 // Funders, partners and collaborators, shown in the sliding logo band on the home and About pages.
 // Logos live in public/partners/ (taken from each organisation's own website).

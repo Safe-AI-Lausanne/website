@@ -101,7 +101,7 @@ export default function AboutPage() {
           title="The people behind SAIL."
           lead="SAIL is run by a team of volunteers."
         >
-          <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
+          <div className="grid max-w-5xl grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12">
             {team.map((p) => (
               <PersonCard key={p.name} {...p} />
             ))}
