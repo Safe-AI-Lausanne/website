@@ -38,7 +38,7 @@ export default function ActivitiesPage() {
       <JsonLd data={breadcrumbJsonLd("Activities", path)} />
       <ActivitiesHero
         title="Read, listen, meet."
-        lead="SAIL, the AI safety community in Lausanne, has three regular activities, so there is something almost every week. None of them needs a background in AI: start with whichever suits you."
+        lead="Three ways to get into AI safety in Lausanne, with something on almost every week. No background needed: start with whichever suits you."
         actions={
           <>
             <Button href="/events">See all dates</Button>

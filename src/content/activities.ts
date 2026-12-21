@@ -12,8 +12,10 @@ export type Activity = {
   href: string;
   /** One line, for the menu */
   short: string;
-  /** Two or three lines, for the home and Activities pages */
+  /** One or two short sentences, for the home page and the activity's own page */
   summary: string;
+  /** What it is, in two or three lines, on its card on the Activities page */
+  description: string;
   /** How often, in a few words, for menus and cards: "Every two weeks" */
   cadence: string;
   /** How often and when, in full */
@@ -32,6 +34,8 @@ export const activities: Activity[] = [
     href: "/reading-group",
     short: "A recent paper, discussed together",
     summary: "A recent AI safety paper, discussed together. Reading it is all the preparation you need.",
+    description:
+      "A recent AI safety paper, presented by one of us, then discussed together. Skimming it beforehand is enough.",
     cadence: "Every two weeks",
     weeks: [1, 3, 5, 7, 9, 11, 13, 15],
     match: "reading group",
@@ -41,6 +45,8 @@ export const activities: Activity[] = [
     href: "/ai-safety-series",
     short: "Talks by experts in AI safety",
     summary: "An expert in AI safety gives a talk, then takes your questions. Open to everyone.",
+    description:
+      "A researcher or specialist in AI safety talks about their work, then takes questions from the room. Free, in English and open to everyone.",
     cadence: "Every month",
     weeks: [2, 6, 10, 14],
     // (the EPFL x MATS Research Talk, November 2026, was part of the series)
@@ -51,6 +57,8 @@ export const activities: Activity[] = [
     href: "/meetups",
     short: "Relaxed evenings, just to hang out",
     summary: "A relaxed evening with no agenda. Just come and talk, whatever your background.",
+    description:
+      "A relaxed evening to meet others who care about AI safety. Share what you’re reading or working on, and find people to work with.",
     cadence: "Every month",
     weeks: [4, 8, 12, 16],
     match: "meetup",

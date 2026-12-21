@@ -35,7 +35,7 @@ const vars = (v: Record<string, string | number>) => v as CSSProperties;
 const pad = (n: number) => String(n).padStart(2, "0");
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** The details of `when` that the short `cadence` doesn't already say ("In a week with no reading group"). */
+/** The line under how often on a card: what the `when` adds to `cadence`, else that dates are announced on Luma and Telegram. */
 function whenDetail(a: Activity) {
   if (!a.when) return datesOnLuma;
   if (!a.when.toLowerCase().startsWith(a.cadence.toLowerCase())) return a.when;
@@ -568,7 +568,7 @@ function ActivityCard({
             )}
           </p>
         </div>
-        <p className="mt-4 text-[16px] text-ink-2">{a.summary}</p>
+        <p className="mt-4 text-[16px] text-ink-2">{a.description}</p>
         <NextDate activity={a} events={events} now={now} />
         <p aria-hidden="true" className="mt-auto pt-7">
           <span className="text-action">
