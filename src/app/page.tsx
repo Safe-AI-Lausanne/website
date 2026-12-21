@@ -34,7 +34,7 @@ export default function Home() {
           )
         }
         title="Steer AI before it steers us."
-        lead="Lausanne’s AI safety community. Talks, a reading group and meetups, open to all."
+        lead="We help people in Lausanne go from worrying about AI to working on making it safe."
         actions={
           <>
             <Button href="/events">
