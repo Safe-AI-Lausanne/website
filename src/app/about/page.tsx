@@ -98,14 +98,8 @@ export default function AboutPage() {
           id="team"
           index={2}
           label="Team"
-          title="The team behind SAIL."
-          lead={
-            <>
-              SAIL is run by a team of volunteers,
-              <br className="max-sm:hidden" /> each looking after a part of what
-              we do.
-            </>
-          }
+          title="Meet the people behind SAIL."
+          lead="We’re all volunteers. Between us, we run the talks, the reading group and the meetups, and build SAIL’s partnerships with other groups."
         >
           <TeamBoard people={team} />
         </Section>

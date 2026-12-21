@@ -22,6 +22,7 @@ export const team: Person[] = [
     name: "Chengheng Li Chen",
     role: "President",
     focus: "Leads SAIL, sets its direction and keeps the whole team working together.",
+    social: { linkedin: "https://www.linkedin.com/in/chengheng-li" },
   },
   {
     name: "Yao-an Yang",

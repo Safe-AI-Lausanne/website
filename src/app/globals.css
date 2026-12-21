@@ -512,13 +512,13 @@
     width: calc(100% - 9px);
   }
 
-  /* The head of a card: role and number on the top line, then the portrait with the name beside it */
+  /* The head of a card: the role on the top line, then the portrait with the name beside it */
   .tb-head {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
-      "role role num"
-      "pic who who";
+      "role role"
+      "pic who";
     gap: 18px 14px;
     align-items: center;
   }
@@ -527,48 +527,23 @@
       gap: 20px 16px;
     }
   }
-  /* The role, with a dotted leader running to the number. Set a little smaller than other labels
-     so that the longest role fits on one line; full size on wide screens. */
+  /* The role. Set a little smaller than other labels so that the longest role fits on one line;
+     full size on wide screens. */
   .tb-role {
     grid-area: role;
-    display: flex;
-    align-items: center;
-    gap: 10px;
     font-size: 11px;
     letter-spacing: 0.11em;
   }
   @media (min-width: 1280px) {
     .tb-role {
-      gap: 12px;
       font-size: 12px;
       letter-spacing: 0.12em;
     }
-  }
-  .tb-role::after {
-    content: "";
-    flex: 1;
-    min-width: 0;
-    height: 1px;
-    background: radial-gradient(circle, var(--color-rule) 0.6px, transparent 0.9px) 0 50% / 4px 1px repeat-x;
   }
   .tb-who {
     grid-area: who;
     align-self: end;
   }
-  .tb-num {
-    grid-area: num;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.06em;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-ink-2);
-    transition: color 0.3s;
-  }
-  .tb-card:is(:hover, :focus-within) .tb-num {
-    color: var(--color-sail-ink);
-  }
-
   /* The portrait: small and square. A photo is black and white until the card is hovered. */
   .tb-portrait {
     grid-area: pic;

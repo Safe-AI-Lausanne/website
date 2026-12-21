@@ -3,8 +3,6 @@ import { Checker } from "@/components/blocks";
 import TeamBoardFx from "@/components/TeamBoardFx";
 import type { Person } from "@/content/people";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 /* ---------- The photo placeholder: a halftone portrait ---------- */
 
 /*
@@ -241,7 +239,7 @@ export function TeamBoard({ people }: { people: Person[] }) {
               <Checker className="pop absolute -top-[5px] -left-[5px]" />
             </span>
 
-            {/* Role and number on the top line, then the portrait with the name (the heading, so first here) */}
+            {/* The role on the top line, then the portrait with the name (the heading, so first here) */}
             <div className="tb-head">
               <div className="tb-who">
                 <h3 className="tb-name">{person.name}</h3>
@@ -252,9 +250,6 @@ export function TeamBoard({ people }: { people: Person[] }) {
                 )}
               </div>
               <p className="tb-role label text-sail-ink">{person.role}</p>
-              <span aria-hidden="true" className="tb-num">
-                {pad(i + 1)}
-              </span>
               <Portrait person={person} />
               {(person.focus || person.interests?.length) && (
                 <div className="tb-about">
