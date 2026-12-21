@@ -1,17 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type Ref } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from "react";
 import HeroSketch from "./HeroSketch";
 import { useTheme } from "./ThemeToggle";
-import type { Destination, Hotspot, Mode, Phase, PlanMap, SceneHandle } from "./rlc/scene";
+import type {
+  Destination,
+  Hotspot,
+  Mode,
+  Phase,
+  PlanMap,
+  SceneHandle,
+} from "./rlc/scene";
 
 /*
  * The hero panel: a 3D model of the Rolex Learning Center at EPFL that builds itself, then turns slowly.
  * Drag to turn it; zoom with a pinch, or the wheel once you have clicked into it. Two views, from
  * buttons in the corner: Street view (walking round the campus at eye level, with a plan that follows
  * you; a double-click on the ground also starts it) and Look inside (the roof lifts off; places to fly
- * to). A view fills the whole screen; Back, in the corner, returns to the turning model. The AI
- * projection is off. three.js loads after the page, in its own chunk. Without WebGL the panel shows the
+ * to); each keeps to the panel. Top left: back to the start, and full screen. Once the building
+ * stands, the AI projection comes on (the SAIL logo in the sky) and stays on. three.js loads after
+ * the page, in its own chunk. Without WebGL the panel shows the
  * line drawing instead (HeroSketch).
  *
  * Phones and tablets get a picture of the model first: the model (the page's largest download, and
@@ -21,10 +37,26 @@ import type { Destination, Hotspot, Mode, Phase, PlanMap, SceneHandle } from "./
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
-const STEPS: Phase[] = ["Setting out", "Floor slab", "Glazing", "Roof", "Landscape"];
+const STEPS: Phase[] = [
+  "Setting out",
+  "Floor slab",
+  "Glazing",
+  "Roof",
+  "Landscape",
+];
 
 /** A small square toggle with a mark that fills red when it is on, like a legend entry */
-function Toggle({ on, onClick, long, short }: { on: boolean; onClick: () => void; long: string; short: string }) {
+function Toggle({
+  on,
+  onClick,
+  long,
+  short,
+}: {
+  on: boolean;
+  onClick: () => void;
+  long: string;
+  short: string;
+}) {
   return (
     <button
       type="button"
@@ -32,7 +64,9 @@ function Toggle({ on, onClick, long, short }: { on: boolean; onClick: () => void
       aria-label={long}
       onClick={onClick}
       className={`label flex h-10 shrink-0 items-center gap-2 border bg-paper/85 px-2 text-[10.5px] sm:px-2.5 backdrop-blur-[2px] transition-colors duration-300 sm:h-8 pointer-coarse:h-10 ${
-        on ? "border-ink text-ink" : "border-rule hover:border-ink-2 hover:text-ink"
+        on
+          ? "border-ink text-ink"
+          : "border-rule hover:border-ink-2 hover:text-ink"
       }`}
     >
       <span
@@ -49,6 +83,28 @@ function Toggle({ on, onClick, long, short }: { on: boolean; onClick: () => void
   );
 }
 
+function IconButton({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className="grid size-10 shrink-0 place-items-center border border-rule bg-paper/85 text-ink-2 backdrop-blur-[2px] transition-colors duration-300 hover:border-ink-2 hover:text-ink sm:size-8 pointer-coarse:size-10"
+    >
+      {children}
+    </button>
+  );
+}
+
 /** The walking buttons of the street view: hold one down to turn or to walk (a cross from sm up, a row on phones, left to right) */
 const PAD = [
   {
@@ -57,8 +113,18 @@ const PAD = [
     d: "M9.5 10.5V7a3 3 0 0 0-3-3h-5M4.5 1 1.5 4l3 3",
     at: "col-start-1 row-start-2",
   },
-  { key: "w", label: "Walk forward", d: "M6 10.5v-9M2.5 5 6 1.5 9.5 5", at: "col-start-2 row-start-1" },
-  { key: "s", label: "Walk back", d: "M6 1.5v9M2.5 7 6 10.5 9.5 7", at: "col-start-2 row-start-3" },
+  {
+    key: "w",
+    label: "Walk forward",
+    d: "M6 10.5v-9M2.5 5 6 1.5 9.5 5",
+    at: "col-start-2 row-start-1",
+  },
+  {
+    key: "s",
+    label: "Walk back",
+    d: "M6 1.5v9M2.5 7 6 10.5 9.5 7",
+    at: "col-start-2 row-start-3",
+  },
   {
     key: "arrowright",
     label: "Turn right",
@@ -67,7 +133,13 @@ const PAD = [
   },
 ];
 
-function WalkPad({ press, className }: { press: (key: string, down: boolean) => void; className: string }) {
+function WalkPad({
+  press,
+  className,
+}: {
+  press: (key: string, down: boolean) => void;
+  className: string;
+}) {
   return (
     <div role="group" aria-label="Walk" className={className}>
       {PAD.map((b) => (
@@ -112,13 +184,22 @@ function WalkPad({ press, className }: { press: (key: string, down: boolean) => 
 }
 
 /** The plan's colours: the theme's paper, tinted */
-const tint = (hex: string, k: number) => `color-mix(in srgb, ${hex} ${k}%, var(--color-paper))`;
+const tint = (hex: string, k: number) =>
+  `color-mix(in srgb, ${hex} ${k}%, var(--color-paper))`;
 
 /**
  * The places to go to, as a menu: a button that opens a list grouped by where they are (upwards
  * from sm up, where the plan sits at the bottom of the picture; downwards on phones).
  */
-function GoTo({ places, here, onGo }: { places: Destination[]; here: string | null; onGo: (id: string) => void }) {
+function GoTo({
+  places,
+  here,
+  onGo,
+}: {
+  places: Destination[];
+  here: string | null;
+  onGo: (id: string) => void;
+}) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -172,7 +253,10 @@ function GoTo({ places, here, onGo }: { places: Destination[]; here: string | nu
         >
           {groups.map((g) => (
             <div key={g} role="group" aria-labelledby={`goto-${g}`}>
-              <p id={`goto-${g}`} className="label px-3 pt-2 pb-1 text-[9.5px] text-ink-2">
+              <p
+                id={`goto-${g}`}
+                className="label px-3 pt-2 pb-1 text-[9.5px] text-ink-2"
+              >
                 {g}
               </p>
               {places
@@ -240,7 +324,9 @@ function Plan({
         onClick={(e) => {
           const ctm = e.currentTarget.getScreenCTM();
           if (!ctm) return;
-          const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+          const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+            ctm.inverse(),
+          );
           setHere(null);
           onWalk(q.x, q.y);
         }}
@@ -255,7 +341,12 @@ function Plan({
           strokeWidth={2}
           strokeLinejoin="round"
         />
-        <path d={map.paths} fill="none" style={{ ...thin, stroke: tint("#7a7a7a", 28) }} strokeWidth={1} />
+        <path
+          d={map.paths}
+          fill="none"
+          style={{ ...thin, stroke: tint("#7a7a7a", 28) }}
+          strokeWidth={1}
+        />
         <path
           d={map.rail}
           fill="none"
@@ -265,7 +356,11 @@ function Plan({
         />
         <path d={map.houses} style={{ fill: tint("#5e5e5e", 30) }} />
         <path d={map.blocks} style={{ fill: tint("#5e5e5e", 45) }} />
-        <path d={map.building} fillRule="evenodd" style={{ fill: "var(--color-sail)" }} />
+        <path
+          d={map.building}
+          fillRule="evenodd"
+          style={{ fill: "var(--color-sail)" }}
+        />
         {/* The places to go to: a click on one goes there */}
         {places.map((p) => (
           <circle
@@ -292,7 +387,11 @@ function Plan({
           <circle r={34} style={{ fill: "var(--color-sail)", opacity: 0.12 }} />
           <path
             d="M0 -20 L13 15 L0 8 L-13 15Z"
-            style={{ ...thin, fill: "var(--color-ink)", stroke: "var(--color-paper)" }}
+            style={{
+              ...thin,
+              fill: "var(--color-ink)",
+              stroke: "var(--color-paper)",
+            }}
             strokeWidth={1.5}
             strokeLinejoin="round"
           />
@@ -331,41 +430,29 @@ export default function HeroModel() {
   const hintTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const hintsShown = useRef(0);
   const theme = useTheme();
-  const [status, setStatus] = useState<"loading" | "ready" | "fallback">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "fallback">(
+    "loading",
+  );
   const [phase, setPhase] = useState<Phase | null>(null);
   const [hint, setHint] = useState(false);
   const [hotspots, setHotspots] = useState<Hotspot[]>([]);
   const [mode, setMode] = useState<Mode>("orbit");
   const [place, setPlace] = useState<string | null>(null);
   // The plan and the places to go to, from the scene's chunk (built the first time the street view needs them)
-  const [nav, setNav] = useState<{ plan: () => PlanMap; places: () => Destination[] } | null>(null);
+  const [nav, setNav] = useState<{
+    plan: () => PlanMap;
+    places: () => Destination[];
+  } | null>(null);
   // Full screen while in a view: the browser's ("api"), or the page's own where there is none, as on iPhones ("css")
   const [full, setFull] = useState<Full>("off");
 
-  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
+  const wide = useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(WIDE).matches,
+    () => false,
+  );
   const [tapped, setTapped] = useState(false);
   const armed = wide || tapped;
-
-  // A view opens full screen and the turning model leaves it, however the view changed (a button, a
-  // double-click on the ground, Esc). Called from the scene straight away, inside the click, which the
-  // browser needs before it lets a page go full screen.
-  const lastMode = useRef<Mode>("orbit");
-  const followMode = useRef<(m: Mode) => void>(() => {});
-  useEffect(() => {
-    followMode.current = (m) => {
-      if (m === lastMode.current) return;
-      lastMode.current = m;
-      const panel = panelRef.current;
-      if (!panel) return;
-      if (m !== "orbit" && full === "off") {
-        if (document.fullscreenEnabled && panel.requestFullscreen) panel.requestFullscreen().catch(() => setFull("css"));
-        else setFull("css");
-      } else if (m === "orbit" && full !== "off") {
-        if (document.fullscreenElement) void document.exitFullscreen();
-        setFull("off");
-      }
-    };
-  }, [full]);
 
   // Load three.js and build the scene
   useEffect(() => {
@@ -380,15 +467,17 @@ export default function HeroModel() {
         sceneRef.current = createScene({
           canvas,
           panel: panelRef.current,
-          theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
-          reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-          projection: false,
+          theme:
+            document.documentElement.dataset.theme === "dark"
+              ? "dark"
+              : "light",
+          reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches,
           onReady: () => setStatus("ready"),
           onPhase: setPhase,
           onState: (s) => {
             setMode(s.mode);
             if (s.mode !== "inside") setPlace(null); // however it was left, forget the place
-            followMode.current(s.mode);
           },
           // The wheel was turned over the model: say how to zoom (a few times at most)
           onHint: () => {
@@ -404,7 +493,8 @@ export default function HeroModel() {
         });
         // In development, expose the scene for testing from the console
         if (process.env.NODE_ENV !== "production")
-          (window as unknown as { __rlc?: SceneHandle }).__rlc = sceneRef.current;
+          (window as unknown as { __rlc?: SceneHandle }).__rlc =
+            sceneRef.current;
       })
       .catch(() => {
         if (!gone) setStatus("fallback"); // no WebGL, or the chunk failed to load
@@ -417,23 +507,22 @@ export default function HeroModel() {
     };
   }, [armed]);
 
-  // The browser's full screen: follow it. Leaving it (Esc, or the browser's own controls) leaves the view too.
+  // The browser's full screen: follow it (Esc, or the browser's own controls, can end it)
   useEffect(() => {
     const sync = () => {
       const on = document.fullscreenElement === panelRef.current;
       setFull((f) => (on ? "api" : f === "api" ? "off" : f));
-      if (!on && lastMode.current !== "orbit") sceneRef.current?.setMode("orbit");
     };
     document.addEventListener("fullscreenchange", sync);
     return () => document.removeEventListener("fullscreenchange", sync);
   }, []);
-  // The page's own full screen: Esc leaves the view, and the page under it does not scroll
+  // The page's own full screen: Esc ends it, and the page under it does not scroll
   useEffect(() => {
     if (full !== "css") return;
     const root = document.documentElement;
     const overflow = root.style.overflow;
     root.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && sceneRef.current?.setMode("orbit");
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFull("off");
     window.addEventListener("keydown", onKey);
     return () => {
       root.style.overflow = overflow;
@@ -480,7 +569,11 @@ export default function HeroModel() {
         })
       : [];
     // After the buttons and the note have changed, so the scene measures them again
-    const clear = [...(panelRef.current?.querySelectorAll<HTMLElement>("[data-keep-clear]") ?? [])];
+    const clear = [
+      ...(panelRef.current?.querySelectorAll<HTMLElement>(
+        "[data-keep-clear]",
+      ) ?? []),
+    ];
     scene.setMarkers(list, clear);
   }, [showMarkers, hotspots, place, mode, full]);
 
@@ -527,7 +620,8 @@ export default function HeroModel() {
 
   const step = phase ? STEPS.indexOf(phase) : -1;
   const building = phase !== null && phase !== "Complete";
-  const spot = showMarkers && place ? hotspots.find((h) => h.id === place) : undefined;
+  const spot =
+    showMarkers && place ? hotspots.find((h) => h.id === place) : undefined;
   const isFull = full !== "off";
   const shown = ready ? "fade-in" : "invisible";
   const toggleMode = (m: Mode) => {
@@ -539,36 +633,21 @@ export default function HeroModel() {
     sceneRef.current?.flyTo(id);
   };
 
-  // In a view: what you are looking at, and how to move
-  let note: { head: ReactNode; text: ReactNode } | null = null;
-  if (spot) note = { head: spot.label, text: spot.note };
-  else if (mode === "street")
-    note = {
-      head: "Street view",
-      text: (
-        <>
-          <span className="pointer-coarse:hidden">
-            Drag to look round. Click the ground or the plan to walk there, or use the arrow keys.
-          </span>
-          <span className="hidden pointer-coarse:inline">
-            Swipe to look round; tap the ground or the plan to walk there.
-          </span>
-        </>
-      ),
-    };
-  else if (mode === "inside")
-    note = {
-      head: "Look inside",
-      text: (
-        <>
-          The roof lifted off. Pick a place to fly to it
-          <span className="pointer-coarse:hidden">, or double-click the floor to walk there</span>.
-        </>
-      ),
-    };
+  const toggleFull = () => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    if (full === "api") void document.exitFullscreen();
+    else if (full === "css") setFull("off");
+    else if (document.fullscreenEnabled && panel.requestFullscreen)
+      panel.requestFullscreen().catch(() => setFull("css"));
+    else setFull("css");
+  };
 
   return (
-    <div ref={panelRef} className={`${PANEL} ${isFull ? "fixed! inset-0 z-[100] m-0! border-0! bg-paper" : ""}`}>
+    <div
+      ref={panelRef}
+      className={`${PANEL} ${isFull ? "fixed! inset-0 z-[100] m-0! border-0! bg-paper" : ""}`}
+    >
       <div className="relative min-h-0 flex-1 touch-pan-y overflow-hidden bg-mist">
         <canvas
           ref={canvasRef}
@@ -592,7 +671,6 @@ export default function HeroModel() {
             </span>
           </span>
         )}
-
 
         {/* Hotspots: placed by the scene every frame (it writes their transform and data-state) */}
         <div
@@ -636,37 +714,78 @@ export default function HeroModel() {
           </span>
         )}
 
-        {/* In a view: what it is and how to move (top left), and Back (top right) */}
-        {note && (
+        {/* Top left: back to the start, and full screen */}
+        <div
+          data-keep-clear
+          className={`absolute top-3 left-3 flex gap-1.5 ${shown}`}
+        >
+          <IconButton
+            label="Back to the start"
+            onClick={() => {
+              setPlace(null);
+              sceneRef.current?.resetView();
+            }}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className="size-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.25"
+            >
+              <path d="M2.5 8a5.5 5.5 0 1 0 1.7-4L2.5 5.6" />
+              <path d="M2.5 2.2v3.4h3.4" />
+            </svg>
+          </IconButton>
+          <IconButton
+            label={isFull ? "Exit full screen" : "Full screen"}
+            onClick={toggleFull}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className="size-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.25"
+            >
+              <path
+                d={
+                  isFull
+                    ? "M5.5 1v4.5H1M10.5 1v4.5H15M15 10.5h-4.5V15M1 10.5h4.5V15"
+                    : "M1 5.5V1h4.5M10.5 1H15v4.5M15 10.5V15h-4.5M5.5 15H1v-4.5"
+                }
+              />
+            </svg>
+          </IconButton>
+        </div>
+
+        {/* Look inside: the place chosen, and what it is (top right) */}
+        {spot && (
           <p
             data-keep-clear
             aria-live="polite"
-            className="pointer-events-none absolute top-3 left-3 max-w-[min(300px,calc(100%-8.5rem))] border-l-2 border-sail bg-paper/85 py-1.5 pr-3 pl-3 text-[12.5px] leading-snug text-ink-2 backdrop-blur-[2px]"
+            className="pointer-events-none absolute top-3 right-3 max-w-[min(300px,calc(100%-7.5rem))] border-l-2 border-sail bg-paper/85 py-1.5 pr-3 pl-3 text-[12.5px] leading-snug text-ink-2 backdrop-blur-[2px]"
           >
-            <span key={`${mode}-${place}`} className="fade-in block" style={vars({ "--delay": "0ms" })}>
-              <span className="label block text-[10.5px] text-ink">{note.head}</span>
-              <span className="mt-0.5 block">{note.text}</span>
+            <span
+              key={spot.id}
+              className="fade-in block"
+              style={vars({ "--delay": "0ms" })}
+            >
+              <span className="label block text-[10.5px] text-ink">
+                {spot.label}
+              </span>
+              <span className="mt-0.5 block">{spot.note}</span>
             </span>
           </p>
-        )}
-        {mode !== "orbit" && (
-          <button
-            type="button"
-            data-keep-clear
-            onClick={() => sceneRef.current?.setMode("orbit")}
-            className="fade-in label absolute top-3 right-3 flex h-10 items-center gap-2 border border-ink bg-paper/90 px-3 text-[10.5px] text-ink backdrop-blur-[2px] transition-colors hover:bg-paper"
-            style={vars({ "--delay": "0ms" })}
-          >
-            <span aria-hidden="true">←</span>
-            Back
-          </button>
         )}
 
         {/* Street view: the plan, with the walking buttons beside it from sm up */}
         {walking && nav && (
           <div
             data-keep-clear
-            className="fade-in absolute top-16 right-3 flex items-end gap-2 sm:top-auto sm:bottom-3"
+            className="fade-in absolute top-3 right-3 flex items-end gap-2 sm:top-auto sm:bottom-3"
             style={vars({ "--delay": "0ms" })}
           >
             <WalkPad
@@ -691,8 +810,18 @@ export default function HeroModel() {
           aria-label="Views"
           className={`absolute bottom-3 left-3 flex flex-wrap gap-1.5 ${shown}`}
         >
-          <Toggle on={mode === "street"} onClick={() => toggleMode("street")} long="Street view" short="Street view" />
-          <Toggle on={mode === "inside"} onClick={() => toggleMode("inside")} long="Look inside" short="Look inside" />
+          <Toggle
+            on={mode === "street"}
+            onClick={() => toggleMode("street")}
+            long="Street view"
+            short="Street view"
+          />
+          <Toggle
+            on={mode === "inside"}
+            onClick={() => toggleMode("inside")}
+            long="Look inside"
+            short="Look inside"
+          />
         </div>
 
         {/* While it builds: a red rule along the bottom that grows with each step, then fades */}
@@ -700,7 +829,11 @@ export default function HeroModel() {
           aria-hidden="true"
           className="absolute bottom-0 left-0 h-[3px] bg-sail transition-[width,opacity] duration-700 ease-[cubic-bezier(0.2,0.75,0.2,1)]"
           style={{
-            width: building ? `${((step + 1) / STEPS.length) * 100}%` : phase === "Complete" ? "100%" : "0%",
+            width: building
+              ? `${((step + 1) / STEPS.length) * 100}%`
+              : phase === "Complete"
+                ? "100%"
+                : "0%",
             opacity: phase === "Complete" ? 0 : 1,
           }}
         />

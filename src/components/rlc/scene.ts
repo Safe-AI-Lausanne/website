@@ -488,17 +488,17 @@ export function createScene({
     lensFlown = false;
     lastInput = -Infinity; // the slow turn resumes at once
     roofGoal = 0;
-    if (lensOn) {
-      lensOn = false;
-      lensTarget = LENS_AMBIENT;
-      applyLens();
-    }
+    // The projection stays as it is (the page has no button to bring it back), and while it is on the
+    // start is the view that frames its logo, as once the building is complete
     const fromStreet = mode === "street";
     mode = "orbit";
     returnView = null;
     walkGoal = null;
     streetZoom = 1;
-    fly(homeView(), orbitFov, 1, fromStreet);
+    if (lensOn) {
+      fly(lensView(AZ), orbitFov, 0, fromStreet);
+      lensFlown = true;
+    } else fly(homeView(), orbitFov, 1, fromStreet);
     emit();
   }
 

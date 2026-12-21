@@ -23,7 +23,7 @@ const group = activities.find((a) => a.href === path)!;
 export const metadata: Metadata = pageMetadata({
   title: "Reading group",
   description:
-    "Every other Wednesday during the semester, we discuss a recent AI safety paper at EPFL. Newcomers and experts welcome: reading the paper is the only preparation.",
+    "Every two weeks during the semester, we discuss a recent AI safety paper at EPFL. Each session’s day is announced in advance on Luma. Newcomers and experts welcome.",
   path,
 });
 
@@ -42,7 +42,7 @@ export default function ReadingGroupPage() {
         when={group.when}
         mark={<RhythmMark weeks={group.weeks} />}
         title="One paper, one evening, a good discussion."
-        lead="Every other Wednesday during the semester we read a recent AI safety paper and talk it through. Newcomers and experts are equally welcome."
+        lead="Every two weeks during the semester we read a recent AI safety paper and talk it through. Newcomers and experts are equally welcome."
         actions={
           <>
             <Button href={site.links.telegram}>{telegramCta}</Button>
@@ -59,7 +59,7 @@ export default function ReadingGroupPage() {
           {
             label: "How often",
             value: group.cadence,
-            detail: "Wednesdays, 18:30–20:00, during the semester.",
+            detail: "During the semester. The day of each session is announced in advance.",
             mark: <RhythmMark weeks={group.weeks} />,
           },
           { label: "Where", value: "EPFL campus", detail: "The room is on each Luma event." },
@@ -77,7 +77,7 @@ export default function ReadingGroupPage() {
           noun="session"
           cadence={group.cadence}
           mark={<RhythmMark size="lg" weeks={group.weeks} />}
-          emptyText="The reading group meets every other Wednesday during the semester. Each session is on Luma, and its paper is announced on Telegram."
+          emptyText="The reading group meets every two weeks during the semester. Each session’s day is announced in advance on Luma, and its paper on Telegram."
         />
       </Section>
 

@@ -177,7 +177,7 @@ export default function KitPage() {
         <div className="wrap max-w-3xl pb-10">
           <InfoRows
             rows={[
-              { label: "When", value: "Every other Wednesday, 18:30" },
+              { label: "When", value: "Every two weeks, day announced in advance" },
               { label: "Where", value: "EPFL" },
             ]}
           />

@@ -39,7 +39,7 @@ const pages = [
     eyebrow: "Reading group",
     title: "One paper,\none evening,\na good discussion.",
     cadence: "Every two weeks",
-    detail: "Wednesdays, 18:30–20:00",
+    detail: "Day announced in advance",
     visual: { type: "papers", papers: papersRead },
   },
   {

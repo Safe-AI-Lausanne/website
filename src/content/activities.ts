@@ -32,7 +32,7 @@ export const activities: Activity[] = [
     name: "Reading group",
     href: "/reading-group",
     short: "A recent paper, discussed together",
-    summary: "Every other Wednesday we discuss a recent AI safety paper. Reading it is the only preparation.",
+    summary: "Every two weeks we discuss a recent AI safety paper. Reading it is the only preparation.",
     cadence: "Every two weeks",
     when: readingGroup.when,
     weeks: [1, 3, 5, 7, 9, 11, 13, 15],

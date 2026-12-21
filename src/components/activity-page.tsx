@@ -96,8 +96,7 @@ const afterWords = (text: string, extra = 0) => `${260 + text.split(" ").length 
 
 /**
  * "18:30–20:00" from cadence "Every week" and when "Every week, 18:30–20:00"; the whole of `when`
- * when it says something else
- * ("Every other Wednesday, 18:30–20:00, during the semester").
+ * when it does not start with the cadence.
  */
 function whenDetail(cadence: string, when?: string) {
   if (!when) return null;

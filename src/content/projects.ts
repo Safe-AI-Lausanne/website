@@ -24,7 +24,7 @@ export const projects: Project[] = [
     title: "ChainMark: Model-Free LLM Watermarking with Closed-Form Calibration",
     authors: ["Chengheng Li Chen", "Kyuhee Kim"],
     summary:
-      "A watermark for LLM-generated text that can be detected without access to the model, with a closed-form way to set it for a target false-positive rate. Presented at the ICML 2026 Workshop on Trustworthy AI for Good (AI4GOOD), non-archival.",
+      "A watermark for LLM-generated text that can be detected without access to the model, with a closed-form way to set it for a target false-positive rate.",
     term: "2026",
     highlight: "ICML 2026 workshop",
     paperUrl: "https://arxiv.org/abs/2607.18445",
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     title: "Do LLMs Game Formalization? Evaluating Faithfulness in Logical Reasoning",
     authors: ["Kyuhee Kim", "Auguste Poiroux", "Antoine Bosselut"],
     summary:
-      "Tests whether LLMs that write Lean 4 proofs quietly change the problem when translating it into formal logic, and shows that high compilation rates are not evidence of faithful reasoning. Presented at the ICLR 2026 Workshop on AI Verification in the Wild (VerifAI-2), non-archival.",
+      "Tests whether LLMs that write Lean 4 proofs quietly change the problem when translating it into formal logic, and shows that high compilation rates are not evidence of faithful reasoning.",
     term: "2026",
     highlight: "ICLR 2026 workshop",
     paperUrl: "https://arxiv.org/abs/2604.19459",
@@ -61,6 +61,7 @@ export const projects: Project[] = [
     summary:
       "Uses perplexity to detect verbatim memorization in LLM output by finding low-perplexity regions in generated text. Comes with an open-source detection tool.",
     term: "2025",
+    highlight: "ACL SRW 2025",
     paperUrl: "https://arxiv.org/abs/2507.01844",
     codeUrl: "https://github.com/Reliable-Information-Lab-HEVS/ACL-2025-Low-perplexity-LLM-generated-sequences",
   },

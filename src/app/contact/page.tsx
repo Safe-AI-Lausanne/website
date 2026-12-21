@@ -77,7 +77,7 @@ export default function ContactPage() {
           items={[
             {
               title: "Reading group",
-              text: "Discuss a recent paper every other Wednesday.",
+              text: "Discuss a recent paper every two weeks.",
               href: "/reading-group",
             },
             {

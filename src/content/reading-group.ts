@@ -1,7 +1,7 @@
 // Reading group page content.
 
 export const readingGroup = {
-  when: "Every other Wednesday, 18:30–20:00, during the semester",
+  when: "Every two weeks during the semester, on a day announced in advance",
   where: "EPFL campus. The room is on each Luma event.",
   format: "A short presentation of the paper, then open discussion.",
   who: "Anyone interested in AI safety, newcomers and experts alike. No background needed.",
