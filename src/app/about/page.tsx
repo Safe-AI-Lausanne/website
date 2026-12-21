@@ -16,8 +16,8 @@ import {
   telegramCta,
   volunteerCall,
 } from "@/content/site";
-import { partners, teamHead, teamLeads } from "@/content/people";
-import { TeamTree } from "@/components/Team";
+import { partners, team } from "@/content/people";
+import { TeamBoard } from "@/components/Team";
 
 const path = "/about";
 
@@ -41,11 +41,8 @@ const teamPhoto = {
 };
 
 export default function AboutPage() {
-  // The team section is shown only when teamHead is set in src/content/people.ts; later sections shift their numbers by one.
-  const hasTeam = !!teamHead;
-  const teamSize = teamHead
-    ? 1 + teamLeads.reduce((n, p) => n + 1 + (p.team?.length ?? 0), 0)
-    : 0;
+  // The team section is shown only when the list in src/content/people.ts is filled in; later sections shift their numbers by one.
+  const hasTeam = team.length > 0;
   const t = hasTeam ? 1 : 0;
   return (
     <>
@@ -96,7 +93,7 @@ export default function AboutPage() {
         />
       </Section>
 
-      {teamHead && (
+      {hasTeam && (
         <Section
           id="team"
           index={2}
@@ -106,13 +103,13 @@ export default function AboutPage() {
           aside={
             <p className="flex items-baseline gap-3">
               <span className="font-display text-[clamp(48px,5vw,72px)] leading-none font-medium tracking-[-0.04em]">
-                {teamSize}
+                {team.length}
               </span>
               <span className="label text-ink-2">volunteers</span>
             </p>
           }
         >
-          <TeamTree head={teamHead} leads={teamLeads} />
+          <TeamBoard people={team} />
         </Section>
       )}
 

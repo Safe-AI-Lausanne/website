@@ -399,53 +399,44 @@
     animation-delay: calc(var(--delay, 0ms) + 800ms);
   }
 
-  /* ---------- The team tree on the About page (Team.tsx) ----------
-     Lines join the centres of the avatars: a trunk down the left on phones, the leads side by side
-     under a bar on wide screens, and each lead's team in a small tree under that lead. */
-  .team-tree {
-    --head: 80px;
-    --lead: 56px;
-    --member: 44px;
-    --drop: 24px;
-    --sdrop: 18px;
-    --line: 1px;
-    --line-color: color-mix(in srgb, var(--color-ink) 26%, transparent);
-  }
-  @media (min-width: 640px) {
-    .team-tree {
-      --head: 104px;
-      --lead: 64px;
-      --member: 48px;
-      --drop: 28px;
-      --sdrop: 20px;
-    }
-  }
+  /* ---------- The team board on the About page (Team.tsx) ---------- */
   .team-node {
+    --av: 64px;
     position: relative;
     display: flex;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-rule);
   }
-  .team-head {
-    gap: 22px;
+  @media (min-width: 640px) {
+    .team-node {
+      --av: 72px;
+    }
+  }
+  /* The rule above each person draws in red on hover */
+  .team-node::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 2px;
+    background: var(--color-sail);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+  .team-node:hover::before {
+    transform: scaleX(1);
   }
   .team-av {
     position: relative;
     display: block;
     flex-shrink: 0;
+    width: var(--av);
+    height: var(--av);
     overflow: hidden;
-  }
-  .team-av-head {
-    width: var(--head);
-    height: var(--head);
-  }
-  .team-av-lead {
-    width: var(--lead);
-    height: var(--lead);
-  }
-  .team-av-member {
-    width: var(--member);
-    height: var(--member);
   }
   .team-photo {
     filter: grayscale(1);
@@ -475,139 +466,6 @@
   }
   .team-node:hover .team-ph-bar {
     transform: scaleX(1);
-  }
-
-  /* Lines. Each grows from its top or left end (scale from the top-left corner). */
-  .team-head::after,
-  .team-node.has-team::after,
-  .team-branch::before,
-  .team-branch::after {
-    content: "";
-    position: absolute;
-    background: var(--line-color);
-    transform-origin: 0 0;
-    transition: transform 0.7s var(--ease-draw);
-  }
-  /* From the head's avatar, and from a lead's avatar, down to the branches below */
-  .team-head::after {
-    left: calc(var(--head) / 2 - var(--line) / 2);
-    top: var(--head);
-    bottom: 0;
-    width: var(--line);
-    transition-delay: 100ms;
-  }
-  .team-node.has-team::after {
-    left: calc(var(--lead) / 2 - var(--line) / 2);
-    top: var(--lead);
-    bottom: 0;
-    width: var(--line);
-    transition-delay: 1300ms;
-  }
-  /* Phones and tablets: a trunk down the left with a branch to each lead */
-  .team-leads {
-    position: relative;
-    margin-left: calc(var(--head) / 2 - var(--line) / 2);
-  }
-  .team-leads > .team-branch {
-    position: relative;
-    padding: var(--drop) 0 0 calc(var(--drop) + 6px);
-  }
-  .team-leads > .team-branch::after {
-    left: 0;
-    top: 0;
-    width: var(--line);
-    height: 100%;
-    transition-delay: calc(250ms + var(--i, 0) * 160ms);
-  }
-  .team-leads > .team-branch:last-child::after {
-    height: calc(var(--drop) + var(--lead) / 2 + var(--line));
-  }
-  .team-leads > .team-branch::before {
-    left: 0;
-    top: calc(var(--drop) + var(--lead) / 2);
-    width: var(--drop);
-    height: var(--line);
-    transition-delay: calc(380ms + var(--i, 0) * 160ms);
-  }
-  /* A lead's team: a small tree under that lead */
-  .team-sub {
-    position: relative;
-    margin-left: calc(var(--lead) / 2 - var(--line) / 2);
-  }
-  .team-sub > .team-branch {
-    position: relative;
-    padding: var(--sdrop) 0 0 calc(var(--sdrop) + 6px);
-  }
-  .team-sub > .team-branch::after {
-    left: 0;
-    top: 0;
-    width: var(--line);
-    height: 100%;
-    transition-delay: calc(1400ms + var(--i, 0) * 160ms);
-  }
-  .team-sub > .team-branch:last-child::after {
-    height: calc(var(--sdrop) + var(--member) / 2 + var(--line));
-  }
-  .team-sub > .team-branch::before {
-    left: 0;
-    top: calc(var(--sdrop) + var(--member) / 2);
-    width: var(--sdrop);
-    height: var(--line);
-    transition-delay: calc(1520ms + var(--i, 0) * 160ms);
-  }
-  /* Wide screens: the leads side by side under a bar */
-  @media (min-width: 1024px) {
-    .team-leads {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 40px;
-      margin-left: 0;
-      padding-top: calc(var(--drop) * 2);
-    }
-    .team-leads::before,
-    .team-leads::after {
-      content: "";
-      position: absolute;
-      background: var(--line-color);
-      transform-origin: 0 0;
-      transition: transform 0.7s var(--ease-draw);
-    }
-    .team-leads::before {
-      left: calc(var(--head) / 2 - var(--line) / 2);
-      top: 0;
-      width: var(--line);
-      height: var(--drop);
-      transition-delay: 200ms;
-    }
-    .team-leads::after {
-      left: calc(var(--lead) / 2 - var(--line) / 2);
-      top: var(--drop);
-      width: calc((100% - 80px) * 2 / 3 + 80px + var(--line));
-      height: var(--line);
-      transition-delay: 350ms;
-    }
-    .team-leads > .team-branch {
-      padding: 0;
-    }
-    .team-leads > .team-branch::after {
-      display: none;
-    }
-    .team-leads > .team-branch::before {
-      left: calc(var(--lead) / 2 - var(--line) / 2);
-      top: calc(var(--drop) * -1);
-      width: var(--line);
-      height: var(--drop);
-      transition-delay: calc(600ms + var(--i, 0) * 180ms);
-    }
-  }
-  /* Before the tree scrolls into view, every line is drawn back to its start */
-  .motion .team-tree:not(.is-in) :is(.team-head, .team-node.has-team)::after,
-  .motion .team-tree:not(.is-in) .team-branch::before,
-  .motion .team-tree:not(.is-in) .team-branch::after,
-  .motion .team-tree:not(.is-in) .team-leads::before,
-  .motion .team-tree:not(.is-in) .team-leads::after {
-    transform: scale(0);
-    transition: none;
   }
 
   /* ---------- Scroll animations ----------

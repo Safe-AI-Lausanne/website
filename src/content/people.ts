@@ -3,42 +3,20 @@
 export type Person = {
   name: string;
   role: string;
-  focus?: string; // what they look after, in a few words
   bio?: string; // a one-line bio (used by PersonCard)
   photo?: string; // square, in public/team/: write "/team/name.jpg"
   linkedin?: string;
-  team?: Person[]; // the people on their team, shown under them
 };
 
-// Who runs SAIL, shown as a tree on the About page (which shows its Team section only when teamHead is set):
-// the head at the top, the leads under them, and each lead's team under that lead.
+// The team, in the order shown on the About page (which shows a Team section only when this list is not empty).
 // Photos: square, in public/team/ ("/team/name.jpg"), shown in black and white. Without one, a placeholder is shown.
-export const teamHead: Person | null = {
-  name: "Chengheng Li Chen",
-  role: "President",
-  focus: "Leads SAIL and its team.",
-};
-
-export const teamLeads: Person[] = [
-  {
-    name: "Yao-an Yang",
-    role: "Events & Communications Lead",
-    focus: "The AI Safety Series and SAIL's channels.",
-  },
-  {
-    name: "Ning Yang",
-    role: "Partnerships Lead",
-    focus: "Partnerships with other groups and organisations.",
-  },
-  {
-    name: "Ghita Mikou",
-    role: "Community Lead",
-    focus: "The reading group and meetups.",
-    team: [
-      { name: "Maciej Jalocha", role: "Community Organiser" },
-      { name: "Hampus Serneke", role: "Community Organiser" },
-    ],
-  },
+export const team: Person[] = [
+  { name: "Chengheng Li Chen", role: "President" },
+  { name: "Yao-an Yang", role: "Events & Communications Lead" },
+  { name: "Ning Yang", role: "Partnerships Lead" },
+  { name: "Ghita Mikou", role: "Community Lead" },
+  { name: "Maciej Jalocha", role: "Community Organiser" },
+  { name: "Hampus Serneke", role: "Community Organiser" },
 ];
 
 // Funders, partners and collaborators, shown in the sliding logo band on the home and About pages.
