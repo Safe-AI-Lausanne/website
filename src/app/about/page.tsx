@@ -1,7 +1,21 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { Blocks, Button, InfoRows, LogoMarquee, PageHeader, PersonCard, Section } from "@/components/blocks";
-import { funders, home, site, telegramCta, volunteerCall } from "@/content/site";
+import {
+  Blocks,
+  Button,
+  InfoRows,
+  LogoMarquee,
+  PageHeader,
+  PersonCard,
+  Section,
+} from "@/components/blocks";
+import {
+  funders,
+  home,
+  site,
+  telegramCta,
+  volunteerCall,
+} from "@/content/site";
 import { partners, team } from "@/content/people";
 
 const path = "/about";
@@ -9,23 +23,15 @@ const path = "/about";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Who we are: SAIL is an AI safety community in Lausanne. What we believe, how we work, our research areas, and who funds and supports us.",
+    "Who we are: SAIL is a group in Lausanne concerned about the risks AI can pose. Our aims, how we work, and who funds and supports us.",
   path,
 });
 
-const areas = [
-  { title: "Interpretability", text: "Understanding how models reach their outputs, from features to circuits." },
-  { title: "Alignment", text: "Making systems pursue intended goals: reward modelling, human feedback, oversight." },
-  {
-    title: "Robustness",
-    text: "Reliable behaviour under distribution shift, adversarial inputs and unexpected conditions.",
-  },
-  { title: "Evaluation", text: "Benchmarks and methods to measure capabilities and risks before deployment." },
-  { title: "Governance", text: "Policy, standards and institutions for the development of advanced AI." },
-  { title: "Security", text: "Protecting AI systems from misuse and studying dual-use risks." },
-];
-
-const ext = { target: "_blank", rel: "noopener noreferrer", className: "link" } as const;
+const ext = {
+  target: "_blank",
+  rel: "noopener noreferrer",
+  className: "link",
+} as const;
 
 export default function AboutPage() {
   // The team section is shown only when the list in src/content/people.ts is filled in; later sections shift their numbers by one.
@@ -37,7 +43,7 @@ export default function AboutPage() {
         crumb="About"
         path={path}
         title="A community in Lausanne working to make AI go well."
-        lead="Safe AI Lausanne (SAIL) was founded on the belief that, as AI systems become more powerful and pervasive, making them safe and aligned with human values is one of the most important challenges of our time."
+        lead="Safe AI Lausanne (SAIL) is a group in Lausanne of people concerned about the risks that advanced AI can pose. We want to develop the talent to reduce them, and bring together the people who care about them."
         actions={
           <>
             <Button href="/contact">Get involved</Button>
@@ -50,18 +56,28 @@ export default function AboutPage() {
         }
       />
 
-      <Section index={1} label="What we believe">
-        <div className="max-w-3xl space-y-5 text-[clamp(18px,1.5vw,20px)] leading-relaxed">
-          <p>
-            We are a group committed to research, education and community around AI safety. We want Lausanne to be a
-            place where students, researchers and professionals work together on making AI systems safer and more
-            beneficial.
-          </p>
-          <p className="text-ink-2">
-            Papers by our members include an ICLR 2027 paper, a NeurIPS 2025 spotlight and two 2026 workshop
-            papers. Several members have gone on to the MATS research programme.
-          </p>
-        </div>
+      <Section
+        index={1}
+        label="Our aims"
+        title="Take the risks of AI seriously, and help more people work on them."
+        lead="AI systems become more capable every year. We think some of the risks they bring are serious, and that too few people are working to reduce them."
+      >
+        <Blocks
+          items={[
+            {
+              title: "Develop talent",
+              text: "Help students, researchers and professionals in Lausanne learn about AI safety and take their first steps into the field.",
+            },
+            {
+              title: "Bring people together",
+              text: "Connect the people who care about AI risk, across universities and disciplines, and with the wider AI safety community.",
+            },
+            {
+              title: "Open the conversation",
+              text: "Talks and meetups open to everyone, so anyone in Lausanne can learn about the risks and discuss them.",
+            },
+          ]}
+        />
       </Section>
 
       {hasTeam && (
@@ -84,7 +100,10 @@ export default function AboutPage() {
         index={2 + t}
         label="Join the team"
         title={volunteerCall?.title ?? "Want to join the team?"}
-        lead={volunteerCall?.text ?? "Organise events, present papers or help with outreach."}
+        lead={
+          volunteerCall?.text ??
+          "Organise events, present papers or help with outreach."
+        }
         aside={
           volunteerCall ? (
             <Button href={volunteerCall.formUrl}>Apply to volunteer</Button>
@@ -118,11 +137,7 @@ export default function AboutPage() {
         />
       </Section>
 
-      <Section index={4 + t} label="Research areas" lead="Our members work across the field.">
-        <Blocks items={areas} />
-      </Section>
-
-      <Section index={5 + t} label="Where we are">
+      <Section index={4 + t} label="Where we are">
         <InfoRows
           rows={[
             {
@@ -145,7 +160,8 @@ export default function AboutPage() {
                       <a href={f.url} {...ext}>
                         {f.name}
                       </a>
-                      {f.note && ` (${f.note})`}. <span className="text-ink-2">{f.about}</span>
+                      {f.note && ` (${f.note})`}.{" "}
+                      <span className="text-ink-2">{f.about}</span>
                     </li>
                   ))}
                 </ul>
@@ -165,7 +181,7 @@ export default function AboutPage() {
 
       <LogoMarquee items={partners} label="Funders and partners" />
 
-      <Section index={6 + t} label="Contact">
+      <Section index={5 + t} label="Contact">
         <InfoRows
           rows={[
             {
