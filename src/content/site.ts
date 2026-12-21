@@ -10,7 +10,7 @@ export const site = {
     "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne: a reading group, expert talks and meetups, a weekly lunch, and help to start research projects.",
   // Google Search Console: the code from its "HTML tag" verification (the content="..." part). Empty: none.
   googleVerification: "",
-  // Arrives in the SAIL Admin inbox (SAIL Mail: Settings → Domain routing)
+  // Delivered by a SAIL Mail routing rule (Settings → Domain routing) to the inbox it names
   email: "contact@sailausanne.ch",
   city: "Lausanne, Switzerland",
   links: {
