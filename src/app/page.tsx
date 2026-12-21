@@ -134,7 +134,9 @@ export default function Home() {
         lead="Recent papers by SAIL members (names in bold)."
       >
         <div className="border-t border-rule">
-          {projects.slice(0, 2).map((p) => (
+          {projects
+            .filter((p) => p.featured)
+            .map((p) => (
             <ProjectRow key={p.title} {...p} />
           ))}
         </div>

@@ -8,6 +8,7 @@ export type Project = {
   highlight?: string; // short badge, e.g. "NeurIPS 2025 spotlight"
   paperUrl?: string;
   codeUrl?: string;
+  featured?: boolean; // shown under "Selected publications" on the home page, in this list's order
 };
 
 export const projects: Project[] = [
@@ -19,6 +20,7 @@ export const projects: Project[] = [
     term: "2026",
     highlight: "ICLR 2027",
     paperUrl: "https://openreview.net/forum?id=Z9PwmPQpT7",
+    featured: true,
   },
   {
     title: "ChainMark: Model-Free LLM Watermarking with Closed-Form Calibration",
@@ -54,6 +56,7 @@ export const projects: Project[] = [
     term: "2025",
     highlight: "NeurIPS 2025 spotlight",
     paperUrl: "https://arxiv.org/abs/2506.14866",
+    featured: true,
   },
   {
     title: "Low-Perplexity LLM-Generated Sequences and Where To Find Them",
