@@ -240,7 +240,7 @@ export function EventsTeaser({ events: built, builtAt }: { events: SailEvent[]; 
     <>
       <NothingScheduled />
       <p className="label mt-10 mb-3">Recently</p>
-      <PastBento past={past.slice(0, 3)} />
+      <PastGrid past={past.slice(0, 3)} />
     </>
   );
 }
@@ -281,7 +281,7 @@ export function EventsArchive({
             )}
             {label}
           </h2>
-          <PastBento past={past} className="mt-8" />
+          <PastGrid past={past} className="mt-8" />
           <p className="mt-8">
             <Button href={site.links.lumaPast} variant="text">
               All past events on Luma
@@ -294,17 +294,16 @@ export function EventsArchive({
 }
 
 /**
- * Past events as a bento of cards, newest first: the latest big (two by two on computers, with its
- * photo), the next two beside it, then the others in rows of three; hairlines between the cards
- * (the list draws the top and left ones, each card its right and bottom).
- * A last card that would sit alone in its row is widened to fill it.
+ * Past events as a grid of small cards of the same size, newest first: three a row on computers,
+ * two on tablets, one on phones. Hairlines between the cards (the list draws the top and left ones,
+ * each card its right and bottom); a last card that would sit alone in its row widens to fill it.
  */
-function PastBento({ past, className = "" }: { past: SailEvent[]; className?: string }) {
+function PastGrid({ past, className = "" }: { past: SailEvent[]; className?: string }) {
   const n = past.length;
   const fill = (i: number) => {
-    if (i !== n - 1 || i < 2) return "";
-    const sm = (n - 2) % 2 === 1 ? "sm:col-span-2" : "";
-    const lg = i >= 3 ? ["", "lg:col-span-3", "lg:col-span-2"][(n - 3) % 3] : "";
+    if (i !== n - 1) return "";
+    const sm = n % 2 === 1 ? "sm:col-span-2" : "";
+    const lg = ["", "lg:col-span-3", "lg:col-span-2"][n % 3];
     return `${sm} ${lg || (sm ? "lg:col-span-1" : "")}`;
   };
   return (
@@ -429,7 +428,7 @@ function KindArt({ kind }: { kind: string }) {
       art = checker(64, 29, 16);
   }
   return (
-    <svg aria-hidden="true" viewBox="0 0 160 90" className="ev-art absolute inset-0 size-full">
+    <svg aria-hidden="true" viewBox="20 0 120 90" className="ev-art absolute inset-0 size-full">
       {art}
     </svg>
   );
@@ -456,11 +455,10 @@ function EventPhotoImg({ photo, sizes }: { photo: EventPhoto; sizes: string }) {
 }
 
 /**
- * A past event as a card in the bento of past events. The latest is big: its photo fills it (in
- * SAIL red and black, in colour on hover) with the date and name over it; without a photo, a large
- * drawing of its kind. The others: a picture on top (the photo, or a drawing of the kind of event)
- * and below it the kind and year, the date big, the name (room for two lines) and a short place.
- * Each links to its page on Luma; the red lead along the top runs across on hover.
+ * A past event as a small card: a thumbnail on the left (the event's photo in SAIL red and black,
+ * or a drawing of its kind), and beside it the kind and year, the name, then the date and a short
+ * place on one line. It links to the event's page on Luma. On hover the red lead along the top
+ * runs across, the photo turns to colour and the drawing comes closer.
  */
 function PastCard({
   event: e,
@@ -476,79 +474,45 @@ function PastCard({
 }) {
   const place = shortPlace(e.location);
   const kind = eventKind(e);
-  const big = index === 0;
-  const span = `${big ? "sm:col-span-2 lg:row-span-2" : index === 1 ? "sm:col-span-2 lg:col-span-1" : ""} ${extra}`;
-  const lead = (
-    <span
-      aria-hidden="true"
-      className="absolute top-0 left-0 z-10 h-[3px] w-12 bg-sail transition-[width] duration-700 ease-out-soft group-hover:w-full"
-    />
-  );
-  const link = "group relative flex h-full flex-col overflow-hidden bg-paper";
-
-  if (big && photo) {
-    return (
-      <li className={`${span} border-r border-b border-rule`} data-reveal>
-        <a href={e.url} target="_blank" rel="noopener noreferrer" className={`${link} min-h-[440px] justify-end text-white sm:min-h-[520px]`}>
-          {lead}
-          <EventPhotoImg photo={photo} sizes="(min-width: 1024px) 760px, 100vw" />
-          <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.86),rgb(0_0_0/0.38)_48%,rgb(0_0_0/0)_78%)]" />
-          <span className="relative flex flex-col p-6 sm:p-9">
-            <span className="flex items-center gap-3">
-              <span className="label text-white">{`Last ${kind.toLowerCase()}`}</span>
-              <span aria-hidden="true" className="h-px w-8 bg-white/50" />
-              <span className="label text-white/75 tabular-nums">{year(e)}</span>
-            </span>
-            <time dateTime={e.startAt} className="mt-5 block font-display text-[clamp(64px,8vw,124px)] leading-[0.85] font-medium tracking-[-0.045em] tabular-nums">
-              {shortDate(e)}
-            </time>
-            <span className="mt-5 block max-w-[22ch] text-[clamp(24px,2.4vw,34px)] leading-[1.1] font-semibold tracking-[-0.02em]">
-              {e.name}
-            </span>
-            <span className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/30 pt-4 text-[15px] text-white/85">
-              <span className="line-clamp-1">{place}</span>
-              <span className="font-semibold text-white">
-                Event page on Luma{" "}
-                <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  ↗
-                </span>
-              </span>
-            </span>
-          </span>
-        </a>
-      </li>
-    );
-  }
-
   return (
-    <li className={`${span} border-r border-b border-rule`} data-reveal style={{ "--d": index % 3 } as React.CSSProperties}>
-      <a href={e.url} target="_blank" rel="noopener noreferrer" className={link}>
-        {lead}
-        <span className={`relative block overflow-hidden bg-mist ev-floor ${big ? "aspect-[16/9] sm:aspect-[2/1] lg:aspect-auto lg:flex-1" : "aspect-[16/9]"}`}>
-          {photo ? <EventPhotoImg photo={photo} sizes="(min-width: 1024px) 380px, (min-width: 640px) 100vw, 100vw" /> : <KindArt kind={kind} />}
+    <li
+      className={`border-r border-b border-rule ${extra}`}
+      data-reveal
+      style={{ "--d": index % 3 } as React.CSSProperties}
+    >
+      <a
+        href={e.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group relative flex h-full gap-4 bg-paper p-3.5 transition-colors duration-300 hover:bg-mist/60"
+      >
+        <span
+          aria-hidden="true"
+          className="absolute top-0 left-0 z-10 h-[2px] w-8 bg-sail transition-[width] duration-700 ease-out-soft group-hover:w-full"
+        />
+        <span className="ev-floor relative min-h-[76px] w-[88px] shrink-0 self-stretch overflow-hidden bg-mist">
+          {photo ? <EventPhotoImg photo={photo} sizes="88px" /> : <KindArt kind={kind} />}
         </span>
-        <span className={`flex flex-1 flex-col ${big ? "p-6 sm:p-9 lg:flex-none" : "p-6"}`}>
-          <span className="flex items-center justify-between gap-4">
+        <span className="flex min-w-0 flex-1 flex-col py-0.5">
+          <span className="flex items-center justify-between gap-3">
             <span className="label text-sail-ink">{kind}</span>
             <span className="label tabular-nums">{year(e)}</span>
           </span>
-          <time
-            dateTime={e.startAt}
-            className={`mt-4 block font-display leading-none font-medium tracking-[-0.03em] tabular-nums ${big ? "text-[clamp(56px,6vw,96px)]" : "text-[clamp(32px,2.8vw,40px)]"}`}
-          >
-            {shortDate(e)}
-          </time>
-          <span className="mt-3 line-clamp-2 min-h-[2lh] text-[18px] leading-snug font-semibold tracking-[-0.01em] transition-colors duration-300 group-hover:text-sail-ink">
+          <span className="mt-1.5 line-clamp-2 text-[15.5px] leading-snug font-semibold transition-colors duration-300 group-hover:text-sail-ink">
             {e.name}
           </span>
-          <span className="mt-auto pt-5">
-            <span className="flex items-center justify-between gap-4 border-t border-rule pt-4 text-[14.5px] text-ink-2">
-              <span className="line-clamp-1" title={e.location ?? undefined}>
-                {place || "\u00a0"}
-              </span>
-              <span aria-hidden="true" className="text-sail-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                ↗
-              </span>
+          <span className="mt-auto flex items-baseline gap-2 pt-2 text-[13.5px] text-ink-2">
+            <time dateTime={e.startAt} className="shrink-0 font-semibold text-ink tabular-nums">
+              {shortDate(e)}
+            </time>
+            <span className="line-clamp-1 min-w-0 flex-1" title={e.location ?? undefined}>
+              {place}
+            </span>
+            <span
+              aria-hidden="true"
+              className="text-sail-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            >
+              ↗
             </span>
           </span>
         </span>
