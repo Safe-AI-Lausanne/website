@@ -17,7 +17,7 @@ export const projects: Project[] = [
     summary:
       "Shows that format cues, such as a question with answer options, make conversations look like tests to language models, and that models told to underperform when evaluated do so more on test-like formats. So a sandbagging score depends partly on the format it is measured in.",
     term: "2026",
-    highlight: "ICLR 2027 submission",
+    highlight: "ICLR 2027",
     paperUrl: "https://openreview.net/forum?id=Z9PwmPQpT7",
   },
   {

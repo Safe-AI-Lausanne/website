@@ -58,8 +58,8 @@ export default function AboutPage() {
             beneficial.
           </p>
           <p className="text-ink-2">
-            Papers by our members include a NeurIPS 2025 spotlight, two 2026 workshop papers and an ICLR 2027
-            submission. Several members have gone on to the MATS research programme.
+            Papers by our members include an ICLR 2027 paper, a NeurIPS 2025 spotlight and two 2026 workshop
+            papers. Several members have gone on to the MATS research programme.
           </p>
         </div>
       </Section>
