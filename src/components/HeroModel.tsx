@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type Ref } from "react";
 import HeroSketch from "./HeroSketch";
 import { useTheme } from "./ThemeToggle";
 import type { Destination, Hotspot, Mode, Phase, PlanMap, SceneHandle } from "./rlc/scene";
@@ -326,6 +326,15 @@ function Plan({
   );
 }
 
+// Phones and tablets get a picture of the model first: the model (three.js, the page's largest
+// download, and heavy work for a phone) loads when it is tapped. Wide screens load it straight away.
+const WIDE = "(min-width: 1024px)";
+function subscribeWide(notify: () => void) {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener("change", notify);
+  return () => mq.removeEventListener("change", notify);
+}
+
 export default function HeroModel() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -350,8 +359,13 @@ export default function HeroModel() {
   // The plan and the places to go to, from the scene's chunk (built the first time the street view needs them)
   const [nav, setNav] = useState<{ plan: () => PlanMap; places: () => Destination[] } | null>(null);
 
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
+  const [tapped, setTapped] = useState(false);
+  const armed = wide || tapped;
+
   // Load three.js and build the scene
   useEffect(() => {
+    if (!armed) return;
     let gone = false;
     const canvas = canvasRef.current;
     import("./rlc/scene")
@@ -398,7 +412,7 @@ export default function HeroModel() {
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
-  }, []);
+  }, [armed]);
 
   // Full screen: follow the browser (Esc, or its own controls, can end it)
   useEffect(() => {
@@ -445,7 +459,7 @@ export default function HeroModel() {
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
     };
-  }, []);
+  }, [armed]);
 
   // The hotspots belong to "Look inside"; leaving it takes them away. The scene moves them every frame.
   const ready = status === "ready";
@@ -476,6 +490,34 @@ export default function HeroModel() {
     };
   }, [walking]);
 
+  if (!armed)
+    return (
+      <div className="relative -mx-5 border-y border-rule sm:-mx-8 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setTapped(true)}
+          className="group relative block aspect-[16/9] w-full overflow-hidden bg-mist"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+          <img
+            src="/home-scene.jpg"
+            alt="The Rolex Learning Center at EPFL, with the SAIL logo above it, as a 3D model"
+            width={960}
+            height={540}
+            loading="lazy"
+            decoding="async"
+            className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+          />
+          <span className="label absolute bottom-3 left-3 flex min-h-11 items-center gap-2 bg-paper/95 px-3 text-[11px] text-ink shadow-sm">
+            <span aria-hidden="true" className="checker shrink-0" />
+            Explore the campus in 3D
+            <span aria-hidden="true" className="text-sail-ink">
+              →
+            </span>
+          </span>
+        </button>
+      </div>
+    );
   if (status === "fallback") return <HeroSketch />;
 
   const step = phase ? STEPS.indexOf(phase) : -1;

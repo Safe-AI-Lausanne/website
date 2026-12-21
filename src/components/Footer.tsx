@@ -53,8 +53,8 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 export default function Footer() {
   return (
     <footer className="mt-10 border-t border-rule bg-mist">
-      <div className="wrap grid gap-10 pt-14 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6">
-        <div className="sm:col-span-2 lg:col-span-3">
+      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-10 pt-14 pb-12 lg:grid-cols-12 lg:gap-6">
+        <div className="col-span-2 lg:col-span-3">
           <Link href="/" className="group inline-flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
             <img
@@ -100,7 +100,7 @@ export default function Footer() {
               </li>
             ))}
             <li>
-              <a href={`mailto:${site.email}`} className={linkCls}>
+              <a href={`mailto:${site.email}`} className={`${linkCls} [overflow-wrap:anywhere]`}>
                 {site.email}
               </a>
             </li>

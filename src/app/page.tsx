@@ -53,8 +53,24 @@ export default function Home() {
       <LogoMarquee items={partners} />
 
       <Section
-        id="why"
+        id="events"
         index={1}
+        label="Events"
+        title="Come to an event."
+        lead="Reading-group sessions, talks and meetups. Follow the calendar to hear about new dates first."
+        aside={<SubscribeLinks />}
+      >
+        <EventsTeaser events={allEvents} builtAt={builtAt} />
+        <p className="mt-8">
+          <Button href="/events" variant="text">
+            All events
+          </Button>
+        </p>
+      </Section>
+
+      <Section
+        id="why"
+        index={2}
         label="Why it matters"
         title="AI is getting more capable faster than we are learning to make it safe."
         lead="Frontier AI systems improve every year and are already used by millions of people. Keeping them reliable, honest and under human control is one of the most important technical problems of our time."
@@ -84,7 +100,7 @@ export default function Home() {
 
       <Section
         id="activities"
-        index={2}
+        index={3}
         label="Activities"
         title="Three ways to take part."
         lead={rhythm}
@@ -109,22 +125,6 @@ export default function Home() {
             action: "Learn more",
           }))}
         />
-      </Section>
-
-      <Section
-        id="events"
-        index={3}
-        label="Events"
-        title="Come to an event."
-        lead="Reading-group sessions, talks and meetups. Follow the calendar to hear about new dates first."
-        aside={<SubscribeLinks />}
-      >
-        <EventsTeaser events={allEvents} builtAt={builtAt} />
-        <p className="mt-8">
-          <Button href="/events" variant="text">
-            All events
-          </Button>
-        </p>
       </Section>
 
       <Section
