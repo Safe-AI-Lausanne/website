@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type Ref } from "react";
 import HeroSketch from "./HeroSketch";
 import { useTheme } from "./ThemeToggle";
-import type { Phase, SceneHandle } from "./rlc/scene";
+import type { Destination, Hotspot, Mode, Phase, PlanMap, SceneHandle } from "./rlc/scene";
 
 /*
- * The hero panel: a 3D model of the Rolex Learning Center at EPFL that builds itself, with the SAIL
- * logo projected above it, then turns slowly. Nothing is written over it: drag to turn it, and zoom
- * with a pinch or the wheel once you have clicked into it. three.js loads after the page, in its own
- * chunk. Without WebGL the panel shows the line drawing instead (HeroSketch).
+ * The hero panel: a 3D model of the Rolex Learning Center at EPFL that builds itself, then turns slowly.
+ * Drag to turn it; zoom with a pinch, or the wheel once you have clicked into it. Two views, from
+ * buttons in the corner: Street view (walking round the campus at eye level, with a plan that follows
+ * you; a double-click on the ground also starts it) and Look inside (the roof lifts off; places to fly
+ * to). A view fills the whole screen; Back, in the corner, returns to the turning model. The AI
+ * projection is off. three.js loads after the page, in its own chunk. Without WebGL the panel shows the
+ * line drawing instead (HeroSketch).
  *
  * Phones and tablets get a picture of the model first: the model (the page's largest download, and
  * heavy work for a phone) loads when the picture is tapped. Wide screens load it straight away.
@@ -19,6 +22,291 @@ import type { Phase, SceneHandle } from "./rlc/scene";
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
 const STEPS: Phase[] = ["Setting out", "Floor slab", "Glazing", "Roof", "Landscape"];
+
+/** A small square toggle with a mark that fills red when it is on, like a legend entry */
+function Toggle({ on, onClick, long, short }: { on: boolean; onClick: () => void; long: string; short: string }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      aria-label={long}
+      onClick={onClick}
+      className={`label flex h-10 shrink-0 items-center gap-2 border bg-paper/85 px-2 text-[10.5px] sm:px-2.5 backdrop-blur-[2px] transition-colors duration-300 sm:h-8 pointer-coarse:h-10 ${
+        on ? "border-ink text-ink" : "border-rule hover:border-ink-2 hover:text-ink"
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`size-[7px] shrink-0 border transition-colors duration-300 ${on ? "border-sail bg-sail" : "border-current"}`}
+      />
+      <span aria-hidden="true" className="sm:hidden">
+        {short}
+      </span>
+      <span aria-hidden="true" className="hidden sm:inline">
+        {long}
+      </span>
+    </button>
+  );
+}
+
+/** The walking buttons of the street view: hold one down to turn or to walk (a cross from sm up, a row on phones, left to right) */
+const PAD = [
+  {
+    key: "arrowleft",
+    label: "Turn left",
+    d: "M9.5 10.5V7a3 3 0 0 0-3-3h-5M4.5 1 1.5 4l3 3",
+    at: "col-start-1 row-start-2",
+  },
+  { key: "w", label: "Walk forward", d: "M6 10.5v-9M2.5 5 6 1.5 9.5 5", at: "col-start-2 row-start-1" },
+  { key: "s", label: "Walk back", d: "M6 1.5v9M2.5 7 6 10.5 9.5 7", at: "col-start-2 row-start-3" },
+  {
+    key: "arrowright",
+    label: "Turn right",
+    d: "M2.5 10.5V7a3 3 0 0 1 3-3h5M7.5 1l3 3-3 3",
+    at: "col-start-3 row-start-2",
+  },
+];
+
+function WalkPad({ press, className }: { press: (key: string, down: boolean) => void; className: string }) {
+  return (
+    <div role="group" aria-label="Walk" className={className}>
+      {PAD.map((b) => (
+        <button
+          key={b.key}
+          type="button"
+          aria-label={b.label}
+          title={b.label}
+          onPointerDown={(e) => {
+            if (e.button !== 0) return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            press(b.key, true);
+          }}
+          onPointerUp={() => press(b.key, false)}
+          onPointerCancel={() => press(b.key, false)}
+          onLostPointerCapture={() => press(b.key, false)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              press(b.key, true);
+            }
+          }}
+          onKeyUp={() => press(b.key, false)}
+          onBlur={() => press(b.key, false)}
+          onContextMenu={(e) => e.preventDefault()}
+          className={`grid size-10 shrink-0 touch-none place-items-center border border-rule bg-paper/85 text-ink-2 backdrop-blur-[2px] transition-colors duration-300 select-none hover:border-ink-2 hover:text-ink active:border-ink active:text-ink sm:size-8 pointer-coarse:size-10 ${b.at}`}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 12 12"
+            className="size-3"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+          >
+            <path d={b.d} />
+          </svg>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** The plan's colours: the theme's paper, tinted */
+const tint = (hex: string, k: number) => `color-mix(in srgb, ${hex} ${k}%, var(--color-paper))`;
+
+/**
+ * The places to go to, as a menu: a button that opens a list grouped by where they are (upwards
+ * from sm up, where the plan sits at the bottom of the picture; downwards on phones).
+ */
+function GoTo({ places, here, onGo }: { places: Destination[]; here: string | null; onGo: (id: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  // A press anywhere else closes it
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", away, true);
+    return () => document.removeEventListener("pointerdown", away, true);
+  }, [open]);
+  const groups = [...new Set(places.map((p) => p.group))];
+  return (
+    <div
+      ref={rootRef}
+      data-own-keys
+      className="relative border-b border-rule"
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          buttonRef.current?.focus();
+        }
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className={`label flex h-8 w-full items-center justify-between gap-2 px-2 text-[10.5px] outline-offset-[-2px] transition-colors pointer-coarse:h-10 ${
+          open ? "bg-ink text-paper" : "text-ink hover:text-sail-ink"
+        }`}
+      >
+        Go to…
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 12 12"
+          className={`size-2.5 transition-transform duration-200 ${open ? "rotate-180 sm:rotate-0" : "sm:rotate-180"}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.25"
+        >
+          <path d="M2 4.5 6 8.5l4-4" />
+        </svg>
+      </button>
+      {open && (
+        <div
+          className="fade-in absolute top-full -right-px z-10 mt-px max-h-52 w-60 sm:max-h-[min(62vh,320px)] overflow-y-auto border border-ink bg-paper py-1.5 shadow-[0_6px_24px_rgb(0_0_0/0.12)] sm:top-auto sm:bottom-full sm:mt-0 sm:mb-px"
+          style={vars({ "--delay": "0ms" })}
+        >
+          {groups.map((g) => (
+            <div key={g} role="group" aria-labelledby={`goto-${g}`}>
+              <p id={`goto-${g}`} className="label px-3 pt-2 pb-1 text-[9.5px] text-ink-2">
+                {g}
+              </p>
+              {places
+                .filter((p) => p.group === g)
+                .map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    aria-current={here === p.id ? "location" : undefined}
+                    onClick={() => {
+                      setOpen(false);
+                      onGo(p.id);
+                    }}
+                    className="group flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[13px] leading-snug text-ink outline-offset-[-2px] hover:bg-mist pointer-coarse:py-2.5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`size-[7px] shrink-0 border border-sail transition-colors ${
+                        here === p.id ? "bg-sail" : "group-hover:bg-sail"
+                      }`}
+                    />
+                    {p.label}
+                  </button>
+                ))}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A small north-up plan of the campus for the street view. The scene keeps its view on you and turns your arrow. */
+function Plan({
+  map,
+  places,
+  svgRef,
+  meRef,
+  onGo,
+  onWalk,
+}: {
+  map: PlanMap;
+  places: Destination[];
+  svgRef: Ref<SVGSVGElement>;
+  meRef: Ref<SVGGElement>;
+  onGo: (id: string) => void;
+  onWalk: (u: number, v: number) => void;
+}) {
+  const thin = { vectorEffect: "non-scaling-stroke" } as const;
+  // The place last chosen (from the list or a dot); walking off by a click on the plan forgets it
+  const [here, setHere] = useState<string | null>(null);
+  const go = (id: string) => {
+    setHere(id);
+    onGo(id);
+  };
+  return (
+    <div className="relative w-28 border border-rule bg-paper/90 backdrop-blur-[2px] sm:w-36 lg:w-48">
+      <GoTo places={places} here={here} onGo={go} />
+      <svg
+        ref={svgRef}
+        viewBox={`0 0 ${map.window} ${map.window}`}
+        role="img"
+        aria-label="Plan of the campus, north up. Click it to walk there."
+        className="block aspect-square w-full cursor-crosshair touch-none"
+        onClick={(e) => {
+          const ctm = e.currentTarget.getScreenCTM();
+          if (!ctm) return;
+          const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+          setHere(null);
+          onWalk(q.x, q.y);
+        }}
+      >
+        <path d={map.green} style={{ fill: tint("#5f8f4e", 20) }} />
+        <path d={map.lake} style={{ fill: tint("#3d7ea6", 26) }} />
+        <path d={map.squares} style={{ fill: tint("#7a7a7a", 12) }} />
+        <path
+          d={map.roads}
+          fill="none"
+          style={{ ...thin, stroke: tint("#7a7a7a", 40) }}
+          strokeWidth={2}
+          strokeLinejoin="round"
+        />
+        <path d={map.paths} fill="none" style={{ ...thin, stroke: tint("#7a7a7a", 28) }} strokeWidth={1} />
+        <path
+          d={map.rail}
+          fill="none"
+          style={{ ...thin, stroke: "var(--color-ink-2)" }}
+          strokeWidth={1}
+          strokeDasharray="3 2"
+        />
+        <path d={map.houses} style={{ fill: tint("#5e5e5e", 30) }} />
+        <path d={map.blocks} style={{ fill: tint("#5e5e5e", 45) }} />
+        <path d={map.building} fillRule="evenodd" style={{ fill: "var(--color-sail)" }} />
+        {/* The places to go to: a click on one goes there */}
+        {places.map((p) => (
+          <circle
+            key={p.id}
+            cx={-p.eye[0]}
+            cy={-p.eye[1]}
+            r={9}
+            className="cursor-pointer"
+            style={{
+              ...thin,
+              fill: here === p.id ? "var(--color-ink)" : "var(--color-paper)",
+              stroke: "var(--color-ink)",
+            }}
+            strokeWidth={1.25}
+            onClick={(e) => {
+              e.stopPropagation();
+              go(p.id);
+            }}
+          >
+            <title>{p.label}</title>
+          </circle>
+        ))}
+        <g ref={meRef} style={{ pointerEvents: "none" }}>
+          <circle r={34} style={{ fill: "var(--color-sail)", opacity: 0.12 }} />
+          <path
+            d="M0 -20 L13 15 L0 8 L-13 15Z"
+            style={{ ...thin, fill: "var(--color-ink)", stroke: "var(--color-paper)" }}
+            strokeWidth={1.5}
+            strokeLinejoin="round"
+          />
+        </g>
+      </svg>
+      <span
+        aria-hidden="true"
+        className="label pointer-events-none absolute top-10 left-1.5 text-[9px] text-ink-2 pointer-coarse:top-12"
+      >
+        N ↑
+      </span>
+    </div>
+  );
+}
 
 const WIDE = "(min-width: 1024px)";
 function subscribeWide(notify: () => void) {
@@ -31,20 +319,53 @@ function subscribeWide(notify: () => void) {
 const PANEL =
   "relative -mx-5 flex min-h-36 flex-1 flex-col border-y border-rule sm:-mx-8 lg:mr-[calc(-1*max(2rem,(100vw-1200px)/2+2rem))] lg:ml-0 lg:border-y-0 lg:border-l";
 
+type Full = "off" | "api" | "css";
+
 export default function HeroModel() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<SceneHandle | null>(null);
+  const markerRefs = useRef(new Map<string, HTMLButtonElement>());
+  const planRef = useRef<SVGSVGElement>(null);
+  const meRef = useRef<SVGGElement>(null);
   const hintTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const hintsShown = useRef(0);
   const theme = useTheme();
   const [status, setStatus] = useState<"loading" | "ready" | "fallback">("loading");
   const [phase, setPhase] = useState<Phase | null>(null);
   const [hint, setHint] = useState(false);
+  const [hotspots, setHotspots] = useState<Hotspot[]>([]);
+  const [mode, setMode] = useState<Mode>("orbit");
+  const [place, setPlace] = useState<string | null>(null);
+  // The plan and the places to go to, from the scene's chunk (built the first time the street view needs them)
+  const [nav, setNav] = useState<{ plan: () => PlanMap; places: () => Destination[] } | null>(null);
+  // Full screen while in a view: the browser's ("api"), or the page's own where there is none, as on iPhones ("css")
+  const [full, setFull] = useState<Full>("off");
 
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
   const [tapped, setTapped] = useState(false);
   const armed = wide || tapped;
+
+  // A view opens full screen and the turning model leaves it, however the view changed (a button, a
+  // double-click on the ground, Esc). Called from the scene straight away, inside the click, which the
+  // browser needs before it lets a page go full screen.
+  const lastMode = useRef<Mode>("orbit");
+  const followMode = useRef<(m: Mode) => void>(() => {});
+  useEffect(() => {
+    followMode.current = (m) => {
+      if (m === lastMode.current) return;
+      lastMode.current = m;
+      const panel = panelRef.current;
+      if (!panel) return;
+      if (m !== "orbit" && full === "off") {
+        if (document.fullscreenEnabled && panel.requestFullscreen) panel.requestFullscreen().catch(() => setFull("css"));
+        else setFull("css");
+      } else if (m === "orbit" && full !== "off") {
+        if (document.fullscreenElement) void document.exitFullscreen();
+        setFull("off");
+      }
+    };
+  }, [full]);
 
   // Load three.js and build the scene
   useEffect(() => {
@@ -52,16 +373,23 @@ export default function HeroModel() {
     let gone = false;
     const canvas = canvasRef.current;
     import("./rlc/scene")
-      .then(({ createScene }) => {
+      .then(({ createScene, HOTSPOTS, getPlanMap, getDestinations }) => {
         if (gone || !canvas) return;
+        setHotspots(HOTSPOTS);
+        setNav({ plan: getPlanMap, places: getDestinations });
         sceneRef.current = createScene({
           canvas,
           panel: panelRef.current,
           theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
           reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-          walkOnDoubleClick: false,
+          projection: false,
           onReady: () => setStatus("ready"),
           onPhase: setPhase,
+          onState: (s) => {
+            setMode(s.mode);
+            if (s.mode !== "inside") setPlace(null); // however it was left, forget the place
+            followMode.current(s.mode);
+          },
           // The wheel was turned over the model: say how to zoom (a few times at most)
           onHint: () => {
             if (hintsShown.current >= 2 && !hintTimer.current) return;
@@ -89,6 +417,30 @@ export default function HeroModel() {
     };
   }, [armed]);
 
+  // The browser's full screen: follow it. Leaving it (Esc, or the browser's own controls) leaves the view too.
+  useEffect(() => {
+    const sync = () => {
+      const on = document.fullscreenElement === panelRef.current;
+      setFull((f) => (on ? "api" : f === "api" ? "off" : f));
+      if (!on && lastMode.current !== "orbit") sceneRef.current?.setMode("orbit");
+    };
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+  // The page's own full screen: Esc leaves the view, and the page under it does not scroll
+  useEffect(() => {
+    if (full !== "css") return;
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && sceneRef.current?.setMode("orbit");
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [full]);
+
   // Day in the light theme, night in the dark one
   useEffect(() => {
     if (theme) sceneRef.current?.setTheme(theme);
@@ -115,6 +467,35 @@ export default function HeroModel() {
     };
   }, [armed]);
 
+  // Look inside: the places' markers. The scene moves them every frame, keeping them clear of the buttons.
+  const ready = status === "ready";
+  const showMarkers = ready && mode === "inside";
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    const list = showMarkers
+      ? hotspots.flatMap((h) => {
+          const el = markerRefs.current.get(h.id);
+          return el ? [{ el, x: h.x, z: h.z }] : [];
+        })
+      : [];
+    // After the buttons and the note have changed, so the scene measures them again
+    const clear = [...(panelRef.current?.querySelectorAll<HTMLElement>("[data-keep-clear]") ?? [])];
+    scene.setMarkers(list, clear);
+  }, [showMarkers, hotspots, place, mode, full]);
+
+  // The street view's plan: the scene keeps it centred on you, and turns your arrow, while it is shown
+  const walking = ready && mode === "street" && nav !== null;
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene || !walking) return;
+    scene.setPlan(planRef.current, meRef.current);
+    return () => {
+      scene.setPlan(null, null);
+      for (const b of PAD) scene.press(b.key, false); // a button held down as the view changed
+    };
+  }, [walking]);
+
   if (!armed)
     return (
       <div className={`${PANEL} lg:hidden`}>
@@ -126,7 +507,7 @@ export default function HeroModel() {
           {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
           <img
             src="/home-scene.jpg"
-            alt="The Rolex Learning Center at EPFL, with the SAIL logo above it, as a 3D model"
+            alt="The Rolex Learning Center at EPFL as a 3D model"
             width={960}
             height={540}
             decoding="async"
@@ -144,19 +525,57 @@ export default function HeroModel() {
     );
   if (status === "fallback") return <HeroSketch />;
 
-  const ready = status === "ready";
   const step = phase ? STEPS.indexOf(phase) : -1;
   const building = phase !== null && phase !== "Complete";
+  const spot = showMarkers && place ? hotspots.find((h) => h.id === place) : undefined;
+  const isFull = full !== "off";
+  const shown = ready ? "fade-in" : "invisible";
+  const toggleMode = (m: Mode) => {
+    setPlace(null);
+    sceneRef.current?.setMode(mode === m ? "orbit" : m);
+  };
+  const visit = (id: string) => {
+    setPlace(id);
+    sceneRef.current?.flyTo(id);
+  };
+
+  // In a view: what you are looking at, and how to move
+  let note: { head: ReactNode; text: ReactNode } | null = null;
+  if (spot) note = { head: spot.label, text: spot.note };
+  else if (mode === "street")
+    note = {
+      head: "Street view",
+      text: (
+        <>
+          <span className="pointer-coarse:hidden">
+            Drag to look round. Click the ground or the plan to walk there, or use the arrow keys.
+          </span>
+          <span className="hidden pointer-coarse:inline">
+            Swipe to look round; tap the ground or the plan to walk there.
+          </span>
+        </>
+      ),
+    };
+  else if (mode === "inside")
+    note = {
+      head: "Look inside",
+      text: (
+        <>
+          The roof lifted off. Pick a place to fly to it
+          <span className="pointer-coarse:hidden">, or double-click the floor to walk there</span>.
+        </>
+      ),
+    };
 
   return (
-    <div ref={panelRef} className={PANEL}>
+    <div ref={panelRef} className={`${PANEL} ${isFull ? "fixed! inset-0 z-[100] m-0! border-0! bg-paper" : ""}`}>
       <div className="relative min-h-0 flex-1 touch-pan-y overflow-hidden bg-mist">
         <canvas
           ref={canvasRef}
           tabIndex={0}
           role="application"
           aria-roledescription="3D model"
-          aria-label="Rolex Learning Center at EPFL, built tile by tile, then turning slowly. Drag or use the arrow keys to turn it; plus and minus zoom."
+          aria-label="Rolex Learning Center at EPFL, built tile by tile, then turning slowly. Drag or use the arrow keys to turn it; plus and minus zoom. Double-click the ground to walk there."
           className={`absolute inset-0 size-full touch-pan-y transition-opacity duration-1000 focus-visible:outline-offset-[-3px] ${
             ready ? "opacity-100" : "opacity-0"
           }`}
@@ -174,6 +593,41 @@ export default function HeroModel() {
           </span>
         )}
 
+
+        {/* Hotspots: placed by the scene every frame (it writes their transform and data-state) */}
+        <div
+          className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+            showMarkers ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {hotspots.map((h) => (
+            <button
+              key={h.id}
+              ref={(node) => {
+                if (node) markerRefs.current.set(h.id, node);
+                else markerRefs.current.delete(h.id);
+              }}
+              type="button"
+              data-state="off"
+              onClick={() => visit(h.id)}
+              className="group pointer-events-auto absolute top-0 left-0 -mt-3 -ml-3 grid size-6 place-items-center focus-visible:outline-offset-0 data-[state=off]:invisible pointer-coarse:-mt-5 pointer-coarse:-ml-5 pointer-coarse:size-10"
+            >
+              <span
+                aria-hidden="true"
+                className={`size-2 bg-sail ring-[1.5px] ring-paper transition-transform duration-300 group-hover:scale-125 ${
+                  place === h.id ? "scale-150" : ""
+                }`}
+              />
+              <span
+                data-label
+                className="label absolute top-[calc(50%-9px)] left-[calc(50%+10px)] border-l border-sail bg-paper/90 px-1.5 py-[3px] text-left text-[10px] leading-[12px] whitespace-nowrap text-ink transition-opacity duration-300 group-data-[side=l]:right-[calc(50%+10px)] group-data-[side=l]:left-auto group-data-[side=l]:border-r group-data-[side=l]:border-l-0 group-data-[side=l]:text-right [[data-state=dot]:not(:hover):not(:focus-visible)>&]:opacity-0"
+              >
+                {h.label}
+              </span>
+            </button>
+          ))}
+        </div>
+
         {hint && (
           <span className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center px-5">
             <span className="fade-in label border border-rule bg-paper/90 px-3 py-2 text-center text-[10.5px] text-ink">
@@ -181,6 +635,65 @@ export default function HeroModel() {
             </span>
           </span>
         )}
+
+        {/* In a view: what it is and how to move (top left), and Back (top right) */}
+        {note && (
+          <p
+            data-keep-clear
+            aria-live="polite"
+            className="pointer-events-none absolute top-3 left-3 max-w-[min(300px,calc(100%-8.5rem))] border-l-2 border-sail bg-paper/85 py-1.5 pr-3 pl-3 text-[12.5px] leading-snug text-ink-2 backdrop-blur-[2px]"
+          >
+            <span key={`${mode}-${place}`} className="fade-in block" style={vars({ "--delay": "0ms" })}>
+              <span className="label block text-[10.5px] text-ink">{note.head}</span>
+              <span className="mt-0.5 block">{note.text}</span>
+            </span>
+          </p>
+        )}
+        {mode !== "orbit" && (
+          <button
+            type="button"
+            data-keep-clear
+            onClick={() => sceneRef.current?.setMode("orbit")}
+            className="fade-in label absolute top-3 right-3 flex h-10 items-center gap-2 border border-ink bg-paper/90 px-3 text-[10.5px] text-ink backdrop-blur-[2px] transition-colors hover:bg-paper"
+            style={vars({ "--delay": "0ms" })}
+          >
+            <span aria-hidden="true">←</span>
+            Back
+          </button>
+        )}
+
+        {/* Street view: the plan, with the walking buttons beside it from sm up */}
+        {walking && nav && (
+          <div
+            data-keep-clear
+            className="fade-in absolute top-16 right-3 flex items-end gap-2 sm:top-auto sm:bottom-3"
+            style={vars({ "--delay": "0ms" })}
+          >
+            <WalkPad
+              press={(k, down) => sceneRef.current?.press(k, down)}
+              className="hidden grid-cols-3 grid-rows-3 gap-1 sm:grid"
+            />
+            <Plan
+              map={nav.plan()}
+              places={nav.places()}
+              svgRef={planRef}
+              meRef={meRef}
+              onGo={(id) => sceneRef.current?.goTo(id)}
+              onWalk={(u, v) => sceneRef.current?.walkTo(-u, -v)}
+            />
+          </div>
+        )}
+
+        {/* The two views, in the corner */}
+        <div
+          data-keep-clear
+          role="group"
+          aria-label="Views"
+          className={`absolute bottom-3 left-3 flex flex-wrap gap-1.5 ${shown}`}
+        >
+          <Toggle on={mode === "street"} onClick={() => toggleMode("street")} long="Street view" short="Street view" />
+          <Toggle on={mode === "inside"} onClick={() => toggleMode("inside")} long="Look inside" short="Look inside" />
+        </div>
 
         {/* While it builds: a red rule along the bottom that grows with each step, then fades */}
         <span
@@ -192,6 +705,14 @@ export default function HeroModel() {
           }}
         />
       </div>
+
+      {/* Phones in the street view: the walking buttons in a row under the picture */}
+      {walking && (
+        <WalkPad
+          press={(k, down) => sceneRef.current?.press(k, down)}
+          className="flex w-full justify-center gap-1.5 border-t border-rule bg-paper py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:hidden"
+        />
+      )}
     </div>
   );
 }

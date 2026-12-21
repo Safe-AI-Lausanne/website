@@ -130,6 +130,8 @@ interface Options {
   onHint?: () => void;
   /** Double-clicking the ground walks there (the street view). Off where the page shows no way back to the orbit. */
   walkOnDoubleClick?: boolean;
+  /** The AI lens: the building read as a neural network, and the SAIL logo it lights in the sky. Off: never shown. */
+  projection?: boolean;
 }
 
 const AZ = 0.55; // from the north-west, looking south-east over the lake to the Alps
@@ -161,6 +163,7 @@ export function createScene({
   onState,
   onHint,
   walkOnDoubleClick = true,
+  projection = true,
 }: Options): SceneHandle {
   const panel = panelOpt ?? el.parentElement ?? el;
   const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -202,7 +205,7 @@ export function createScene({
   let complete = false;
   let mode: Mode = "orbit";
   let engaged = false;
-  let lensTarget = LENS_AMBIENT;
+  let lensTarget = projection ? LENS_AMBIENT : 0;
   let lensOn = false; // the page's AI lens button
   let roofK = 0; // 0 closed … 1 open, linear; eased when applied
   let roofGoal = 0;
@@ -454,6 +457,7 @@ export function createScene({
    * camera is still where it took it.
    */
   function setProjection(on: boolean, byItself = false) {
+    if (!projection) return;
     // Someone is using the camera: a drag, a pinch, keys, a zoom or a flight, or input in the last 3 s
     const inUse =
       drag !== null ||
@@ -1066,7 +1070,7 @@ export function createScene({
       complete = false;
       // A rebuild starts afresh: the lens comes back at its ambient level once the building stands
       lensOn = false;
-      lensTarget = LENS_AMBIENT;
+      lensTarget = projection ? LENS_AMBIENT : 0;
       applyLens();
       introCamera = !reducedMotion;
       flight = null;
