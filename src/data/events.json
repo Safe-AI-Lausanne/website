@@ -1,6 +1,6 @@
 {
   "source": "luma-json",
-  "fetchedAt": "2026-12-07T12:24:27.592Z",
+  "fetchedAt": "2026-12-21T16:04:26.377Z",
   "events": [
     {
       "id": "evt-IyYJDKG8cVHXqV0",
@@ -229,13 +229,13 @@
     {
       "id": "evt-SyFSui0tVItePzA",
       "name": "AI Safety Christmas Meetup",
-      "startAt": "2026-12-15T17:00:00.000Z",
-      "endAt": "2026-12-15T20:00:00.000Z",
+      "startAt": "2026-12-15T17:15:00.000Z",
+      "endAt": "2026-12-15T19:45:00.000Z",
       "timezone": "Europe/Zurich",
       "url": "https://luma.com/8xv7arkn",
-      "coverUrl": "https://images.lumacdn.com/uploads/gy/746e4123-0df8-4843-b907-dd067c58ffc8.png",
-      "location": "EPFL - Swiss Federal Technology Institute of Lausanne, CO building, 1st floor hall (next to auditorium CO1). The apéro and meetup are in the hall, just drop by.",
-      "description": "Let's wrap up the year together! Safe AI Lausanne is hosting a Christmas meetup and apéro at EPFL for anyone curious about AI safety.\n\nThere's no fixed agenda: just pop by whenever suits you, grab some pizza and drinks, and chat with the community. It's a nice chance to meet people interested in AI safety and hear what we have planned for next semester.\n\nWhere: the hall on the 1st floor of the CO building (next to auditorium CO1). That's where the apéro and meetup will be.\n\nIt's free and open to everyone at EPFL, no background needed. Please register so we know how much pizza to order!",
+      "coverUrl": "https://images.lumacdn.com/uploads/b5/08ce1884-3da5-4b04-b53b-d907a51c93ed.png",
+      "location": "EPFL - Swiss Federal Technology Institute of Lausanne, CO building, EPFL. The SAIL intro talk (18:15) is in auditorium CO1; the apéro and networking (from 18:45) are in the 1st floor hall next to CO1.",
+      "description": "Let's wrap up the year together! Safe AI Lausanne is hosting a Christmas meetup and apéro at EPFL for anyone curious about AI safety.\n\n18:15 – 18:45, auditorium CO1: a short 30-minute introduction to SAIL: who we are, what we do, and what we have planned for next semester.\n\n18:45 – 20:45, 1st floor hall of the CO building (next to CO1): apéro and free networking. Pizza and drinks will be provided!\n\nIt's free and open to everyone at EPFL, no background needed. Please register so we know how much pizza to order!",
       "calendarId": "cal-UkfZ6ju1mKE7Qic",
       "tickets": {
         "free": true,
