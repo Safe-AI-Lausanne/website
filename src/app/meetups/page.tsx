@@ -8,13 +8,13 @@ import {
   FollowBand,
   NextUp,
   PastEvents,
-  Rhythm,
   RhythmMark,
   Sequence,
 } from "@/components/activity-page";
 import { allEvents, builtAt } from "@/lib/events";
-import { site } from "@/content/site";
-import { activities, rhythm } from "@/content/activities";
+import { site, telegramCta } from "@/content/site";
+import { activities } from "@/content/activities";
+import { MeetupTable } from "@/components/activities-overview";
 
 const path = "/meetups";
 const meetups = activities.find((a) => a.href === path)!;
@@ -41,11 +41,15 @@ export default function MeetupsPage() {
           <>
             <Button href={site.links.luma}>See the dates on Luma</Button>
             <Button href={site.links.telegram} variant="text">
-              Join Telegram
+              {telegramCta}
             </Button>
           </>
         }
-        media={<Rhythm own={path} caption={rhythm} />}
+        media={
+          <div className="group relative aspect-[4/3] w-full overflow-hidden bg-mist">
+            <MeetupTable />
+          </div>
+        }
       />
 
       <FactStrip

@@ -153,7 +153,7 @@ const fill = (color: string): CSSProperties => ({
  * Meetups: a table with people (squares) around it, on a dotted floor. Two seats are free;
  * on hover two more people walk over and take them.
  */
-function MeetupTable() {
+export function MeetupTable() {
   const S = 16; // a person
   const seat = (cx: number, cy: number) => ({
     x: cx - S / 2,

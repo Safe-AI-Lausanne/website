@@ -76,6 +76,3 @@ export const sailMembers: string[] = [
   "Joshua Cohen-Dumani",
   "Léo Gabriel Paoletti",
 ];
-
-// The application form for semester projects at EPFL labs.
-export const projectApplicationUrl = "https://forms.gle/fvNgDCeLV69k29FA7";

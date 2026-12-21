@@ -206,6 +206,12 @@
   .group:hover .text-action {
     background-size: 100% 1px;
   }
+  /* On touch screens, text links get a 44px tall target (the text stays where it is) */
+  @media (pointer: coarse) {
+    .text-action {
+      min-height: 2.75rem;
+    }
+  }
   .text-action .arrow {
     @apply text-sail-ink transition-transform duration-300;
   }

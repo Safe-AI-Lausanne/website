@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Blocks, Button, InfoRows, LogoMarquee, PageHeader, PersonCard, Section } from "@/components/blocks";
-import { funders, home, site, volunteerCall } from "@/content/site";
+import { funders, home, site, telegramCta, volunteerCall } from "@/content/site";
 import { partners, team } from "@/content/people";
 
 const path = "/about";
@@ -132,7 +132,7 @@ export default function AboutPage() {
                   <a href={home.url} {...ext}>
                     {home.name}
                   </a>
-                  , Lausanne. EPFL is where we hold our events and where our members do their research projects.
+                  , Lausanne. EPFL is where we hold our events.
                 </>
               ),
             },
@@ -180,7 +180,7 @@ export default function AboutPage() {
               label: "Telegram",
               value: (
                 <a href={site.links.telegram} {...ext}>
-                  Community group
+                  {telegramCta}
                 </a>
               ),
             },

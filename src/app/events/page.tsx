@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { eventsJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { EventsArchive } from "@/components/events";
-import { NextUp, Rhythm } from "@/components/activity-page";
+import { NextUp } from "@/components/activity-page";
 import { StayInTheLoop, SubscribeLinks } from "@/components/Luma";
 import { PageHeader, RowList, Section } from "@/components/blocks";
 import { allEvents, builtAt } from "@/lib/events";
-import { activities, rhythm } from "@/content/activities";
+import { activities, datesOnLuma } from "@/content/activities";
 
 const path = "/events";
 
@@ -46,19 +46,15 @@ export default function EventsPage() {
         />
       </Section>
 
-      <Section index={2} label="The schedule" title="Four months at SAIL, week by week.">
-        <Rhythm caption={rhythm} wide />
-        <div className="mt-14">
-          <p className="label mb-3">Times and places</p>
-          <RowList
-            items={activities.map((a) => ({
-              title: a.name,
-              text: a.when,
-              href: a.href,
-              meta: <span className="label hidden text-sail-ink sm:inline">{a.cadence}</span>,
-            }))}
-          />
-        </div>
+      <Section index={2} label="How often" title="When and where.">
+        <RowList
+          items={activities.map((a) => ({
+            title: a.name,
+            text: a.when ?? `${a.cadence}. ${datesOnLuma}`,
+            href: a.href,
+            meta: <span className="label hidden text-sail-ink sm:inline">{a.cadence}</span>,
+          }))}
+        />
       </Section>
 
       <EventsArchive events={allEvents} builtAt={builtAt} limit={6} label="Recent events" index={3} />

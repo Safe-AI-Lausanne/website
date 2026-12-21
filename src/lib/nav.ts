@@ -8,10 +8,10 @@ export type MenuItem = NavItem & {
   children?: MenuItem[];
 };
 
-/** Under "Activities": each activity, then every event */
+/** Under "Activities": the overview, then each activity */
 export const activitiesMenu: MenuItem[] = [
+  { href: "/activities", label: "All activities", note: "How they fit together, and where to start" },
   ...activities.map((a) => ({ href: a.href, label: a.name, note: a.short })),
-  { href: "/events", label: "All events", note: "What's coming up, and what we've done" },
 ];
 
 export const mainNav: MenuItem[] = nav.map((item) =>

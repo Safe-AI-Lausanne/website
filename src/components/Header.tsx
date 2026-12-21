@@ -48,11 +48,12 @@ export default function Header() {
     setShut(true);
   };
 
-  // The mobile menu: every item, with the drop-downs' items indented under theirs
-  const mobileItems: (MenuItem & { sub?: boolean })[] = [
-    ...mainNav.flatMap((item) => [item, ...(item.children ?? []).map((c) => ({ ...c, sub: true }))]),
-    navCta,
-  ];
+  // The mobile menu: every item, with the drop-downs' items (but the overview, which is their
+  // parent) indented under theirs. The call to action comes first, as a button.
+  const mobileItems: (MenuItem & { sub?: boolean })[] = mainNav.flatMap((item) => [
+    item,
+    ...(item.children ?? []).filter((c) => c.href !== item.href).map((c) => ({ ...c, sub: true })),
+  ]);
 
   const underline = (on: boolean) => (
     <span
@@ -202,6 +203,22 @@ export default function Header() {
         }`}
       >
         <div className="min-h-0 overflow-hidden">
+          <div
+            className={`wrap pt-4 transition-[opacity,translate] duration-500 ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}
+            style={{ transitionDelay: open ? "40ms" : "0ms" }}
+          >
+            <Link
+              href={navCta.href}
+              onClick={() => setOpen(false)}
+              aria-current={isActive(navCta.href) ? "page" : undefined}
+              className="btn btn-primary w-full justify-between"
+            >
+              {navCta.label}{" "}
+              <span aria-hidden="true" className="arrow">
+                →
+              </span>
+            </Link>
+          </div>
           <ul className="wrap pt-2 pb-6">
             {mobileItems.map((item, i) => (
               <li
@@ -213,11 +230,14 @@ export default function Header() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`flex items-center justify-between border-b border-rule ${
+                  className={`flex items-center justify-between gap-4 border-b border-rule ${
                     item.sub ? "py-3 pl-5 text-[17px]" : "py-4 font-display text-[22px] font-medium"
-                  } ${isActive(item.href) || item === navCta ? "text-sail-ink" : ""}`}
+                  } ${isActive(item.href) ? "text-sail-ink" : ""}`}
                 >
-                  {item.label}
+                  <span>
+                    {item.label}
+                    {item.sub && item.note && <span className="mt-0.5 block text-[13.5px] text-ink-2">{item.note}</span>}
+                  </span>
                   <span aria-hidden="true" className="text-[18px] text-ink-2">
                     →
                   </span>

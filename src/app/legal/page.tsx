@@ -49,8 +49,8 @@ export default function LegalPage() {
       <Section id="notice" index={1} label="Legal notice">
         <div className="max-w-3xl" data-reveal>
           <p>
-            This website ({site.url.replace("https://", "")}) is published by {site.name} (SAIL), a student group and a
-            commission of {legal.organisation}. {legal.organisation} is responsible for the website.
+            This website ({site.url.replace("https://", "")}) is published by {site.name} (SAIL), an AI safety community in
+            Lausanne and a commission of {legal.organisation}. {legal.organisation} is responsible for the website.
           </p>
         </div>
         <div className="mt-10 max-w-4xl">
@@ -108,8 +108,8 @@ export default function LegalPage() {
           />
         </div>
         <p className="mt-8 max-w-3xl text-ink-2" data-reveal>
-          SAIL is a student group that meets at EPFL. This website is run by SAIL, not by EPFL, and EPFL is not
-          responsible for its content.
+          SAIL is an AI safety community that meets at EPFL. This website is run by SAIL, not by EPFL, and EPFL is
+          not responsible for its content.
         </p>
       </Section>
 
@@ -175,13 +175,9 @@ export default function LegalPage() {
           <p>
             The volunteer form, the speaker form for the AI Safety Series and the form to join our Telegram group are
             SAIL Forms: your answers are stored in SAIL Mail, SAIL’s own system hosted on Cloudflare (its servers may be
-            outside Switzerland). The speaker form can email you a copy of your answers. The project application form is
-            a Google Form: answers to it are stored by Google (see the{" "}
-            <a href="https://policies.google.com/privacy" {...ext}>
-              Google Privacy Policy
-            </a>
-            ). Only the SAIL team sees your answers. We use them only to select and coordinate volunteers and speakers,
-            to add you to our Telegram group or to match you with a project, and keep them{" "}
+            outside Switzerland). The speaker form can email you a copy of your answers. Only the SAIL team sees your
+            answers. We use them only to select and coordinate volunteers and speakers, or to add you to our Telegram
+            group, and keep them{" "}
             {legal.formRetention ?? <ToConfirm>how long answers are kept</ToConfirm>}.
           </p>
 

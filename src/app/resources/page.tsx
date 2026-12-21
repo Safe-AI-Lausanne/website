@@ -35,8 +35,8 @@ export default function ResourcesPage() {
       >
         <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
           <Button href="/reading-group">See the reading group</Button>
-          <Button href={site.links.telegram} variant="text">
-            Ask on Telegram
+          <Button href={`mailto:${site.email}?subject=${encodeURIComponent("A question about AI safety")}`} variant="text">
+            Ask us by email
           </Button>
         </div>
       </Section>

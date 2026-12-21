@@ -15,7 +15,7 @@ import { Fragment, useId, useSyncExternalStore, type CSSProperties, type ReactNo
 import { nameMatches, type EventMatch, type SailEvent } from "@/lib/luma";
 import { useLiveEvents } from "@/lib/live-events";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { site } from "@/content/site";
+import { nextSeason, site, telegramCta } from "@/content/site";
 import { cycle, MONTHS_SHOWN, WEEKS_PER_MONTH, type Activity } from "@/content/activities";
 import { followLinks } from "./Luma";
 import { eventKind, PastRow, UpcomingRow } from "./events";
@@ -140,13 +140,19 @@ export function ActivityHero({
   const detail = whenDetail(cadence, when);
   return (
     <header className="relative">
-      <JsonLd data={breadcrumbJsonLd(name, path)} />
+      <JsonLd data={breadcrumbJsonLd(name, path, { name: "Activities", path: "/activities" })} />
       <div className="wrap pt-7 pb-14 sm:pb-16 lg:pb-20">
         <nav aria-label="Breadcrumb" className="fade-in text-[13px] text-ink-2">
           <ol className="flex items-center gap-2">
             <li>
               <Link href="/" className="transition-colors hover:text-sail-ink">
                 SAIL
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/activities" className="transition-colors hover:text-sail-ink">
+                Activities
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -272,7 +278,6 @@ export function PaperStackFigure({
   caption?: ReactNode;
 }) {
   const [first, ...rest] = papers;
-  const date = (iso: string) => iso.split("-").reverse().join(".");
   if (!first) return null;
   return (
     <figure>
@@ -287,7 +292,6 @@ export function PaperStackFigure({
               <Checker className="shrink-0" />
               {label}
             </span>
-            <span className="tabular-nums">{date(first.date)}</span>
           </p>
           <p className="mt-[3.5cqw] font-display text-[max(18px,5.2cqw)] leading-[1.08] font-semibold tracking-[-0.02em]">
             {first.title}
@@ -297,9 +301,8 @@ export function PaperStackFigure({
             {rest.slice(0, 4).map((p) => (
               <li
                 key={p.date + p.title}
-                className="grid grid-cols-[7em_minmax(0,1fr)] gap-x-[0.75em] border-t border-rule py-[1.7cqw] text-[max(12px,2.1cqw)] leading-snug"
+                className="border-t border-rule py-[1.7cqw] text-[max(12px,2.1cqw)] leading-snug"
               >
-                <span className="text-ink-2 tabular-nums">{date(p.date)}</span>
                 <span className="line-clamp-1 font-medium">{p.title}</span>
               </li>
             ))}
@@ -661,13 +664,14 @@ export function NextUp({
       >
         <p className="label text-sail-ink">Next {noun}</p>
         <h3 className="mt-3 text-[clamp(26px,2.6vw,36px)] leading-[1.1]">Date to be announced.</h3>
+        {nextSeason && <p className="mt-4 max-w-xl font-semibold">{nextSeason}</p>}
         <p className="mt-4 max-w-xl text-ink-2">{emptyText}</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Button href={site.links.luma} variant="outline">
             Subscribe on Luma
           </Button>
           <Button href={site.links.telegram} variant="text">
-            Join Telegram
+            {telegramCta}
           </Button>
           <Button href={site.links.googleCalendar} variant="text">
             Add to Google Calendar

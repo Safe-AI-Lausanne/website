@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { nameMatches, type EventMatch, type SailEvent } from "@/lib/luma";
 import { useLiveEvents } from "@/lib/live-events";
-import { site } from "@/content/site";
+import { nextSeason, site, telegramCta } from "@/content/site";
 import { eventKinds } from "@/content/event-kinds";
 import { Button, SectionRule, Tag } from "./blocks";
 
@@ -160,6 +160,7 @@ function NothingScheduled() {
     <div className="border-t border-rule py-7" data-reveal>
       <p className="font-display text-[22px] font-semibold">Nothing scheduled right now.</p>
       <p className="mt-2 max-w-xl text-ink-2">
+        {nextSeason && <strong className="font-semibold text-ink">{nextSeason} </strong>}
         New dates are published on Luma and announced on Telegram. Subscribe to the calendar and you will hear first.
       </p>
       <p className="mt-5 flex flex-wrap gap-x-7 gap-y-3">
@@ -167,7 +168,7 @@ function NothingScheduled() {
           Subscribe on Luma
         </Button>
         <Button href={site.links.telegram} variant="text">
-          Join Telegram
+          {telegramCta}
         </Button>
       </p>
     </div>

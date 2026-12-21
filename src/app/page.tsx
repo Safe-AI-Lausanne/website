@@ -58,6 +58,11 @@ export default function Home() {
         label="Why it matters"
         title="AI is getting more capable faster than we are learning to make it safe."
         lead="Frontier AI systems improve every year and are already used by millions of people. Keeping them reliable, honest and under human control is one of the most important technical problems of our time."
+        aside={
+          <Button href="/resources" variant="text">
+            New to AI safety? Start here
+          </Button>
+        }
       >
         <Blocks
           items={[
@@ -70,8 +75,8 @@ export default function Home() {
               text: "Far fewer researchers work on making AI interpretable, robust and controllable than on making it more capable.",
             },
             {
-              title: "Students can contribute now",
-              text: "Evaluations, interpretability and robustness all have open problems that students can work on. Our members have already published at top venues.",
+              title: "Newcomers can contribute now",
+              text: "Evaluations, interpretability and robustness all have open problems that newcomers can work on. Our members have already published at top venues.",
             },
           ]}
         />

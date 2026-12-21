@@ -12,19 +12,23 @@ export const faqs: Faq[] = [
     a: "No. Many members started with no background. The reading group and our discussions are designed for learning, and the Resources page lists good places to start.",
   },
   {
-    q: "How much time does it take?",
-    a: "As much or as little as you like. Reading group sessions last about 1.5 hours every other week. There is a talk and a meetup each month, and research projects vary in commitment.",
+    q: "Does it cost anything?",
+    a: "No. All SAIL events are free, and you don't need to be a member.",
   },
   {
-    q: "Can I get academic credit?",
-    a: "Research projects with partner labs can count as semester projects or Master's theses. Check with your programme coordinator and the supervising professor.",
+    q: "What language are the events in?",
+    a: "English.",
+  },
+  {
+    q: "How much time does it take?",
+    a: "As much or as little as you like. Reading group sessions last about 1.5 hours every other week, and there is a talk and a meetup each month. Come to whichever suits you.",
   },
   {
     q: "I'm not at EPFL. Can I still take part?",
-    a: "Yes. We meet at EPFL but welcome visitors and remote participation where possible, and our Telegram group is open to anyone interested in AI safety.",
+    a: "Yes. We meet at EPFL, and our events and our Telegram group are open to anyone interested in AI safety.",
   },
   {
-    q: "I have a research idea. Who do I talk to?",
-    a: "Share it in the Telegram group, bring it to an event or email us. We can help you find collaborators or a supervisor.",
+    q: "How do I join the Telegram group?",
+    a: "Ask for the link with the short form on this page, or ask us in person at an event. We reply within 5 working days. The form keeps spam out of the group.",
   },
 ];

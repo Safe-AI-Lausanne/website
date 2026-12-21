@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { Blocks, Button, Faq, InfoRows, NumberedSteps, PageHeader, RowList, Section } from "@/components/blocks";
-import { site, volunteerCall } from "@/content/site";
+import { site, telegramCta, volunteerCall } from "@/content/site";
 import { faqs } from "@/content/faq";
 
 const path = "/contact";
@@ -10,55 +11,68 @@ const path = "/contact";
 export const metadata: Metadata = pageMetadata({
   title: "Get involved",
   description:
-    "Ways to join SAIL: come to an event, join the reading group, start a research project or volunteer with us. No background in AI safety needed.",
+    "Ways to join SAIL: come to an event, join the reading group, give a talk or volunteer with us. Free, in English, and no background in AI safety needed.",
   path,
 });
 
 const ext = { target: "_blank", rel: "noopener noreferrer", className: "link" } as const;
 
 export default function ContactPage() {
+  const partnerMail = `mailto:${site.email}?subject=${encodeURIComponent("Working together with SAIL")}`;
   return (
     <>
       <PageHeader
         crumb="Get involved"
         path={path}
         title="There’s a place for you, whatever your background."
-        lead="Most members started with no background in AI safety. The easiest first step is to join the Telegram group and come to an event."
+        lead="Most members started with no background in AI safety. The easiest first step is to come to an event: they are free, in English and open to everyone."
         actions={
           <>
-            <Button href={site.links.telegram}>Join Telegram</Button>
-            <Button href={`mailto:${site.email}`} variant="text">
-              Email us
+            <Button href="/events">See upcoming events</Button>
+            <Button href={site.links.telegram} variant="text">
+              {telegramCta}
             </Button>
           </>
         }
       />
 
-      {volunteerCall && (
-        <Section index={1} label="Volunteer" title={volunteerCall.title} lead={volunteerCall.text}>
-          <Button href={volunteerCall.formUrl} variant="text">
-            Fill in the volunteer form
-          </Button>
-        </Section>
-      )}
-
-      <Section index={2} label="How to start">
+      <Section id="start" index={1} label="How to start">
         <NumberedSteps
           steps={[
-            { title: "Join the Telegram group", text: "Announcements, papers and discussion all happen there. Ask for the link with a short form, or in person at an event." },
             {
               title: "Come to an event",
-              text: "A reading-group session, a talk or a meetup is a good first step. Upcoming dates are on the Events page.",
+              text: (
+                <>
+                  A reading-group session, a talk or a meetup is a good first step. They are free and in English.
+                  Upcoming dates are on the{" "}
+                  <Link href="/events" className="link">
+                    Events page
+                  </Link>
+                  .
+                </>
+              ),
+            },
+            {
+              title: "Join the Telegram group",
+              text: (
+                <>
+                  Announcements, papers and discussion all happen there.{" "}
+                  <a href={site.links.telegram} {...ext}>
+                    Ask for the link with a short form
+                  </a>{" "}
+                  (we reply within 5 working days), or ask us in person at an event.
+                </>
+              ),
             },
             {
               title: "Find your thing",
-              text: "Keep coming to the reading group and the AI Safety Series, or start a research project.",
+              text: "Keep coming to the reading group, the talks and the meetups, or help run SAIL as a volunteer.",
             },
           ]}
         />
       </Section>
 
-      <Section index={3} label="Ways in">
+      <Section id="ways-in" index={2} label="Ways in">
         <RowList
           items={[
             {
@@ -73,9 +87,9 @@ export default function ContactPage() {
             },
             { title: "Meetups", text: "Relaxed evenings with no agenda, every month.", href: "/meetups" },
             {
-              title: "Research",
-              text: "Selected papers by SAIL members on AI safety.",
-              href: "/projects",
+              title: "Give a talk",
+              text: "Working on AI safety? Propose a talk for the AI Safety Series with a short form.",
+              href: site.links.speakerForm,
             },
             {
               title: "Help run SAIL",
@@ -86,22 +100,36 @@ export default function ContactPage() {
         />
       </Section>
 
-      <Section index={4} label="Questions">
-        <JsonLd data={faqJsonLd(faqs)} />
-        <Faq items={faqs} />
-      </Section>
+      {volunteerCall && (
+        <Section id="volunteer" index={3} label="Volunteer" title={volunteerCall.title} lead={volunteerCall.text}>
+          <Button href={volunteerCall.formUrl} variant="text">
+            Fill in the volunteer form
+          </Button>
+        </Section>
+      )}
 
-      <Section index={5} label="For organisations" title="Researchers, labs and other groups.">
+      <Section
+        id="organisations"
+        index={volunteerCall ? 4 : 3}
+        label="For organisations"
+        title="Researchers, labs and other groups."
+        lead="Want to give a talk, host an event or do something together? Write to us."
+        aside={
+          <Button href={partnerMail} variant="text">
+            Email us about working together
+          </Button>
+        }
+      >
         <Blocks
           cols={4}
           items={[
             {
               title: "Academic institutions",
-              text: "Visiting researchers, talks and joint projects, especially interdisciplinary ones.",
+              text: "Visiting researchers and talks, especially interdisciplinary ones.",
             },
             {
               title: "Industry",
-              text: "Applied research projects and internships that connect research with deployment.",
+              text: "Talks and events that connect research with practice.",
             },
             { title: "NGOs and policy", text: "Work on AI governance, policy and societal impact." },
             {
@@ -112,7 +140,12 @@ export default function ContactPage() {
         />
       </Section>
 
-      <Section index={6} label="Contact">
+      <Section id="faq" index={volunteerCall ? 5 : 4} label="Questions">
+        <JsonLd data={faqJsonLd(faqs)} />
+        <Faq items={faqs} />
+      </Section>
+
+      <Section id="contact" index={volunteerCall ? 6 : 5} label="Contact">
         <InfoRows
           rows={[
             {
@@ -127,7 +160,7 @@ export default function ContactPage() {
               label: "Telegram",
               value: (
                 <a href={site.links.telegram} {...ext}>
-                  Community group
+                  {telegramCta}
                 </a>
               ),
             },

@@ -9,13 +9,12 @@ import {
   NextUp,
   PastEvents,
   PhotoFigure,
-  Rhythm,
   RhythmMark,
   SplitSection,
 } from "@/components/activity-page";
 import { allEvents, builtAt } from "@/lib/events";
 import { site } from "@/content/site";
-import { activities, rhythm } from "@/content/activities";
+import { activities } from "@/content/activities";
 
 const path = "/ai-safety-series";
 const series = activities.find((a) => a.href === path)!;
@@ -58,8 +57,8 @@ export default function AiSafetySeriesPage() {
         actions={
           <>
             <Button href={site.links.luma}>See the dates on Luma</Button>
-            <Button href={site.links.telegram} variant="text">
-              Join Telegram
+            <Button href={site.links.speakerForm} variant="text">
+              Propose a talk
             </Button>
           </>
         }
@@ -110,22 +109,18 @@ export default function AiSafetySeriesPage() {
         />
       </Section>
 
-      <Section index={2} label="The schedule" title="Where the talks fit in.">
-        <Rhythm own={path} caption={rhythm} wide />
-      </Section>
-
       <PastEvents
         events={allEvents}
         builtAt={builtAt}
         match={series.match}
-        index={3}
+        index={2}
         label="Past talks"
         noun="talk"
         photos={pastPhotos}
       />
 
       <SplitSection
-        index={4}
+        index={3}
         label="Get involved"
         title="Who should we hear from next?"
         lead={
@@ -151,12 +146,12 @@ export default function AiSafetySeriesPage() {
             },
             {
               title: "Give a talk",
-              text: "Working on AI safety yourself? Interested? Please fill in this form.",
+              text: "Working on AI safety yourself? Interested? Please fill in this short form.",
               href: site.links.speakerForm,
             },
             {
               title: "Bring a friend",
-              text: "Talks are open to everyone. No background needed to come and listen.",
+              text: "Talks are free, in English and open to everyone: send them the date on Luma.",
               href: site.links.luma,
             },
           ]}

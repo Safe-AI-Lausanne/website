@@ -7,7 +7,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.sailausanne.ch",
   // Used for search results, link previews and the web app manifest (not shown on the pages).
   description:
-    "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne: a reading group, expert talks and meetups, and help to start research projects.",
+    "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne: a reading group, expert talks and meetups, free and open to everyone.",
   // Google Search Console: the code from its "HTML tag" verification (the content="..." part). Empty: none.
   googleVerification: "",
   // Delivered by a SAIL Mail routing rule (Settings → Domain routing) to the inbox it names
@@ -34,6 +34,16 @@ export const site = {
   },
 };
 
+/** The one wording for the Telegram links: they open a short form that asks for the invite */
+export const telegramCta = "Get the Telegram link";
+export const telegramHint = "A short form: we reply within 5 working days, or ask us at an event.";
+
+/**
+ * Shown when Luma has no coming event (Events page, home page, each activity's "next date").
+ * Set it to null when there is nothing to say.
+ */
+export const nextSeason: string | null = "We’re back in February 2027 with a kickoff event. Its date will be on Luma soon.";
+
 // Where SAIL is based, and who funds it. Shown in the footer and on the About page.
 export const home = { name: "EPFL", url: "https://www.epfl.ch" };
 
@@ -54,17 +64,17 @@ export const funders: { name: string; note?: string; url: string; about: string 
 // Call for volunteers on the home page and the Get involved page. Set to null to hide it.
 export const volunteerCall: { title: string; text: string; formUrl: string } | null = {
   title: "We’re looking for volunteers for next semester",
-  text: "Help us organise events, run the reading group or reach more students. No experience needed.",
+  text: "Help us organise events, run the reading group or reach more people in Lausanne. No experience needed.",
   // SAIL Forms (run on SAIL Mail)
   formUrl: "https://forms.sailausanne.ch/sail-volunteer",
 };
 
 export type NavItem = { href: string; label: string };
 
-// The main menu. "Activities" opens a menu of the activities (src/content/activities.ts) and the events.
+// The main menu (the logo leads home). "Activities" opens a menu of the activities (src/content/activities.ts).
 export const nav: NavItem[] = [
-  { href: "/", label: "Home" },
   { href: "/activities", label: "Activities" },
+  { href: "/events", label: "Events" },
   { href: "/projects", label: "Research" },
   { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },

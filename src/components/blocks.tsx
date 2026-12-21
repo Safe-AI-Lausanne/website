@@ -49,7 +49,7 @@ export function SmartLink({
 export function Arrow({ href }: { href: string }) {
   return (
     <span aria-hidden="true" className="arrow">
-      {href.startsWith("http") ? "↗" : "→"}
+      {href.startsWith("http") ? "↗" : href.startsWith("mailto:") ? "✉\uFE0E" : "→"}
     </span>
   );
 }
@@ -366,7 +366,11 @@ export function Section({
       <div className="wrap">
         <SectionRule>
           <Label className={title ? "label" : "label font-sans leading-[1.6]"} data-reveal>
-            {index !== undefined && <span className="mr-2 text-sail-ink tabular-nums">{pad(index)}</span>}
+            {index !== undefined && (
+              <span aria-hidden="true" className="mr-2 text-sail-ink tabular-nums">
+                {pad(index)}
+              </span>
+            )}
             {label}
           </Label>
         </SectionRule>
@@ -512,7 +516,7 @@ export function RowList({ items, numbered = true }: { items: RowItem[]; numbered
                   aria-hidden="true"
                   className="text-[18px] leading-none text-ink transition duration-300 group-hover:translate-x-1 group-hover:text-sail-ink"
                 >
-                  {item.href.startsWith("http") ? "↗" : "→"}
+                  {item.href.startsWith("http") ? "↗" : item.href.startsWith("mailto:") ? "✉\uFE0E" : "→"}
                 </span>
               )}
             </span>

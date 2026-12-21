@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
 import { eventsJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import { Button, ResourceList, RowList, Section } from "@/components/blocks";
+import { Button, RowList, Section } from "@/components/blocks";
 import {
   ActivityHero,
   FactStrip,
   FollowBand,
   NextUp,
   PaperStackFigure,
-  Rhythm,
   RhythmMark,
   Sequence,
   SplitSection,
 } from "@/components/activity-page";
 import { allEvents, builtAt } from "@/lib/events";
-import { site } from "@/content/site";
-import { activities, rhythm } from "@/content/activities";
+import { site, telegramCta } from "@/content/site";
+import { activities } from "@/content/activities";
 import { papersRead } from "@/content/reading-group";
-import { resourceGroups } from "@/content/resources";
 
 const path = "/reading-group";
 const group = activities.find((a) => a.href === path)!;
@@ -35,7 +33,6 @@ const swissDate = (iso: string) => iso.split("-").reverse().join(".");
 const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export default function ReadingGroupPage() {
-  const startHere = resourceGroups[0];
   return (
     <>
       <ActivityHero
@@ -48,7 +45,7 @@ export default function ReadingGroupPage() {
         lead="Every other Wednesday during the semester we read a recent AI safety paper and talk it through. Newcomers and experts are equally welcome."
         actions={
           <>
-            <Button href={site.links.telegram}>Get the next paper on Telegram</Button>
+            <Button href={site.links.telegram}>{telegramCta}</Button>
             <Button href={site.links.luma} variant="text">
               Register on Luma
             </Button>
@@ -84,11 +81,7 @@ export default function ReadingGroupPage() {
         />
       </Section>
 
-      <Section index={2} label="The schedule" title="Where the reading group fits in.">
-        <Rhythm own={path} caption={rhythm} wide />
-      </Section>
-
-      <Section index={3} label="How it works" title="Read the paper, then come and discuss it.">
+      <Section index={2} label="How it works" title="Read the paper, then come and discuss it.">
         <Sequence
           steps={[
             { title: "Join the Telegram group", text: "The paper for each session is announced there." },
@@ -99,7 +92,7 @@ export default function ReadingGroupPage() {
         />
       </Section>
 
-      <Section index={4} label="Papers we’ve read" title="Recent sessions.">
+      <Section index={3} label="Papers we’ve read" title="Papers we’ve discussed.">
         <ol className="border-t border-rule">
           {papersRead.map((p) => (
             <li key={p.url} className="border-b border-rule" data-reveal>
@@ -123,24 +116,24 @@ export default function ReadingGroupPage() {
         </p>
       </Section>
 
-      {startHere && (
-        <SplitSection
-          index={5}
-          label="New to the field?"
-          title="Good reading before your first session."
-          lead="No background is needed to join. If you would like some context first, start here."
-        >
-          <ResourceList items={startHere.items} numbered />
-        </SplitSection>
-      )}
+      <Section
+        index={4}
+        label="New to the field?"
+        title="No background is needed to join."
+        lead="If you would like some context before your first session, our Resources page has a short list to read in order."
+      >
+        <Button href="/resources" variant="text">
+          Start with the Resources page
+        </Button>
+      </Section>
 
       <SplitSection
-        index={6}
+        index={5}
         label="Get involved"
         title="Which paper should we read next?"
         lead={
           <>
-            Suggest a paper, or present one yourself. Post it in the Telegram group or write to us at{" "}
+            Suggest a paper, or present one yourself: write to us at{" "}
             <a href={`mailto:${site.email}`} className="link">
               {site.email}
             </a>
@@ -152,8 +145,8 @@ export default function ReadingGroupPage() {
           items={[
             {
               title: "Suggest a paper",
-              text: "Found something worth discussing? Share it in the Telegram group.",
-              href: site.links.telegram,
+              text: "Found something worth discussing? Send it to us by email.",
+              href: `mailto:${site.email}?subject=${encodeURIComponent("Reading group: a paper to suggest")}`,
             },
             {
               title: "Present a paper",

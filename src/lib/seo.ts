@@ -192,14 +192,17 @@ export function eventsJsonLd(events: SailEvent[], builtAt: string, opts: { match
 }
 
 /** The visible breadcrumb of an inner page: SAIL (home) / page name. */
-export function breadcrumbJsonLd(name: string, path: string) {
+/** SAIL › (parent ›) this page */
+export function breadcrumbJsonLd(name: string, path: string, parent?: { name: string; path: string }) {
+  const trail = [
+    { name: site.shortName, item: site.url },
+    ...(parent ? [{ name: parent.name, item: `${site.url}${parent.path}` }] : []),
+    { name, item: `${site.url}${path}` },
+  ];
   return {
     "@context": context,
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: site.shortName, item: site.url },
-      { "@type": "ListItem", position: 2, name, item: `${site.url}${path}` },
-    ],
+    itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, ...t })),
   };
 }
 

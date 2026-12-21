@@ -10,7 +10,17 @@ export default function NotFound() {
       crumb="Not found"
       title="This page doesn’t exist."
       lead="It may have moved when we redesigned the site."
-      actions={<Button href="/">Go to the home page</Button>}
+      actions={
+        <>
+          <Button href="/">Go to the home page</Button>
+          <Button href="/events" variant="text">
+            Upcoming events
+          </Button>
+          <Button href="/contact" variant="text">
+            Get involved
+          </Button>
+        </>
+      }
     />
   );
 }
