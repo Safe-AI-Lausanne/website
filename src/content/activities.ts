@@ -6,7 +6,6 @@
 // e.g. "AI Safety Series: <title>", or add an event's name to the list.
 
 import type { EventMatch } from "@/lib/luma";
-import { readingGroup } from "./reading-group";
 
 export type Activity = {
   name: string;
@@ -34,7 +33,6 @@ export const activities: Activity[] = [
     short: "A recent paper, discussed together",
     summary: "A recent AI safety paper, discussed together. Reading it is all the preparation you need.",
     cadence: "Every two weeks",
-    when: readingGroup.when,
     weeks: [1, 3, 5, 7, 9, 11, 13, 15],
     match: "reading group",
   },
