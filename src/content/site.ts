@@ -10,10 +10,12 @@ export const site = {
     "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne: a reading group, expert talks and meetups, a weekly lunch, and help to start research projects.",
   // Google Search Console: the code from its "HTML tag" verification (the content="..." part). Empty: none.
   googleVerification: "",
-  email: "lausanne@aisafety.ch",
+  // Arrives in the SAIL Admin inbox (SAIL Mail: Settings → Domain routing)
+  email: "contact@sailausanne.ch",
   city: "Lausanne, Switzerland",
   links: {
-    telegram: "https://t.me/+5KQ7sfHT51I4Mzhk",
+    // The Telegram group: people ask for the invite with this short form (keeps spam out of the group)
+    telegram: "https://forms.sailausanne.ch/telegram",
     linkedin: "https://www.linkedin.com/company/safe-ai-lausanne/",
     // Public Luma calendar (events on the site are pulled from it, see src/lib/luma.ts)
     luma: "https://luma.com/safe-ai-lausanne",

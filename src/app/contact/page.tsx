@@ -46,7 +46,7 @@ export default function ContactPage() {
       <Section index={2} label="How to start">
         <NumberedSteps
           steps={[
-            { title: "Join the Telegram group", text: "Announcements, papers and discussion all happen there." },
+            { title: "Join the Telegram group", text: "Announcements, papers and discussion all happen there. Ask for the link with a short form, or in person at an event." },
             {
               title: "Come to an event",
               text: "A lunch, a reading-group session, a talk or a meetup is a good first step. Upcoming dates are on the Events page.",
