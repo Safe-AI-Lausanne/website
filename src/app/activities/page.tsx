@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import { EventsTeaser } from "@/components/events";
-import { StayInTheLoop, SubscribeLinks } from "@/components/Luma";
-import { Button, Section, SectionRule } from "@/components/blocks";
+import { StayInTheLoop } from "@/components/Luma";
+import { Button, Section } from "@/components/blocks";
 import {
   ActivitiesHero,
   ActivityCards,
@@ -42,7 +41,7 @@ export default function ActivitiesPage() {
         lead="SAIL, the AI safety community in Lausanne, has three regular activities, so there is something almost every week. None of them needs a background in AI: start with whichever suits you."
         actions={
           <>
-            <Button href="#coming-up">What’s coming up</Button>
+            <Button href="/events">See all dates</Button>
             <Button href="#where-to-start" variant="text">
               Where to start
             </Button>
@@ -64,38 +63,7 @@ export default function ActivitiesPage() {
         <WhereToStart />
       </Section>
 
-      <section id="coming-up" className="py-14 lg:py-20">
-        <div className="wrap">
-          <SectionRule>
-            <p className="label" data-reveal>
-              <span className="mr-2 text-sail-ink tabular-nums">03</span>
-              What’s coming up
-            </p>
-          </SectionRule>
-          <div className="mt-8 grid gap-x-6 gap-y-10 lg:mt-10 lg:grid-cols-12">
-            <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-              <h2 data-reveal>The next dates.</h2>
-              <p data-reveal className="lead mt-5 max-w-md">
-                Every SAIL event is published on Luma. Subscribe and new dates
-                reach you first.
-              </p>
-              <div data-reveal className="mt-8">
-                <SubscribeLinks />
-              </div>
-            </div>
-            <div className="lg:col-span-8">
-              <EventsTeaser events={allEvents} builtAt={builtAt} />
-              <p className="mt-8">
-                <Button href="/events" variant="text">
-                  All events
-                </Button>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <StayInTheLoop index={4} />
+      <StayInTheLoop index={3} />
     </>
   );
 }

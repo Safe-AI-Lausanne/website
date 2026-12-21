@@ -3,10 +3,9 @@ import { eventsJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { EventsArchive } from "@/components/events";
 import { NextUp } from "@/components/activity-page";
-import { StayInTheLoop, SubscribeLinks } from "@/components/Luma";
-import { PageHeader, RowList, Section } from "@/components/blocks";
+import { StayInTheLoop } from "@/components/Luma";
+import { Button, PageHeader, Section } from "@/components/blocks";
 import { allEvents, builtAt } from "@/lib/events";
-import { activities, datesOnLuma } from "@/content/activities";
 
 const path = "/events";
 
@@ -32,7 +31,6 @@ export default function EventsPage() {
         label="Coming up"
         title="The next events."
         lead="Straight from the SAIL calendar on Luma: new events appear here as soon as they are published."
-        aside={<SubscribeLinks />}
       >
         <JsonLd data={eventsJsonLd(allEvents, builtAt, { limit: 6 })} />
         <NextUp
@@ -44,22 +42,22 @@ export default function EventsPage() {
           limit={6}
           emptyText="New dates are published on Luma and announced on Telegram. Subscribe and you will hear first."
         />
+        <p className="mt-8">
+          <Button href="/activities" variant="text">
+            What each activity is
+          </Button>
+        </p>
       </Section>
 
-      <Section index={2} label="How often" title="When and where.">
-        <RowList
-          items={activities.map((a) => ({
-            title: a.name,
-            text: a.when ?? `${a.cadence}. ${datesOnLuma}`,
-            href: a.href,
-            meta: <span className="label hidden text-sail-ink sm:inline">{a.cadence}</span>,
-          }))}
-        />
-      </Section>
+      <EventsArchive
+        events={allEvents}
+        builtAt={builtAt}
+        limit={6}
+        label="Recent events"
+        index={2}
+      />
 
-      <EventsArchive events={allEvents} builtAt={builtAt} limit={6} label="Recent events" index={3} />
-
-      <StayInTheLoop index={4} />
+      <StayInTheLoop index={3} />
     </>
   );
 }
