@@ -8,13 +8,13 @@ import {
   FollowBand,
   NextUp,
   PastEvents,
+  PhotoFigure,
   RhythmMark,
   Sequence,
 } from "@/components/activity-page";
 import { allEvents, builtAt } from "@/lib/events";
 import { site, telegramCta } from "@/content/site";
 import { activities } from "@/content/activities";
-import { MeetupTable } from "@/components/activities-overview";
 
 const path = "/meetups";
 const meetups = activities.find((a) => a.href === path)!;
@@ -25,6 +25,22 @@ export const metadata: Metadata = pageMetadata({
     "Relaxed evenings with no agenda, every month in Lausanne: hang out with other people who care about AI safety, whatever your background.",
   path,
 });
+
+// Photos from past meetups, in public/meetups/ (each as <name>-800.jpg and <name>-1600.jpg)
+const roomPhoto = {
+  src: "/meetups/christmas-room",
+  alt: "A speaker presenting a slide titled “Programmes and fellowships” to people seated in an EPFL lecture hall",
+};
+const photoCaption =
+  "The SAIL intro talk at the AI Safety Christmas Meetup, EPFL, 15 December 2026.";
+// Shown with the meetup it was taken at (matched by the event's name on Luma)
+const pastPhotos = [
+  {
+    match: "AI Safety Christmas Meetup",
+    src: "/meetups/christmas-talk",
+    alt: "A speaker presenting a slide titled “Several ways AI could go badly” in an EPFL lecture hall",
+  },
+];
 
 export default function MeetupsPage() {
   return (
@@ -45,11 +61,7 @@ export default function MeetupsPage() {
             </Button>
           </>
         }
-        media={
-          <div className="group relative aspect-[4/3] w-full overflow-hidden bg-mist">
-            <MeetupTable />
-          </div>
-        }
+        media={<PhotoFigure photo={roomPhoto} caption={photoCaption} eager />}
       />
 
       <FactStrip
@@ -127,6 +139,7 @@ export default function MeetupsPage() {
         index={3}
         label="Past meetups"
         noun="meetup"
+        photos={pastPhotos}
       />
 
       <FollowBand
