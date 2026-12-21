@@ -28,26 +28,31 @@ export const team: Person[] = [
     name: "Yao-an Yang",
     role: "Events & Communications Lead",
     focus: "Runs the AI Safety Series talks and SAIL's Luma, Telegram and LinkedIn.",
+    social: { linkedin: "https://www.linkedin.com/in/yao-an-yang-b52067218/" },
   },
   {
     name: "Ning Yang",
     role: "Partnerships Lead",
     focus: "Builds SAIL's partnerships with other groups and organisations in AI safety.",
+    social: { linkedin: "https://www.linkedin.com/in/ning-yang/" },
   },
   {
     name: "Ghita Mikou",
     role: "Community Lead",
     focus: "Leads the community team that runs the reading group and the meetups.",
+    social: { linkedin: "https://www.linkedin.com/in/ghita-mikou-006746380/" },
   },
   {
     name: "Maciej Jalocha",
     role: "Community Organiser",
     focus: "Organises reading group sessions and meetups with the community team.",
+    social: { linkedin: "https://www.linkedin.com/in/maciejjalocha/" },
   },
   {
     name: "Hampus Serneke",
     role: "Community Organiser",
     focus: "Organises reading group sessions and meetups with the community team.",
+    social: { linkedin: "https://www.linkedin.com/in/hampus-serneke/" },
   },
 ];
 
