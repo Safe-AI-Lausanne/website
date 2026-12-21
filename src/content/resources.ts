@@ -155,12 +155,6 @@ export const resourceGroups: ResourceGroup[] = [
         note: "A coworking space in Zurich for people working on AI safety, biosecurity and effective altruism, which also hosts events.",
       },
       {
-        title: "Simon Institute for Longterm Governance",
-        source: "simoninstitute.ch",
-        url: "https://simoninstitute.ch/",
-        note: "A think tank in Geneva working on international cooperation to govern frontier AI.",
-      },
-      {
         title: "Geneva AI Summit",
         source: "Swiss Confederation",
         url: "https://genevaaisummit.swiss/",
