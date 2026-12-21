@@ -4,7 +4,6 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type ReactNode,
   type Ref,
@@ -25,13 +24,11 @@ import type {
  * Drag to turn it; zoom with a pinch, or the wheel once you have clicked into it. Two views, from
  * buttons in the corner: Street view (walking round the campus at eye level, with a plan that follows
  * you; a double-click on the ground also starts it) and Look inside (the roof lifts off; places to fly
- * to); each keeps to the panel. Top left: back to the start, and full screen. Once the building
+ * to); each keeps to the panel. Top right: back to the start, and full screen. Once the building
  * stands, the AI projection comes on (the SAIL logo in the sky) and stays on. three.js loads after
  * the page, in its own chunk. Without WebGL the panel shows the
  * line drawing instead (HeroSketch).
  *
- * Phones and tablets get a picture of the model first: the model (the page's largest download, and
- * heavy work for a phone) loads when the picture is tapped. Wide screens load it straight away.
  * Below lg the panel fills the rest of the first screen under the hero text.
  */
 
@@ -407,13 +404,6 @@ function Plan({
   );
 }
 
-const WIDE = "(min-width: 1024px)";
-function subscribeWide(notify: () => void) {
-  const mq = window.matchMedia(WIDE);
-  mq.addEventListener("change", notify);
-  return () => mq.removeEventListener("change", notify);
-}
-
 /** Below lg the panel takes the space left on the first screen; from lg it fills the hero's right column */
 const PANEL =
   "relative -mx-5 flex min-h-36 flex-1 flex-col border-y border-rule sm:-mx-8 lg:mr-[calc(-1*max(2rem,(100vw-1200px)/2+2rem))] lg:ml-0 lg:border-y-0 lg:border-l";
@@ -446,17 +436,8 @@ export default function HeroModel() {
   // Full screen while in a view: the browser's ("api"), or the page's own where there is none, as on iPhones ("css")
   const [full, setFull] = useState<Full>("off");
 
-  const wide = useSyncExternalStore(
-    subscribeWide,
-    () => window.matchMedia(WIDE).matches,
-    () => false,
-  );
-  const [tapped, setTapped] = useState(false);
-  const armed = wide || tapped;
-
   // Load three.js and build the scene
   useEffect(() => {
-    if (!armed) return;
     let gone = false;
     const canvas = canvasRef.current;
     import("./rlc/scene")
@@ -505,7 +486,7 @@ export default function HeroModel() {
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
-  }, [armed]);
+  }, []);
 
   // The browser's full screen: follow it (Esc, or the browser's own controls, can end it)
   useEffect(() => {
@@ -554,7 +535,7 @@ export default function HeroModel() {
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
     };
-  }, [armed]);
+  }, []);
 
   // Look inside: the places' markers. The scene moves them every frame, keeping them clear of the buttons.
   const ready = status === "ready";
@@ -589,33 +570,6 @@ export default function HeroModel() {
     };
   }, [walking]);
 
-  if (!armed)
-    return (
-      <div className={`${PANEL} lg:hidden`}>
-        <button
-          type="button"
-          onClick={() => setTapped(true)}
-          className="group relative block w-full flex-1 overflow-hidden bg-mist"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-          <img
-            src="/home-scene.jpg"
-            alt="The Rolex Learning Center at EPFL as a 3D model"
-            width={960}
-            height={540}
-            decoding="async"
-            className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-          />
-          <span className="label absolute bottom-3 left-3 flex min-h-11 items-center gap-2 bg-paper/95 px-3 text-[11px] text-ink shadow-sm">
-            <span aria-hidden="true" className="checker shrink-0" />
-            Explore in 3D
-            <span aria-hidden="true" className="text-sail-ink">
-              →
-            </span>
-          </span>
-        </button>
-      </div>
-    );
   if (status === "fallback") return <HeroSketch />;
 
   const step = phase ? STEPS.indexOf(phase) : -1;
@@ -714,10 +668,10 @@ export default function HeroModel() {
           </span>
         )}
 
-        {/* Top left: back to the start, and full screen */}
+        {/* Top right: back to the start, and full screen */}
         <div
           data-keep-clear
-          className={`absolute top-3 left-3 flex gap-1.5 ${shown}`}
+          className={`absolute top-3 right-3 flex gap-1.5 ${shown}`}
         >
           <IconButton
             label="Back to the start"
@@ -761,12 +715,12 @@ export default function HeroModel() {
           </IconButton>
         </div>
 
-        {/* Look inside: the place chosen, and what it is (top right) */}
+        {/* Look inside: the place chosen, and what it is (top left) */}
         {spot && (
           <p
             data-keep-clear
             aria-live="polite"
-            className="pointer-events-none absolute top-3 right-3 max-w-[min(300px,calc(100%-7.5rem))] border-l-2 border-sail bg-paper/85 py-1.5 pr-3 pl-3 text-[12.5px] leading-snug text-ink-2 backdrop-blur-[2px]"
+            className="pointer-events-none absolute top-3 left-3 max-w-[min(300px,calc(100%-7.5rem))] border-l-2 border-sail bg-paper/85 py-1.5 pr-3 pl-3 text-[12.5px] leading-snug text-ink-2 backdrop-blur-[2px]"
           >
             <span
               key={spot.id}
@@ -785,7 +739,7 @@ export default function HeroModel() {
         {walking && nav && (
           <div
             data-keep-clear
-            className="fade-in absolute top-3 right-3 flex items-end gap-2 sm:top-auto sm:bottom-3"
+            className="fade-in absolute top-16 right-3 flex items-end gap-2 sm:top-auto sm:bottom-3"
             style={vars({ "--delay": "0ms" })}
           >
             <WalkPad
