@@ -130,9 +130,13 @@ export default function AiSafetySeriesPage() {
         title="Who should we hear from next?"
         lead={
           <>
-            Suggest a speaker, or give a talk yourself. Write to us at{" "}
+            Suggest a speaker by writing to us at{" "}
             <a href={`mailto:${site.email}`} className="link">
               {site.email}
+            </a>
+            . Want to give a talk yourself? Fill in the{" "}
+            <a href={site.links.speakerForm} className="link">
+              speaker form
             </a>
             .
           </>
@@ -147,8 +151,8 @@ export default function AiSafetySeriesPage() {
             },
             {
               title: "Give a talk",
-              text: "Working on AI safety yourself? We’d be glad to hear about it.",
-              href: mail("AI Safety Series: giving a talk"),
+              text: "Working on AI safety yourself? Interested? Please fill in this form.",
+              href: site.links.speakerForm,
             },
             {
               title: "Bring a friend",

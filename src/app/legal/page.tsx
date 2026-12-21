@@ -172,13 +172,16 @@ export default function LegalPage() {
 
           <h3>Forms</h3>
           <p>
-            The volunteer form and the project application form are Google Forms. Your answers are stored by Google and
-            are seen only by the SAIL team. We use them only to select and coordinate volunteers or to match you with a
-            project, and keep them {legal.formRetention ?? <ToConfirm>how long answers are kept</ToConfirm>}. See the{" "}
+            The volunteer form, the speaker form for the AI Safety Series and the form to join our Telegram group are
+            SAIL Forms: your answers are stored in SAIL Mail, SAIL’s own system hosted on Cloudflare (its servers may be
+            outside Switzerland). The speaker form can email you a copy of your answers. The project application form is
+            a Google Form: answers to it are stored by Google (see the{" "}
             <a href="https://policies.google.com/privacy" {...ext}>
               Google Privacy Policy
             </a>
-            .
+            ). Only the SAIL team sees your answers. We use them only to select and coordinate volunteers and speakers,
+            to add you to our Telegram group or to match you with a project, and keep them{" "}
+            {legal.formRetention ?? <ToConfirm>how long answers are kept</ToConfirm>}.
           </p>
 
           <h3>Email and Telegram</h3>

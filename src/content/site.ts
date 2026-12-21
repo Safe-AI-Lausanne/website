@@ -27,6 +27,8 @@ export const site = {
       "https://calendar.google.com/calendar/render?cid=" +
       encodeURIComponent("webcal://api.luma.com/ics/get?entity=calendar&id=cal-UkfZ6ju1mKE7Qic"),
     eaLausanne: "https://www.effectivealtruism.ch/lausanne",
+    // SAIL Forms (run on SAIL Mail): the AI Safety Series speaker sign-up
+    speakerForm: "https://forms.sailausanne.ch/ai-safety-series",
   },
 };
 
@@ -51,7 +53,8 @@ export const funders: { name: string; note?: string; url: string; about: string 
 export const volunteerCall: { title: string; text: string; formUrl: string } | null = {
   title: "We’re looking for volunteers for next semester",
   text: "Help us organise events, run the reading group or reach more students. No experience needed.",
-  formUrl: "https://forms.gle/7ECbg9gP62Bfe1zt9",
+  // SAIL Forms (run on SAIL Mail)
+  formUrl: "https://forms.sailausanne.ch/sail-volunteer",
 };
 
 export type NavItem = { href: string; label: string };
