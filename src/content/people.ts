@@ -3,20 +3,62 @@
 export type Person = {
   name: string;
   role: string;
+  /** What they look after, as a short sentence (shown on their card on the About page) */
+  focus?: string;
+  /** Pages about what they look after, e.g. { label: "Reading group", href: "/reading-group" } */
+  links?: { label: string; href: string }[];
+  /** What they study or work on, e.g. "MSc Computer Science, EPFL" (shown only when filled in) */
+  studies?: string;
   bio?: string; // a one-line bio (used by PersonCard)
   photo?: string; // square, in public/team/: write "/team/name.jpg"
-  linkedin?: string;
+  linkedin?: string; // full URL of their LinkedIn profile
 };
+
+const community = [
+  { label: "Reading group", href: "/reading-group" },
+  { label: "Meetups", href: "/meetups" },
+];
 
 // The team, in the order shown on the About page (which shows a Team section only when this list is not empty).
 // Photos: square, in public/team/ ("/team/name.jpg"), shown in black and white. Without one, a placeholder is shown.
+// People who share a link (e.g. the reading group) are highlighted together when a visitor points at it.
 export const team: Person[] = [
-  { name: "Chengheng Li Chen", role: "President" },
-  { name: "Yao-an Yang", role: "Events & Communications Lead" },
-  { name: "Ning Yang", role: "Partnerships Lead" },
-  { name: "Ghita Mikou", role: "Community Lead" },
-  { name: "Maciej Jalocha", role: "Community Organiser" },
-  { name: "Hampus Serneke", role: "Community Organiser" },
+  {
+    name: "Chengheng Li Chen",
+    role: "President",
+    focus: "Leads SAIL and its team.",
+    links: [{ label: "Contact", href: "/contact" }],
+  },
+  {
+    name: "Yao-an Yang",
+    role: "Events & Communications Lead",
+    focus: "Looks after the AI Safety Series talks, and SAIL on Luma, Telegram and LinkedIn.",
+    links: [{ label: "AI Safety Series", href: "/ai-safety-series" }],
+  },
+  {
+    name: "Ning Yang",
+    role: "Partnerships Lead",
+    focus: "Looks after partnerships with other groups and organisations.",
+    links: [{ label: "For organisations", href: "/contact#organisations" }],
+  },
+  {
+    name: "Ghita Mikou",
+    role: "Community Lead",
+    focus: "Looks after the reading group and meetups.",
+    links: community,
+  },
+  {
+    name: "Maciej Jalocha",
+    role: "Community Organiser",
+    focus: "Looks after the reading group and meetups, with Ghita.",
+    links: community,
+  },
+  {
+    name: "Hampus Serneke",
+    role: "Community Organiser",
+    focus: "Looks after the reading group and meetups, with Ghita.",
+    links: community,
+  },
 ];
 
 // Funders, partners and collaborators, shown in the sliding logo band on the home and About pages.

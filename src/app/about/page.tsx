@@ -99,7 +99,12 @@ export default function AboutPage() {
           index={2}
           label="Team"
           title="The team behind SAIL."
-          lead="SAIL is run entirely by volunteers, with one person looking after each part of what we do."
+          lead={
+            <>
+              SAIL is run by a team of volunteers,
+              <br className="max-sm:hidden" /> each looking after a part of what we do.
+            </>
+          }
           aside={
             <p className="flex items-baseline gap-3">
               <span className="font-display text-[clamp(48px,5vw,72px)] leading-none font-medium tracking-[-0.04em]">

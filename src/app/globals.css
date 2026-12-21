@@ -399,73 +399,297 @@
     animation-delay: calc(var(--delay, 0ms) + 800ms);
   }
 
-  /* ---------- The team board on the About page (Team.tsx) ---------- */
-  .team-node {
-    --av: 64px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 20px 0;
+  /* ---------- The team board on the About page (Team.tsx, TeamBoardFx.tsx) ---------- */
+
+  /* Equal cards in a grid of hairlines, like a printed sheet: one column on phones, two on tablets,
+     three on computers (from 1100px, where the longest role still fits on one line).
+     The board draws the top and left lines, each card its right and bottom. */
+  .tb-board {
+    display: grid;
     border-top: 1px solid var(--color-rule);
+    border-left: 1px solid var(--color-rule);
   }
-  @media (min-width: 640px) {
-    .team-node {
-      --av: 72px;
+  @media (min-width: 740px) {
+    .tb-board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  /* The rule above each person draws in red on hover */
-  .team-node::before {
+  @media (min-width: 1100px) {
+    .tb-board {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .tb-card {
+    --x: 50%;
+    --y: -400px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px 26px;
+    border-right: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  @media (min-width: 400px) {
+    .tb-card {
+      padding-inline: 22px;
+    }
+  }
+  @media (min-width: 740px) {
+    .tb-card {
+      padding: 28px 24px 30px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .tb-card {
+      padding: 30px 30px 32px;
+    }
+  }
+
+  /* The light that follows the pointer (TeamBoardFx): a soft red glow inside the cards,
+     and the hairlines near the pointer turning red */
+  .tb-card::before,
+  .tb-card::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out-soft);
+  }
+  .tb-card::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      340px circle at var(--x) var(--y),
+      color-mix(in srgb, var(--color-sail) 6%, transparent),
+      transparent 70%
+    );
+  }
+  .tb-card::after {
+    inset: -1px 0 0 -1px; /* the lines on all four sides of the card */
+    z-index: 1;
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--x) var(--y), var(--color-sail), transparent 75%);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .tb-board.is-lit .tb-card::before,
+  .tb-board.is-lit .tb-card::after {
+    opacity: 1;
+  }
+
+  /* The top edge is a small crossbar: the checkered mark and a red lead, which draw in with the
+     card and run across it on hover, on focus, or when the card is highlighted */
+  .tb-edge {
+    position: absolute;
     top: -1px;
-    height: 2px;
+    left: -1px;
+    right: 0;
+    z-index: 2;
+  }
+  .tb-lead {
+    position: absolute;
+    top: -1px;
+    left: 9px;
+    height: 3px;
+    width: 44px;
     background: var(--color-sail);
-    transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.6s var(--ease-out-soft);
+    transition:
+      transform 1.1s var(--ease-draw) calc(var(--d, 0) * 90ms + 250ms),
+      width 0.7s var(--ease-out-soft);
   }
-  .team-node:hover::before {
-    transform: scaleX(1);
+  .tb-edge .pop {
+    transition-delay: calc(var(--d, 0) * 90ms + 350ms);
   }
-  .team-av {
+  .motion .tb-card:not(.is-in) .tb-lead {
+    transform: scaleX(0);
+  }
+  .tb-card:is(:hover, :focus-within, .is-match) .tb-lead {
+    width: calc(100% - 9px);
+  }
+
+  /* The head of a card: role and number on the top line, then the portrait with the name beside it */
+  .tb-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "role role num"
+      "pic who who";
+    gap: 18px 14px;
+    align-items: center;
+  }
+  @media (min-width: 740px) {
+    .tb-head {
+      gap: 20px 16px;
+    }
+  }
+  /* The role, with a dotted leader running to the number. Set a little smaller than other labels
+     so that the longest role fits on one line; full size on wide screens. */
+  .tb-role {
+    grid-area: role;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.11em;
+  }
+  @media (min-width: 1280px) {
+    .tb-role {
+      gap: 12px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+  }
+  .tb-role::after {
+    content: "";
+    flex: 1;
+    min-width: 0;
+    height: 1px;
+    background: radial-gradient(circle, var(--color-rule) 0.6px, transparent 0.9px) 0 50% / 4px 1px repeat-x;
+  }
+  .tb-who {
+    grid-area: who;
+    align-self: end;
+  }
+  .tb-num {
+    grid-area: num;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink-2);
+    transition: color 0.3s;
+  }
+  .tb-card:is(:hover, :focus-within, .is-match) .tb-num {
+    color: var(--color-sail-ink);
+  }
+
+  /* The portrait: small and square. A photo is black and white until the card is hovered. */
+  .tb-portrait {
+    grid-area: pic;
     position: relative;
     display: block;
-    flex-shrink: 0;
-    width: var(--av);
-    height: var(--av);
+    width: 60px;
+    height: 60px;
     overflow: hidden;
+    background: var(--color-mist);
   }
-  .team-photo {
+  @media (min-width: 740px) {
+    .tb-portrait {
+      width: 72px;
+      height: 72px;
+    }
+  }
+  .tb-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     filter: grayscale(1);
     transition: filter 0.5s;
   }
-  .team-node:hover .team-photo {
+  .tb-card:is(:hover, :focus-within, .is-match) .tb-photo {
     filter: none;
   }
-  /* The placeholder: a head-and-shoulders outline on a soft tile, red on hover */
-  .team-ph {
-    background: linear-gradient(155deg, var(--color-paper) 0%, var(--color-mist) 70%);
+
+  /* The placeholder: a halftone head and shoulders that prints in from the top, and turns red */
+  .tb-ph {
+    background: linear-gradient(155deg, var(--color-paper) 0%, var(--color-mist) 75%);
     box-shadow: inset 0 0 0 1px var(--color-rule);
-    color: color-mix(in srgb, var(--color-ink) 13%, transparent);
-    transition: color 0.5s var(--ease-out-soft);
   }
-  .team-node:hover .team-ph {
-    color: color-mix(in srgb, var(--color-sail) 55%, transparent);
-  }
-  .team-ph-bar {
+  .tb-dots {
+    --tb-ground: color-mix(in srgb, var(--color-ink) 22%, transparent);
+    --tb-figure: color-mix(in srgb, var(--color-ink) 52%, transparent);
     position: absolute;
-    inset: auto 0 0 0;
-    height: 3px;
-    background: var(--color-sail);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.5s var(--ease-out-soft);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition:
+      --tb-figure 0.5s var(--ease-out-soft),
+      clip-path 1.6s var(--ease-draw) calc(var(--d, 0) * 90ms + 200ms);
   }
-  .team-node:hover .team-ph-bar {
-    transform: scaleX(1);
+  .motion .tb-card:not(.is-in) .tb-dots {
+    clip-path: inset(0 0 100% 0);
+  }
+  .tb-card:is(:hover, :focus-within, .is-match) .tb-dots {
+    --tb-figure: var(--color-sail);
+  }
+
+  .tb-name {
+    font-size: 21px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.014em;
+  }
+  .tb-focus {
+    margin-top: 18px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+
+  /* Links to what the person looks after */
+  .tb-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+  .tb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--color-rule);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--color-ink);
+    transition:
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .tb-chip:hover {
+    border-color: var(--color-ink);
+    color: var(--color-sail-ink);
+  }
+  .tb-chip-icon {
+    width: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+  .tb-chip-arrow {
+    color: var(--color-sail-ink);
+    transition: transform 0.3s;
+  }
+  .tb-chip:hover .tb-chip-arrow {
+    transform: translateX(3px);
+  }
+  @media (pointer: coarse) {
+    .tb-chip {
+      height: 44px;
+      padding: 0 14px;
+    }
+    .tb-chip-icon {
+      width: 44px;
+      padding: 0;
+    }
+  }
+
+  /* Pointing at a link: the cards of everyone who looks after it stay, the others fade back */
+  .tb-card > * {
+    transition: opacity 0.4s var(--ease-out-soft);
+  }
+  .tb-board.has-match .tb-card:not(.is-match) > :not(.tb-edge) {
+    opacity: 0.4;
   }
 
   /* ---------- Scroll animations ----------
@@ -588,6 +812,13 @@
       display: none !important;
     }
   }
+}
+
+/* The colour of the halftone figure on the team board, registered so that it can fade to red */
+@property --tb-figure {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
 }
 
 @keyframes page-in {
