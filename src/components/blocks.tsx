@@ -556,7 +556,8 @@ export function RowList({ items, numbered = true }: { items: RowItem[]; numbered
               <span className="block font-display text-[22px] leading-tight font-semibold tracking-[-0.012em] transition-colors duration-300 group-hover:text-sail-ink">
                 {item.title}
               </span>
-              {item.text && <span className="mt-1.5 block text-ink-2">{item.text}</span>}
+              {/* The text stops at the width of the intros (672px), so a long line stays readable on wide screens */}
+              {item.text && <span className="mt-1.5 block max-w-2xl text-ink-2">{item.text}</span>}
             </span>
             <span className="flex items-start gap-4 pt-[3px] text-[14px] text-ink-2">
               {item.meta}
@@ -766,10 +767,10 @@ export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
   );
 }
 
-/** A short note with a red rule on the left. */
+/** A short note with a red rule on the left, no wider than the intros (672px). */
 export function NoteBox({ children }: { children: ReactNode }) {
   return (
-    <div className="border-l-2 border-sail py-1 pl-5 text-[16px] text-ink-2" data-reveal>
+    <div className="max-w-2xl border-l-2 border-sail py-1 pl-5 text-[16px] text-ink-2" data-reveal>
       {children}
     </div>
   );
