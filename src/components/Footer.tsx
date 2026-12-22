@@ -4,7 +4,7 @@ import { Checker, SmartLink } from "@/components/blocks";
 import { funders, home, site, volunteerCall } from "@/content/site";
 
 /*
- * The footer: the name, what SAIL is and its channels (icons), then two short columns of links and
+ * The footer: the name, what SAIL is and its channels (icons), then three short columns of links and
  * where we meet and who funds us, then the copyright and the legal notice. The red mark on its top
  * rule is the one every section of the site starts with.
  */
@@ -204,7 +204,9 @@ export default function Footer() {
             </Column>
           </div>
 
-          <div className="sm:col-span-3 lg:col-span-2">
+          {/* On tablets (sm to lg) a row of its own under the links: "Where we meet" and "Funded
+              by" side by side, lined up with the columns above (not stacked in the first) */}
+          <div className="sm:col-span-3 sm:grid sm:grid-cols-3 sm:gap-x-6 lg:col-span-2 lg:block">
             <Column title="Where we meet">
               <li>
                 <a
@@ -217,7 +219,7 @@ export default function Footer() {
                 , Lausanne
               </li>
             </Column>
-            <div className="mt-8">
+            <div className="mt-8 sm:mt-0 lg:mt-8">
               <Column title="Funded by">
                 {funders.map((f) => (
                   <li key={f.name}>
