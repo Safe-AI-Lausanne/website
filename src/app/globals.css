@@ -75,6 +75,7 @@
     @apply bg-paper font-sans text-ink antialiased;
     font-size: 17px;
     line-height: 1.6;
+    text-wrap: pretty; /* no paragraph ends on a single word where the browser can help it */
   }
 
   h1,
