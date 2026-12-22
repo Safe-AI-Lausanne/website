@@ -117,7 +117,8 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
       <p className="label">{title}</p>
-      <ul className="mt-4 space-y-1 text-[15px] [&_a]:inline-block [&_a]:py-1">
+      {/* On touch screens each link is 40px tall, with no gap between them */}
+      <ul className="mt-4 space-y-1 text-[15px] [&_a]:inline-block [&_a]:py-1 pointer-coarse:space-y-0 pointer-coarse:[&_a]:py-2">
         {children}
       </ul>
     </div>
@@ -227,14 +228,22 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}
           </p>
+          {/* On touch screens the padding makes each link about 40px tall
+              without moving the text */}
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <Link href="/legal" className={linkCls}>
+              <Link
+                href="/legal"
+                className={`${linkCls} pointer-coarse:py-3`}
+              >
                 Legal notice
               </Link>
             </li>
             <li>
-              <Link href="/legal#privacy" className={linkCls}>
+              <Link
+                href="/legal#privacy"
+                className={`${linkCls} pointer-coarse:py-3`}
+              >
                 Privacy
               </Link>
             </li>

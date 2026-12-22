@@ -141,16 +141,23 @@ export function ActivityHero({
     <header className="relative">
       <JsonLd data={breadcrumbJsonLd(name, path, { name: "Activities", path: "/activities" })} />
       <div className="wrap pt-7 pb-14 sm:pb-16 lg:pb-20">
+        {/* On touch screens the links get a target about 40px tall (the text stays where it is) */}
         <nav aria-label="Breadcrumb" className="fade-in text-[13px] text-ink-2">
           <ol className="flex items-center gap-2">
             <li>
-              <Link href="/" className="transition-colors hover:text-sail-ink">
+              <Link
+                href="/"
+                className="transition-colors hover:text-sail-ink pointer-coarse:-mx-2 pointer-coarse:px-2 pointer-coarse:py-3"
+              >
                 SAIL
               </Link>
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <Link href="/activities" className="transition-colors hover:text-sail-ink">
+              <Link
+                href="/activities"
+                className="transition-colors hover:text-sail-ink pointer-coarse:-mx-2 pointer-coarse:px-2 pointer-coarse:py-3"
+              >
                 Activities
               </Link>
             </li>

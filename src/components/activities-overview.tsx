@@ -798,10 +798,14 @@ export function ActivitiesHero({
   return (
     <header className="relative">
       <div className="wrap pt-7 pb-16 sm:pb-20 lg:pb-24">
+        {/* On touch screens the link gets a target about 40px tall (the text stays where it is) */}
         <nav aria-label="Breadcrumb" className="fade-in text-[13px] text-ink-2">
           <ol className="flex items-center gap-2">
             <li>
-              <Link href="/" className="transition-colors hover:text-sail-ink">
+              <Link
+                href="/"
+                className="transition-colors hover:text-sail-ink pointer-coarse:-mx-2 pointer-coarse:px-2 pointer-coarse:py-3"
+              >
                 SAIL
               </Link>
             </li>
