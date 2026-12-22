@@ -55,6 +55,11 @@ export default function Header() {
     ...(item.children ?? []).filter((c) => c.href !== item.href).map((c) => ({ ...c, sub: true })),
   ]);
 
+  // The links are as tall as the bar, so their keyboard focus ring is drawn around the label
+  // (around the whole link it ran off the top of the screen, and the open drop-down covered it).
+  const focusRing =
+    "focus-visible:outline-none focus-visible:after:absolute focus-visible:after:-inset-x-2 focus-visible:after:inset-y-4 focus-visible:after:outline-2 focus-visible:after:outline-solid focus-visible:after:outline-sail-ink";
+
   const underline = (on: boolean) => (
     <span
       aria-hidden="true"
@@ -102,7 +107,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className={`group relative flex items-center gap-1.5 text-[15px] transition-colors hover:text-sail-ink ${
+                    className={`group relative flex items-center gap-1.5 text-[15px] transition-colors hover:text-sail-ink ${focusRing} ${
                       isCurrent(item, pathname) ? "text-sail-ink" : ""
                     }`}
                     onClick={closeMenu}
@@ -152,7 +157,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="group relative flex items-center text-[15px] transition-colors hover:text-sail-ink"
+                  className={`group relative flex items-center text-[15px] transition-colors hover:text-sail-ink ${focusRing}`}
                 >
                   {item.label}
                   {underline(isActive(item.href))}
