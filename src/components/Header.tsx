@@ -202,7 +202,11 @@ export default function Header() {
           open ? "grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] border-transparent opacity-0"
         }`}
       >
-        <div className="min-h-0 overflow-hidden">
+        {/* Open, it is at most a screen tall under the bar and scrolls, so that every item can be
+            reached on a short screen (a small phone, or a phone held sideways) */}
+        <div
+          className={`min-h-0 ${open ? "max-h-[calc(100dvh-4rem-2px)] overflow-y-auto overscroll-contain" : "overflow-hidden"}`}
+        >
           <div
             className={`wrap pt-4 transition-[opacity,translate] duration-500 ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}
             style={{ transitionDelay: open ? "40ms" : "0ms" }}
