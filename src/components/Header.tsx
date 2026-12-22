@@ -157,7 +157,9 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`group relative flex items-center text-[15px] transition-colors hover:text-sail-ink ${focusRing}`}
+                  className={`group relative flex items-center text-[15px] transition-colors hover:text-sail-ink ${focusRing} ${
+                    isActive(item.href) ? "text-sail-ink" : ""
+                  }`}
                 >
                   {item.label}
                   {underline(isActive(item.href))}
