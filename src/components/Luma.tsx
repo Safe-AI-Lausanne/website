@@ -13,7 +13,12 @@ export const followLinks = [
   },
   {
     title: "Subscribe on Luma",
-    text: "New events by email, with one-click registration.",
+    // "one-click" kept on one line: in the narrow cards it broke after the hyphen ("one- / click")
+    text: (
+      <>
+        New events by email, with <span className="whitespace-nowrap">one-click</span> registration.
+      </>
+    ),
     href: site.links.luma,
     action: "Subscribe",
   },
