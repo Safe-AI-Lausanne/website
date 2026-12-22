@@ -511,14 +511,18 @@ export function FactStrip({ facts, label = "Key facts" }: { facts: Fact[]; label
                 {f.label}
                 {f.mark && <span className="hidden sm:block">{f.mark}</span>}
               </dt>
+              {/* Value and detail are balanced, as the headings are: in these narrow cells a line of
+                  detail often ended on one word alone ("discussion.", "professionals.") */}
               <dd
-                className={`mt-2.5 font-display text-[22px] leading-[1.1] font-semibold tracking-[-0.02em] sm:mt-3 sm:text-[26px] lg:text-[clamp(24px,2.1vw,30px)] ${
+                className={`mt-2.5 font-display text-[22px] leading-[1.1] font-semibold tracking-[-0.02em] text-balance sm:mt-3 sm:text-[26px] lg:text-[clamp(24px,2.1vw,30px)] ${
                   i === 0 ? "text-sail-ink" : ""
                 }`}
               >
                 {f.value}
               </dd>
-              {f.detail && <dd className="mt-2 text-[14.5px] leading-snug text-ink-2 sm:text-[15px]">{f.detail}</dd>}
+              {f.detail && (
+                <dd className="mt-2 text-[14.5px] leading-snug text-balance text-ink-2 sm:text-[15px]">{f.detail}</dd>
+              )}
             </div>
           );
         })}
