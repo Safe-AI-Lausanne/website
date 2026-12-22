@@ -648,7 +648,7 @@ export function NumberedSteps({ steps }: { steps: { title: string; text: ReactNo
           <span className="pt-[2px] text-[15px] font-semibold text-sail-ink tabular-nums">{pad(i + 1)}</span>
           <div>
             <h3 className="text-[19px]">{s.title}</h3>
-            <p className="mt-1.5 text-ink-2">{s.text}</p>
+            <p className="mt-1.5 max-w-2xl text-ink-2">{s.text}</p>
           </div>
         </li>
       ))}
