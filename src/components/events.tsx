@@ -502,7 +502,8 @@ function PastCard({
           <span className="mt-1.5 line-clamp-2 text-[15.5px] leading-snug font-semibold transition-colors duration-300 group-hover:text-sail-ink">
             {e.name}
           </span>
-          <span className="mt-auto flex items-baseline gap-2 pt-2 text-[13.5px] text-ink-2">
+          {/* The date sits on the place's last line, so it lines up with the cards beside it when a place wraps */}
+          <span className="mt-auto flex items-baseline-last gap-2 pt-2 text-[13.5px] text-ink-2">
             <time dateTime={e.startAt} className="shrink-0 font-semibold text-ink tabular-nums">
               {shortDate(e)}
             </time>
