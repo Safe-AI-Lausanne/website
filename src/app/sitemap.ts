@@ -16,6 +16,7 @@ const pages = [
   "/resources",
   "/about",
   "/contact",
+  "/join",
   "/legal",
 ];
 

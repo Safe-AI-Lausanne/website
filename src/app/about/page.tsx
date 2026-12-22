@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import {
   Blocks,
@@ -204,9 +205,9 @@ export default function AboutPage() {
             {
               label: "Telegram",
               value: (
-                <a href={site.links.telegram} {...ext}>
+                <Link href={site.links.telegram} className="link">
                   {telegramCta}
-                </a>
+                </Link>
               ),
             },
             {

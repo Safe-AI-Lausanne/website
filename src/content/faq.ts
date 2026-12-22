@@ -29,6 +29,6 @@ export const faqs: Faq[] = [
   },
   {
     q: "How do I join the Telegram group?",
-    a: "Ask for the link with the short form on this page, or ask us in person at an event. We reply within 5 working days. The form keeps spam out of the group.",
+    a: "Read our community norms on the Join page, then ask for the link with its short form, or ask us in person at an event. We reply within 5 working days. Joining the group means agreeing to the norms.",
   },
 ];

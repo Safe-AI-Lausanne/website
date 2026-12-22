@@ -14,8 +14,11 @@ export const site = {
   email: "contact@sailausanne.ch",
   city: "Lausanne, Switzerland",
   links: {
-    // The Telegram group: people ask for the invite with this short form (keeps spam out of the group)
-    telegram: "https://forms.sailausanne.ch/telegram",
+    // The Telegram group. Every Telegram link on the site opens the Join page first: the community norms
+    // (joining means agreeing to them), then the short form below.
+    telegram: "/join",
+    // The short form where people ask for the invite (keeps spam out of the group), linked from the Join page
+    telegramForm: "https://forms.sailausanne.ch/telegram",
     linkedin: "https://www.linkedin.com/company/safe-ai-lausanne/",
     // Public Luma calendar (events on the site are pulled from it, see src/lib/luma.ts)
     luma: "https://luma.com/sailausanne",
@@ -34,9 +37,9 @@ export const site = {
   },
 };
 
-/** The one wording for the Telegram links: they open a short form that asks for the invite */
+/** The one wording for the Telegram links: they open the Join page (the norms, then a short form for the invite) */
 export const telegramCta = "Get the Telegram link";
-export const telegramHint = "A short form: we reply within 5 working days, or ask us at an event.";
+export const telegramHint = "Read our community norms and ask for the link with a short form. We reply within 5 working days.";
 
 /**
  * Shown when Luma has no coming event (Events page, home page, each activity's "next date").

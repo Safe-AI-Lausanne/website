@@ -22,6 +22,7 @@ const getInvolved: FooterLink[] = [
   ...(volunteerCall
     ? [{ href: volunteerCall.formUrl, label: "Volunteer" }]
     : []),
+  { href: "/join", label: "Join the community" },
   { href: site.links.speakerForm, label: "Give a talk" },
   { href: "/contact", label: "Contact" },
 ];

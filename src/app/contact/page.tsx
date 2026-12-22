@@ -57,9 +57,9 @@ export default function ContactPage() {
               text: (
                 <>
                   Announcements, papers and discussion all happen there.{" "}
-                  <a href={site.links.telegram} {...ext}>
-                    Ask for the link with a short form
-                  </a>{" "}
+                  <Link href={site.links.telegram} className="link">
+                    Read our community norms and ask for the link
+                  </Link>{" "}
                   (we reply within 5 working days), or ask us in person at an event.
                 </>
               ),
@@ -159,9 +159,9 @@ export default function ContactPage() {
             {
               label: "Telegram",
               value: (
-                <a href={site.links.telegram} {...ext}>
+                <Link href={site.links.telegram} className="link">
                   {telegramCta}
-                </a>
+                </Link>
               ),
             },
             {
