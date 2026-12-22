@@ -56,7 +56,8 @@ export const activities: Activity[] = [
     name: "Meetups",
     href: "/meetups",
     short: "Relaxed evenings, just to hang out",
-    summary: "A relaxed evening with no agenda. Just come and talk, whatever your background.",
+    // A no-break space before the last word, so "background." never sits alone on a line (phones)
+    summary: "A relaxed evening with no agenda. Just come and talk, whatever your\u00a0background.",
     description:
       "A relaxed evening to meet others who care about AI safety. Share what you’re reading or working on, and find people to work with.",
     cadence: "Every month",

@@ -96,7 +96,8 @@ export default function ReadingGroupPage() {
                 </>
               ),
             },
-            { title: "Register on Luma", text: "For the room and a reminder." },
+            // A no-break space before the last word, so "reminder." never sits alone on a line (tablets)
+            { title: "Register on Luma", text: "For the room and a\u00a0reminder." },
             { title: "Read the paper", text: "Skimming is fine. Note what surprised you." },
             { title: "Come and discuss", text: "Someone presents the key ideas, then we discuss." },
           ]}

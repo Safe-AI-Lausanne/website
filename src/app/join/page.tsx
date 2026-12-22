@@ -129,7 +129,8 @@ export default function JoinPage() {
             },
             {
               title: "Start reading",
-              text: "The reading, courses and communities we recommend, from a first read to a research programme.",
+              // A no-break space before the last word, so "programme." never sits alone on a line (phones)
+              text: "The reading, courses and communities we recommend, from a first read to a research\u00a0programme.",
               href: "/resources",
             },
             {

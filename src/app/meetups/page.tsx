@@ -118,7 +118,8 @@ export default function MeetupsPage() {
           steps={[
             {
               title: "Find a date",
-              text: "On Luma, and announced on Telegram.",
+              // A no-break space before the last word, so "Telegram." never sits alone on a line (tablets)
+              text: "On Luma, and announced on\u00a0Telegram.",
             },
             {
               title: "Register on Luma",

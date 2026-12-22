@@ -50,7 +50,8 @@ export default function ResearchPage() {
             { title: "Reading group", text: "Discuss a recent paper every two weeks.", href: "/reading-group" },
             {
               title: "Resources",
-              text: "From a first read to a research programme.",
+              // A no-break space before the last word, so "programme." never sits alone on a line (phones)
+              text: "From a first read to a research\u00a0programme.",
               href: "/resources",
             },
           ]}

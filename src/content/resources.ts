@@ -19,7 +19,8 @@ export const resourceGroups: ResourceGroup[] = [
   {
     title: "Start here",
     intro:
-      "New to AI safety? Read these in order: the first three for anyone, the last three if you have a technical background.",
+      // A no-break space before the last word, so "background." never sits alone on a line (phones)
+      "New to AI safety? Read these in order: the first three for anyone, the last three if you have a technical\u00a0background.",
     numbered: true,
     items: [
       {
