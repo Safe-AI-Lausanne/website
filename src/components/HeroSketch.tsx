@@ -59,7 +59,7 @@ export default function HeroSketch() {
   const walker = sketch.people[0];
 
   return (
-    <div className="relative -mx-5 aspect-[5/4] overflow-hidden border-y border-rule bg-mist sm:-mx-8 sm:aspect-[16/9] lg:mr-[calc(-1*max(2rem,(100vw-1200px)/2+2rem))] lg:ml-0 lg:aspect-auto lg:border-y-0 lg:border-l">
+    <div className="relative -mx-5 aspect-[5/4] overflow-hidden border-y border-rule bg-mist sm:-mx-8 sm:aspect-[16/9] lg:mr-[calc(-1*max(2rem,(100vw-1200px)/2+2rem))] 2xl:mr-[calc(-1*max(2.5rem,(100vw-1360px)/2+2.5rem))] lg:ml-0 lg:aspect-auto lg:border-y-0 lg:border-l">
       {/* The Swiss grid */}
       {[1, 2, 3, 4, 5].map((k) => (
         <span

@@ -929,6 +929,12 @@
       width: calc(max(2rem, (100% - 1200px) / 2 + 2rem) + 72px);
     }
   }
+  /* From 2xl the content is 1360px wide with 2.5rem sides (.wrap) */
+  @media (min-width: 1536px) {
+    .lead-in {
+      width: calc(max(2.5rem, (100% - 1360px) / 2 + 2.5rem) + 72px);
+    }
+  }
 
   /* ---------- Hero: the sketch of the Rolex Learning Center (HeroSketch.tsx) ---------- */
 

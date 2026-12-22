@@ -406,7 +406,7 @@ function Plan({
 
 /** Below lg the panel takes the space left on the first screen; from lg it fills the hero's right column */
 const PANEL =
-  "relative -mx-5 flex min-h-36 flex-1 flex-col border-y border-rule sm:-mx-8 lg:mr-[calc(-1*max(2rem,(100vw-1200px)/2+2rem))] lg:ml-0 lg:border-y-0 lg:border-l";
+  "relative -mx-5 flex min-h-36 flex-1 flex-col border-y border-rule sm:-mx-8 lg:mr-[calc(-1*max(2rem,(100vw-1200px)/2+2rem))] 2xl:mr-[calc(-1*max(2.5rem,(100vw-1360px)/2+2.5rem))] lg:ml-0 lg:border-y-0 lg:border-l";
 
 type Full = "off" | "api" | "css";
 
