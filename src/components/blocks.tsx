@@ -45,11 +45,36 @@ export function SmartLink({
   );
 }
 
-/** → for internal links, ↗ for links that leave the site. */
+/**
+ * An envelope for email links, drawn like the footer's icons. (The ✉ character came from a
+ * fallback font: smaller than the arrows beside it, and different on every system.)
+ */
+function Envelope() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="block size-[1em]"
+    >
+      <path d="M3 5.5h18v13H3z" />
+      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+    </svg>
+  );
+}
+
+/** The mark after a link: ↗ if it leaves the site, an envelope for email, → otherwise. */
+const linkMark = (href: string): ReactNode =>
+  href.startsWith("http") ? "↗" : href.startsWith("mailto:") ? <Envelope /> : "→";
+
+/** → for internal links, ↗ for links that leave the site, an envelope for email. */
 export function Arrow({ href }: { href: string }) {
   return (
     <span aria-hidden="true" className="arrow">
-      {href.startsWith("http") ? "↗" : href.startsWith("mailto:") ? "✉\uFE0E" : "→"}
+      {linkMark(href)}
     </span>
   );
 }
@@ -515,7 +540,7 @@ export function RowList({ items, numbered = true }: { items: RowItem[]; numbered
                   aria-hidden="true"
                   className="text-[18px] leading-none text-ink transition duration-300 group-hover:translate-x-1 group-hover:text-sail-ink"
                 >
-                  {item.href.startsWith("http") ? "↗" : item.href.startsWith("mailto:") ? "✉\uFE0E" : "→"}
+                  {linkMark(item.href)}
                 </span>
               )}
             </span>
