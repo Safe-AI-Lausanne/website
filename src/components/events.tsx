@@ -307,7 +307,8 @@ function PastGrid({ past, className = "" }: { past: SailEvent[]; className?: str
     return `${sm} ${lg || (sm ? "lg:col-span-1" : "")}`;
   };
   return (
-    <ol className={`grid border-t border-l border-rule sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
+    // auto-rows-fr: every card is as tall as the tallest, so all the cards are the same size
+    <ol className={`grid auto-rows-fr grid-cols-1 border-t border-l border-rule sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
       {past.map((e, i) => (
         <PastCard
           key={e.id}
@@ -502,13 +503,22 @@ function PastCard({
           <span className="mt-1.5 line-clamp-2 text-[15.5px] leading-snug font-semibold transition-colors duration-300 group-hover:text-sail-ink">
             {e.name}
           </span>
-          {/* The date sits on the place's last line, so it lines up with the cards beside it when a place wraps */}
-          <span className="mt-auto flex items-baseline-last gap-2 pt-2 text-[13.5px] text-ink-2">
+          <span className="mt-auto flex items-baseline gap-2 pt-2 text-[13.5px] text-ink-2">
             <time dateTime={e.startAt} className="shrink-0 font-semibold text-ink tabular-nums">
               {shortDate(e)}
             </time>
-            <span className="line-clamp-2 min-w-0 flex-1" title={e.location ?? undefined}>
-              {place}
+            {/* One line: a long place keeps only the parts that fit ("EPFL AI Center" for "EPFL AI Center, ELE 117"),
+                the parts after it wrap out of sight, and the whole place shows on hover */}
+            <span className="flex h-lh min-w-0 flex-1 flex-wrap overflow-hidden" title={e.location ?? undefined}>
+              {place?.split(", ").map((part, i) =>
+                i === 0 ? (
+                  <span key={i} className="max-w-full truncate">
+                    {part}
+                  </span>
+                ) : (
+                  <span key={i} className="whitespace-pre">{`, ${part}`}</span>
+                ),
+              )}
             </span>
             <span
               aria-hidden="true"
