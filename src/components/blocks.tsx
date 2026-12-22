@@ -426,7 +426,7 @@ export function LogoMarquee({
             rel="noopener noreferrer"
             tabIndex={copy ? -1 : undefined}
             title={p.name}
-            className="group flex h-16 items-center gap-3 px-9 text-ink-2 transition-colors duration-300 hover:text-ink sm:px-12"
+            className="group flex h-16 items-center gap-3 px-9 text-ink-2 transition-colors duration-300 hover:text-ink focus-visible:-outline-offset-2 sm:px-12"
           >
             {p.logo ? (
               // eslint-disable-next-line @next/next/no-img-element -- static export

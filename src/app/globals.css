@@ -995,6 +995,21 @@
   .marquee:focus-within .marquee-track {
     animation-play-state: paused;
   }
+  /* While a logo has keyboard focus, the band stands still with every logo in centred rows (as for
+     reduced motion below), so that the focused logo and its focus ring are always in full view */
+  .marquee:has(:focus-visible) {
+    mask-image: none;
+  }
+  .marquee:has(:focus-visible) .marquee-track {
+    animation: none;
+    @apply w-auto;
+  }
+  .marquee:has(:focus-visible) .marquee-track > ul {
+    @apply w-full flex-wrap justify-center;
+  }
+  .marquee:has(:focus-visible) .marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     .marquee {
       mask-image: none;
@@ -1002,6 +1017,10 @@
     .marquee-track {
       animation: none !important;
       @apply w-auto flex-wrap justify-center gap-y-6;
+    }
+    /* the logos are in one list: it wraps into rows */
+    .marquee-track > ul {
+      @apply w-full flex-wrap justify-center;
     }
     .marquee-track > [aria-hidden="true"] {
       display: none !important;
