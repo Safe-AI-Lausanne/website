@@ -28,7 +28,7 @@ function ToConfirm({ children }: { children: ReactNode }) {
 /** Long-form text: headings, paragraphs and lists with comfortable spacing. */
 function Prose({ children }: { children: ReactNode }) {
   return (
-    <div className="max-w-3xl [&_h3]:mt-12 [&_h3]:mb-3 [&_h3:first-child]:mt-0 [&_li+li]:mt-2 [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_ul+p]:mt-4">
+    <div className="max-w-2xl [&_h3]:mt-12 [&_h3]:mb-3 [&_h3:first-child]:mt-0 [&_li+li]:mt-2 [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_ul+p]:mt-4">
       {children}
     </div>
   );
@@ -47,7 +47,7 @@ export default function LegalPage() {
       />
 
       <Section id="notice" index={1} label="Legal notice">
-        <div className="max-w-3xl" data-reveal>
+        <div className="max-w-2xl" data-reveal>
           <p>
             This website ({site.url.replace("https://", "")}) is published by {site.name} (SAIL), an AI safety community in
             Lausanne and a commission of {legal.organisation}. {legal.organisation} is responsible for the website.
@@ -107,7 +107,7 @@ export default function LegalPage() {
             ]}
           />
         </div>
-        <p className="mt-8 max-w-3xl text-ink-2" data-reveal>
+        <p className="mt-8 max-w-2xl text-ink-2" data-reveal>
           SAIL is an AI safety community that meets at EPFL. This website is run by SAIL, not by EPFL, and EPFL is
           not responsible for its content.
         </p>
@@ -143,8 +143,8 @@ export default function LegalPage() {
               GitHub Privacy Statement
             </a>{" "}
             and the{" "}
-            <a href="https://vercel.com/legal/privacy-policy" {...ext}>
-              Vercel Privacy Policy
+            <a href="https://vercel.com/legal/privacy-notice" {...ext}>
+              Vercel Privacy Notice
             </a>
             . This data may be processed in the United States.
           </p>

@@ -15,7 +15,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export const isExternal = (href: string) => /^(https?:|mailto:|webcal:)/.test(href);
 
-/** Internal links use Next's Link; external ones open in a new tab (mailto/webcal don't). */
+/**
+ * Other websites open in a new tab. SAIL's own (forms.sailausanne.ch) open in the same one, so the
+ * browser's Back button returns to the page the visitor came from.
+ */
+export const opensNewTab = (href: string) =>
+  href.startsWith("http") && !/^https:\/\/([a-z0-9-]+\.)*sailausanne\.ch(\/|$)/.test(href);
+
+/**
+ * Internal links use Next's Link; external ones open in a new tab (mailto/webcal and SAIL's own sites
+ * don't), and say so to screen readers. A link to a place on the same page (#…) is a plain link, so the
+ * keyboard focus moves there with the page.
+ */
 export function SmartLink({
   href,
   className,
@@ -25,8 +36,15 @@ export function SmartLink({
   React.AnchorHTMLAttributes<HTMLAnchorElement>,
   "href"
 >) {
+  if (href.startsWith("#")) {
+    return (
+      <a href={href} className={className} {...rest}>
+        {children}
+      </a>
+    );
+  }
   if (isExternal(href)) {
-    const newTab = href.startsWith("http");
+    const newTab = opensNewTab(href);
     return (
       <a
         href={href}
@@ -35,6 +53,7 @@ export function SmartLink({
         {...rest}
       >
         {children}
+        {newTab && <span className="sr-only"> (opens in a new tab)</span>}
       </a>
     );
   }
@@ -700,23 +719,28 @@ export function InfoRows({ rows }: { rows: { label: string; value: ReactNode }[]
           style={vars({ "--d": i })}
         >
           <dt className="label sm:pt-[4px]">{row.label}</dt>
-          <dd>{row.value}</dd>
+          {/* On touch screens the links in a row get a taller area to tap (44px), without moving the text */}
+          <dd className="pointer-coarse:[&_a]:py-3">{row.value}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-/** "email us" in a plain-text answer opens a new email to us */
+/** In a plain-text answer, "email us" opens a new email to us and "Join page" opens the Join page */
 function withEmailLinks(text: ReactNode) {
   if (typeof text !== "string") return text;
-  return text.split(/(email us)/i).map((part, i) =>
-    i % 2 ? (
+  return text.split(/(email us|Join page)/i).map((part, i) =>
+    i % 2 === 0 ? (
+      part
+    ) : /^join/i.test(part) ? (
+      <Link key={i} href="/join" className="link">
+        {part}
+      </Link>
+    ) : (
       <a key={i} href={`mailto:${site.email}`} className="link">
         {part}
       </a>
-    ) : (
-      part
     ),
   );
 }
@@ -805,7 +829,7 @@ export function PersonCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${name} on LinkedIn`}
-            className="mt-1 shrink-0 text-ink-2 transition-colors duration-300 hover:text-sail-ink"
+            className="relative mt-1 shrink-0 text-ink-2 transition-colors duration-300 hover:text-sail-ink pointer-coarse:after:absolute pointer-coarse:after:-inset-3"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[17px]" fill="currentColor">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -866,12 +890,12 @@ export function ProjectRow({
           <p className="mt-4 flex gap-6">
             {paperUrl && (
               <Button href={paperUrl} variant="text">
-                Paper
+                Paper<span className="sr-only">: {title}</span>
               </Button>
             )}
             {codeUrl && (
               <Button href={codeUrl} variant="text">
-                Code
+                Code<span className="sr-only"> for {title}</span>
               </Button>
             )}
           </p>

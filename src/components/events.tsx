@@ -508,8 +508,9 @@ function PastCard({
               {shortDate(e)}
             </time>
             {/* One line: a long place keeps only the parts that fit ("EPFL AI Center" for "EPFL AI Center, ELE 117"),
-                the parts after it wrap out of sight, and the whole place shows on hover */}
-            <span className="flex h-lh min-w-0 flex-1 flex-wrap overflow-hidden" title={e.location ?? undefined}>
+                the parts after it wrap out of sight (clipped, so nothing can scroll them back into view), and the
+                whole place shows on hover */}
+            <span className="flex h-lh min-w-0 flex-1 flex-wrap overflow-clip" title={e.location ?? undefined}>
               {place?.split(", ").map((part, i) =>
                 i === 0 ? (
                   <span key={i} className="max-w-full truncate">

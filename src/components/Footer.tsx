@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Checker } from "@/components/blocks";
+import { Checker, SmartLink } from "@/components/blocks";
 import { funders, home, site, volunteerCall } from "@/content/site";
 
 /*
@@ -11,20 +11,28 @@ import { funders, home, site, volunteerCall } from "@/content/site";
 
 type FooterLink = { href: string; label: string };
 
-const takePart: FooterLink[] = [
-  { href: "/events", label: "Events" },
+const activityLinks: FooterLink[] = [
   { href: "/reading-group", label: "Reading group" },
   { href: "/ai-safety-series", label: "AI Safety Series" },
   { href: "/meetups", label: "Meetups" },
+  { href: "/events", label: "Events" },
+];
+
+// The rest of the site, so every page is one click away from the footer
+const sailLinks: FooterLink[] = [
+  { href: "/about", label: "About" },
+  { href: "/projects", label: "Research" },
+  { href: "/resources", label: "Resources" },
 ];
 
 const getInvolved: FooterLink[] = [
+  { href: site.links.telegram, label: "Telegram group" },
   ...(volunteerCall
     ? [{ href: volunteerCall.formUrl, label: "Volunteer" }]
     : []),
-  { href: "/join", label: "Join the community" },
   { href: site.links.speakerForm, label: "Give a talk" },
-  { href: "/contact", label: "Contact" },
+  // The contact details, at the end of the Get involved page
+  { href: "/contact#contact", label: "Contact" },
 ];
 
 const stroke = {
@@ -101,16 +109,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const linkCls = "transition-colors hover:text-sail-ink";
 
 function FooterLinkItem({ href, label }: FooterLink) {
-  if (href.startsWith("http"))
-    return (
-      <a href={href} className={linkCls} {...ext}>
-        {label}
-      </a>
-    );
   return (
-    <Link href={href} className={linkCls}>
+    <SmartLink href={href} className={linkCls}>
       {label}
-    </Link>
+    </SmartLink>
   );
 }
 
@@ -137,7 +139,7 @@ export default function Footer() {
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-14 pb-12 sm:grid-cols-3 lg:grid-cols-12 lg:gap-6">
-          <div className="col-span-2 sm:col-span-3 lg:col-span-5">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-4">
             <Link href="/" className="group inline-flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
               <img
@@ -159,23 +161,32 @@ export default function Footer() {
             <ul className="mt-6 flex flex-wrap gap-2">
               {channels.map((c) => (
                 <li key={c.href}>
-                  <a
+                  <SmartLink
                     href={c.href}
                     aria-label={c.label}
                     title={c.label}
-                    {...(c.href.startsWith("http") ? ext : {})}
                     className="grid size-11 place-items-center border border-rule bg-paper text-ink-2 transition-colors duration-300 hover:border-ink hover:text-sail-ink"
                   >
                     {c.icon}
-                  </a>
+                  </SmartLink>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <Column title="Take part">
-              {takePart.map((item) => (
+            <Column title="Activities">
+              {activityLinks.map((item) => (
+                <li key={item.href}>
+                  <FooterLinkItem {...item} />
+                </li>
+              ))}
+            </Column>
+          </div>
+
+          <div className="lg:col-span-2">
+            <Column title="SAIL">
+              {sailLinks.map((item) => (
                 <li key={item.href}>
                   <FooterLinkItem {...item} />
                 </li>
@@ -193,7 +204,7 @@ export default function Footer() {
             </Column>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
+          <div className="sm:col-span-3 lg:col-span-2">
             <Column title="Where we meet">
               <li>
                 <a

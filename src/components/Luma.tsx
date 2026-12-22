@@ -1,5 +1,5 @@
 import { Blocks, Button, Section } from "@/components/blocks";
-import { site, telegramCta, telegramHint } from "@/content/site";
+import { site, telegramHint } from "@/content/site";
 import LumaFrame from "./LumaFrame";
 
 /** The two places to hear what's next: the Telegram group (day to day) and the Luma calendar (events). */
@@ -8,7 +8,8 @@ export const followLinks = [
     title: "Join the Telegram group",
     text: `Announcements of every event, the next reading-group paper, and discussion. ${telegramHint}`,
     href: site.links.telegram,
-    action: telegramCta,
+    // Not telegramCta: the card's title already says "Join the Telegram group"
+    action: "How to join",
   },
   {
     title: "Subscribe on Luma",

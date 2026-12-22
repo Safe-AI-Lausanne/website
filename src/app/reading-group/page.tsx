@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { eventsJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { Button, RowList, Section } from "@/components/blocks";
@@ -84,7 +85,17 @@ export default function ReadingGroupPage() {
       <Section index={2} label="How it works" title="Read it, then talk it through.">
         <Sequence
           steps={[
-            { title: "Join the Telegram group", text: "Each paper is announced there." },
+            {
+              title: "Join the Telegram group",
+              text: (
+                <>
+                  Each paper is announced there.{" "}
+                  <Link href={site.links.telegram} className="link">
+                    How to join
+                  </Link>
+                </>
+              ),
+            },
             { title: "Register on Luma", text: "For the room and a reminder." },
             { title: "Read the paper", text: "Skimming is fine. Note what surprised you." },
             { title: "Come and discuss", text: "Someone presents the key ideas, then we discuss." },

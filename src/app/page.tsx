@@ -142,7 +142,7 @@ export default function Home() {
         </div>
         <p className="mt-8">
           <Button href="/projects" variant="text">
-            All publications
+            See our research
           </Button>
         </p>
       </Section>

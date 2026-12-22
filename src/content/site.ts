@@ -37,8 +37,11 @@ export const site = {
   },
 };
 
-/** The one wording for the Telegram links: they open the Join page (the norms, then a short form for the invite) */
-export const telegramCta = "Get the Telegram link";
+/**
+ * The one wording for the Telegram links: they open the Join page (the norms, then a short form for the
+ * invite). "Join", like the form's own title: "Get the link" promised the link straight away.
+ */
+export const telegramCta = "Join the Telegram group";
 export const telegramHint = "Read our community norms and ask for the link with a short form. We reply within 5 working days.";
 
 /**

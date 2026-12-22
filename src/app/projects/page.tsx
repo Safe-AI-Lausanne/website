@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { publicationsJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import { PageHeader, ProjectRow, Section } from "@/components/blocks";
+import { PageHeader, ProjectRow, RowList, Section } from "@/components/blocks";
 import { projects } from "@/content/projects";
 
 const path = "/projects";
@@ -38,6 +38,24 @@ export default function ResearchPage() {
           </div>
         </Section>
       ))}
+
+      <Section
+        index={years.length + 1}
+        label="Next step"
+        title="Want to get into AI safety research?"
+        lead="Start with the reading group, where we discuss papers like these, and the reading, courses and research programmes we recommend."
+      >
+        <RowList
+          items={[
+            { title: "Reading group", text: "Discuss a recent paper every two weeks.", href: "/reading-group" },
+            {
+              title: "Resources",
+              text: "From a first read to a research programme.",
+              href: "/resources",
+            },
+          ]}
+        />
+      </Section>
     </>
   );
 }

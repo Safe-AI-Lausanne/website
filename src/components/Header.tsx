@@ -11,7 +11,8 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  // A drop-down stays shut after a click in it, until the pointer leaves it
+  // A drop-down stays shut after a click in it (or Escape), until the pointer leaves it or the keyboard
+  // focus comes back into it from elsewhere
   const [shut, setShut] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -102,7 +103,16 @@ export default function Header() {
                   key={item.href}
                   className="group/menu relative flex"
                   onMouseLeave={() => setShut(false)}
-                  onKeyDown={(e) => e.key === "Escape" && closeMenu()}
+                  onFocus={(e) => {
+                    // Tabbing back to it opens it again (a keyboard never leaves it as a pointer does)
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setShut(false);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key !== "Escape") return;
+                    // Close it and put the focus back on its link, not on the page
+                    setShut(true);
+                    e.currentTarget.querySelector<HTMLElement>("a")?.focus();
+                  }}
                 >
                   <Link
                     href={item.href}

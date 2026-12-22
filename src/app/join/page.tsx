@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { Button, NoteBox, NumberedSteps, PageHeader, RowList, Section } from "@/components/blocks";
-import { site } from "@/content/site";
+import { site, volunteerCall } from "@/content/site";
 
 const path = "/join";
 
@@ -98,7 +98,7 @@ export default function JoinPage() {
             or who harasses someone, may be removed from the group and from our events. We may update the norms; the
             current version is always on this page.
           </NoteBox>
-          <Button href={site.links.telegramForm}>Agree? Ask for the Telegram link</Button>
+          <Button href={site.links.telegramForm}>I agree: ask for the Telegram link</Button>
         </div>
       </Section>
 
@@ -135,7 +135,7 @@ export default function JoinPage() {
             {
               title: "Help run SAIL",
               text: "Organise events, present papers or help with outreach.",
-              href: "/contact",
+              href: volunteerCall?.formUrl ?? `mailto:${site.email}`,
             },
           ]}
         />
