@@ -69,6 +69,8 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
+    /* Tabbing down a page stops a little above the bottom edge, so the focus ring shows whole */
+    scroll-padding-bottom: 24px;
   }
 
   body {
