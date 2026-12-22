@@ -457,8 +457,9 @@ function EventPhotoImg({ photo, sizes }: { photo: EventPhoto; sizes: string }) {
 /**
  * A past event as a small card: a thumbnail on the left (the event's photo in SAIL red and black,
  * or a drawing of its kind), and beside it the kind and year, the name, then the date and a short
- * place on one line. It links to the event's page on Luma. On hover the red lead along the top
- * runs across, the photo turns to colour and the drawing comes closer.
+ * place (on a second line if it needs one, rather than cut off). It links to the event's page on
+ * Luma. On hover the red lead along the top runs across, the photo turns to colour and the
+ * drawing comes closer.
  */
 function PastCard({
   event: e,
@@ -505,7 +506,7 @@ function PastCard({
             <time dateTime={e.startAt} className="shrink-0 font-semibold text-ink tabular-nums">
               {shortDate(e)}
             </time>
-            <span className="line-clamp-1 min-w-0 flex-1" title={e.location ?? undefined}>
+            <span className="line-clamp-2 min-w-0 flex-1" title={e.location ?? undefined}>
               {place}
             </span>
             <span

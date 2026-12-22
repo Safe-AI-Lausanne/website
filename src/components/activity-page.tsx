@@ -499,9 +499,10 @@ export function FactStrip({ facts, label = "Key facts" }: { facts: Fact[]; label
               style={vars({ "--d": i })}
               className={`border-rule py-5 sm:py-7 lg:py-9 lg:pr-5 xl:pr-6 ${i ? "lg:border-l lg:pl-5 xl:pl-6" : ""} ${below}`}
             >
+              {/* On phones the mark would push the label on to two lines: as in the hero, it is left out */}
               <dt className="label flex items-center justify-between gap-3">
                 {f.label}
-                {f.mark}
+                {f.mark && <span className="hidden sm:block">{f.mark}</span>}
               </dt>
               <dd
                 className={`mt-2.5 font-display text-[22px] leading-[1.1] font-semibold tracking-[-0.02em] sm:mt-3 sm:text-[26px] lg:text-[clamp(24px,2.1vw,30px)] ${

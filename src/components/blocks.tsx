@@ -538,7 +538,8 @@ export function RowList({ items, numbered = true }: { items: RowItem[]; numbered
 
 /**
  * Blocks in a ruled grid (2–4 columns). Each opens with a short red line that draws in
- * and runs across the block on hover. Blocks with `href` are links.
+ * and runs across the block on hover. Blocks with `href` are links. A last block that would sit
+ * alone in its row widens to fill it (e.g. the third of three on tablets).
  */
 export function Blocks({
   items,
@@ -550,6 +551,14 @@ export function Blocks({
   numbered?: boolean;
 }) {
   const colClass = cols === 4 ? "lg:grid-cols-4" : cols === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3";
+  const n = items.length;
+  const fill = (i: number) => {
+    if (i !== n - 1) return "";
+    const sm = n % 2 === 1 ? "sm:col-span-2" : "";
+    const left = n % cols; // blocks in the last row on computers
+    const lg = left ? ["", "lg:col-span-1", "lg:col-span-2", "lg:col-span-3", "lg:col-span-4"][cols - left + 1] : "";
+    return `${sm} ${lg || (sm ? "lg:col-span-1" : "")}`;
+  };
   return (
     <div className={`grid border-t border-l border-rule sm:grid-cols-2 ${colClass}`}>
       {items.map((b, i) => {
@@ -570,7 +579,7 @@ export function Blocks({
             )}
           </>
         );
-        const cls = "group relative flex flex-col border-r border-b border-rule bg-paper p-6 sm:p-7";
+        const cls = `group relative flex flex-col border-r border-b border-rule bg-paper p-6 sm:p-7 ${fill(i)}`;
         return b.href ? (
           <SmartLink
             key={b.title}
