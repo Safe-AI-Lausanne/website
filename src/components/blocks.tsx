@@ -193,6 +193,7 @@ export function PageHeader({
   lead,
   actions,
   media,
+  rule = true,
 }: {
   /** Page name shown in the breadcrumb */
   crumb: string;
@@ -203,6 +204,9 @@ export function PageHeader({
   actions?: ReactNode;
   /** A photo beside the headline on wide screens (under it on narrow ones) */
   media?: ReactNode;
+  /** The rule under the header. Leave it out when the footer comes straight after (the 404
+      page): the two rules would run 40px apart, like a stripe. */
+  rule?: boolean;
 }) {
   const text = (
     <>
@@ -256,10 +260,12 @@ export function PageHeader({
           text
         )}
       </div>
-      <div aria-hidden="true" className="relative h-px">
-        <span className="draw-in-x absolute inset-0 bg-rule" style={vars({ "--delay": "250ms" })} />
-        <span className="draw-in-x lead-in absolute -top-px left-0 h-[3px] bg-sail" />
-      </div>
+      {rule && (
+        <div aria-hidden="true" className="relative h-px">
+          <span className="draw-in-x absolute inset-0 bg-rule" style={vars({ "--delay": "250ms" })} />
+          <span className="draw-in-x lead-in absolute -top-px left-0 h-[3px] bg-sail" />
+        </div>
+      )}
     </header>
   );
 }
