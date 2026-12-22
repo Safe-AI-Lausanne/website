@@ -664,7 +664,8 @@ export function NextUp({
           <>
             <p className="label">How often</p>
             <div data-inview>{mark ?? <Checker className="pop size-9" />}</div>
-            <p className="font-display text-[clamp(26px,2.6vw,34px)] leading-[1.05] font-semibold tracking-[-0.02em]">
+            {/* On phones on its own line under the mark, which is too wide to share the row with it */}
+            <p className="font-display text-[clamp(26px,2.6vw,34px)] leading-[1.05] font-semibold tracking-[-0.02em] max-md:col-span-2">
               {cadence}
             </p>
           </>
