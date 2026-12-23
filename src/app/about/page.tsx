@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
+import { aboutJsonLd, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import {
   Blocks,
   Button,
@@ -47,9 +48,9 @@ export default function AboutPage() {
   const t = hasTeam ? 1 : 0;
   return (
     <>
+      <JsonLd data={aboutJsonLd(path)} />
       <PageHeader
         crumb="About"
-        path={path}
         title="A community in Lausanne working to make AI go well."
         lead="Safe AI Lausanne (SAIL) is a group in Lausanne of people concerned about the risks that advanced AI can pose. We want to develop the talent to reduce them, and bring together the people who care about them."
         actions={

@@ -2,10 +2,8 @@ import Link from "next/link";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { Partner } from "@/content/people";
 import { sailMembers } from "@/content/projects";
-import { breadcrumbJsonLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import HeroModel from "./HeroModel";
-import JsonLd from "./JsonLd";
 
 /** Inline CSS custom properties, e.g. vars({ "--d": 2 }) for a reveal delay. */
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -207,7 +205,6 @@ export function FramedPhoto({
 /** Text page header: breadcrumb, a big headline that rises in, and a rule that draws across. */
 export function PageHeader({
   crumb,
-  path,
   title,
   lead,
   actions,
@@ -216,8 +213,6 @@ export function PageHeader({
 }: {
   /** Page name shown in the breadcrumb */
   crumb: string;
-  /** The page's address, e.g. "/events": also describes the breadcrumb to search engines */
-  path?: string;
   title: string;
   lead?: ReactNode;
   actions?: ReactNode;
@@ -249,7 +244,6 @@ export function PageHeader({
   );
   return (
     <header className="relative">
-      {path && <JsonLd data={breadcrumbJsonLd(crumb, path)} />}
       <div className="wrap pt-7 pb-16 sm:pb-20 lg:pb-24">
         {/* On touch screens the links get a target about 40px tall (the text stays where it is) */}
         <nav aria-label="Breadcrumb" className="fade-in text-[13px] text-ink-2">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { Button, PageHeader, ResourceList, Section } from "@/components/blocks";
 import { resourceGroups } from "@/content/resources";
 import { site } from "@/content/site";
@@ -16,9 +17,9 @@ export const metadata: Metadata = pageMetadata({
 export default function ResourcesPage() {
   return (
     <>
+      <JsonLd data={pageJsonLd({ name: "Resources", path })} />
       <PageHeader
         crumb="Resources"
-        path={path}
         title="Where to start with AI safety."
         lead="A short list of the reading, courses and communities we recommend, from a first read to a research programme."
       />

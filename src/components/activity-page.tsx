@@ -14,13 +14,11 @@ import Link from "next/link";
 import { Fragment, useId, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { nameMatches, type EventMatch, type SailEvent } from "@/lib/luma";
 import { useLiveEvents } from "@/lib/live-events";
-import { breadcrumbJsonLd } from "@/lib/seo";
 import { nextSeason, site, telegramCta } from "@/content/site";
 import { cycle, MONTHS_SHOWN, WEEKS_PER_MONTH, type Activity } from "@/content/activities";
 import { followLinks } from "./Luma";
 import { eventKind, PastRow, UpcomingRow } from "./events";
 import { Arrow, Button, Checker, SectionRule, SmartLink } from "./blocks";
-import JsonLd from "./JsonLd";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -111,7 +109,6 @@ function whenDetail(cadence: string, when?: string) {
  */
 export function ActivityHero({
   name,
-  path,
   cadence,
   when,
   mark,
@@ -122,8 +119,6 @@ export function ActivityHero({
 }: {
   /** The activity's name: the eyebrow above the headline and the breadcrumb */
   name: string;
-  /** The page's address: also describes the breadcrumb to search engines */
-  path: string;
   /** How often, in a few words, shown big in red: "Every month" */
   cadence: string;
   /** How often and when in full: what it adds to `cadence` follows it ("· in a week with no reading group") */
@@ -139,7 +134,6 @@ export function ActivityHero({
   const detail = whenDetail(cadence, when);
   return (
     <header className="relative">
-      <JsonLd data={breadcrumbJsonLd(name, path, { name: "Activities", path: "/activities" })} />
       <div className="wrap pt-7 pb-14 sm:pb-16 lg:pb-20">
         {/* On touch screens the links get a target about 40px tall (the text stays where it is) */}
         <nav aria-label="Breadcrumb" className="fade-in text-[13px] text-ink-2">

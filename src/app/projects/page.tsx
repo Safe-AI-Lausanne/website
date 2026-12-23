@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { publicationsJsonLd, pageMetadata } from "@/lib/seo";
+import { pageJsonLd, pageMetadata, publicationsJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { PageHeader, ProjectRow, RowList, Section } from "@/components/blocks";
 import { projects } from "@/content/projects";
@@ -19,10 +19,16 @@ export default function ResearchPage() {
 
   return (
     <>
-      <JsonLd data={publicationsJsonLd("Selected publications", path, projects)} />
+      <JsonLd
+        data={pageJsonLd({
+          name: "Research",
+          path,
+          type: "CollectionPage",
+          mainEntity: publicationsJsonLd("Selected publications", projects),
+        })}
+      />
       <PageHeader
         crumb="Research"
-        path={path}
         title="Selected publications."
         lead="AI safety papers by SAIL members: benchmarks for harmful agent behaviour, evaluation awareness, watermarking, faithful reasoning and memorization. Names in bold are SAIL members."
       />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { faqJsonLd, pageMetadata } from "@/lib/seo";
+import { faqJsonLd, pageJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { Blocks, Button, Faq, InfoRows, NumberedSteps, PageHeader, RowList, Section } from "@/components/blocks";
 import { site, telegramCta, volunteerCall } from "@/content/site";
@@ -21,9 +21,9 @@ export default function ContactPage() {
   const partnerMail = `mailto:${site.email}?subject=${encodeURIComponent("Working together with SAIL")}`;
   return (
     <>
+      <JsonLd data={pageJsonLd({ name: "Get involved", path, type: "FAQPage", mainEntity: faqJsonLd(faqs) })} />
       <PageHeader
         crumb="Get involved"
-        path={path}
         title="There’s a place for you, whatever your background."
         lead="Most members started with no background in AI safety. The easiest first step is to come to an event: they are free, in English and open to everyone."
         actions={
@@ -141,7 +141,6 @@ export default function ContactPage() {
       </Section>
 
       <Section id="faq" index={volunteerCall ? 5 : 4} label="Questions">
-        <JsonLd data={faqJsonLd(faqs)} />
         <Faq items={faqs} />
       </Section>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { Button, NoteBox, NumberedSteps, PageHeader, RowList, Section } from "@/components/blocks";
 import { site, volunteerCall } from "@/content/site";
 
@@ -41,9 +42,9 @@ export default function JoinPage() {
   const reportMail = `mailto:${site.email}?subject=${encodeURIComponent("A concern about the SAIL community")}`;
   return (
     <>
+      <JsonLd data={pageJsonLd({ name: "Join", path })} />
       <PageHeader
         crumb="Join"
-        path={path}
         title="Join the community."
         lead="Our Telegram group is where we announce our talks, reading groups and meetups, and where people in Lausanne talk about AI safety. It’s open to anyone interested in AI safety, whatever their background. Joining it means agreeing to our community norms."
         actions={

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { StayInTheLoop } from "@/components/Luma";
 import { Button, Section } from "@/components/blocks";
@@ -35,7 +35,7 @@ const comingUp: ComingEvent[] = allEvents
 export default function ActivitiesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd("Activities", path)} />
+      <JsonLd data={pageJsonLd({ name: "Activities", path })} />
       <ActivitiesHero
         title="Read, listen, meet."
         lead="Three ways to get into AI safety in Lausanne, with something on almost every week. No background needed: start with whichever suits you."

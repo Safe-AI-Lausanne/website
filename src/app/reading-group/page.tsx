@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { eventsJsonLd, pageMetadata } from "@/lib/seo";
+import { activityJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { Button, RowList, Section } from "@/components/blocks";
 import {
@@ -36,9 +36,9 @@ const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURICompo
 export default function ReadingGroupPage() {
   return (
     <>
+      <JsonLd data={activityJsonLd(group, allEvents, builtAt, { upcoming: 2 })} />
       <ActivityHero
         name={group.name}
-        path={path}
         cadence={group.cadence}
         when={group.when}
         mark={<RhythmMark weeks={group.weeks} />}
@@ -70,7 +70,6 @@ export default function ReadingGroupPage() {
       />
 
       <Section index={1} label="Next session">
-        <JsonLd data={eventsJsonLd(allEvents, builtAt, { match: group.match, limit: 2 })} />
         <NextUp
           events={allEvents}
           builtAt={builtAt}

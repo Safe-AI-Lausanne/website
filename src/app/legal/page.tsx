@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import type { ReactNode } from "react";
 import { InfoRows, PageHeader, Section } from "@/components/blocks";
 import { funders, site } from "@/content/site";
@@ -39,9 +40,9 @@ const swissDate = (iso: string) => iso.split("-").reverse().join(".");
 export default function LegalPage() {
   return (
     <>
+      <JsonLd data={pageJsonLd({ name: "Legal", path })} />
       <PageHeader
         crumb="Legal"
-        path={path}
         title="Legal notice and privacy."
         lead={`Who runs this website, how we handle your data, and the small print. Last updated ${swissDate(legal.lastUpdated)}.`}
       />

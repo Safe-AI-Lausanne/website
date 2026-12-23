@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { eventsJsonLd, pageMetadata } from "@/lib/seo";
+import { activityJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { Button, Section } from "@/components/blocks";
 import {
@@ -45,9 +45,9 @@ const pastPhotos = [
 export default function MeetupsPage() {
   return (
     <>
+      <JsonLd data={activityJsonLd(meetups, allEvents, builtAt, { upcoming: 2, past: 8 })} />
       <ActivityHero
         name={meetups.name}
-        path={path}
         cadence={meetups.cadence}
         when={meetups.when}
         mark={<RhythmMark weeks={meetups.weeks} />}
@@ -91,12 +91,6 @@ export default function MeetupsPage() {
       />
 
       <Section index={1} label="Next meetup">
-        <JsonLd
-          data={eventsJsonLd(allEvents, builtAt, {
-            match: meetups.match,
-            limit: 2,
-          })}
-        />
         <NextUp
           events={allEvents}
           builtAt={builtAt}

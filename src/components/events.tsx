@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { nameMatches, type EventMatch, type SailEvent } from "@/lib/luma";
+import { nameMatches, shortPlace, type EventMatch, type SailEvent } from "@/lib/luma";
 import { useLiveEvents } from "@/lib/live-events";
 import { nextSeason, site, telegramCta } from "@/content/site";
 import { eventKinds } from "@/content/event-kinds";
@@ -48,22 +48,6 @@ export function eventKind(e: Pick<SailEvent, "id" | "name">) {
   if (n.includes("talk")) return "Talk";
   if (n.includes("kickoff")) return "Kickoff";
   return "Event";
-}
-
-/**
- * A short place for a card: the first sentence of the location on Luma, with "EPFL - Swiss Federal
- * Institute…" as "EPFL" and no part twice. "EPFL - Swiss Federal Technology Institute of Lausanne,
- * CO building, EPFL. The talk is in CO1…" gives "EPFL, CO building".
- */
-function shortPlace(location: string | null) {
-  if (!location) return null;
-  const first = location.split(/(?<=\.)\s|;/)[0].replace(/\.$/, "");
-  const parts = first
-    .split(",")
-    .map((p) => p.trim().replace(/^(\S+) [-–] .+$/, "$1"))
-    .filter(Boolean);
-  const seen = new Set<string>();
-  return parts.filter((p) => !seen.has(p.toLowerCase()) && seen.add(p.toLowerCase())).join(", ");
 }
 
 function summary(text: string | null, max = 220) {

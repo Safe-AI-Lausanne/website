@@ -263,6 +263,22 @@ export function formatWhen(e: SailEvent, locale = "en-GB"): string {
   }).format(new Date(e.startAt));
 }
 
+/**
+ * A short place for an event card and the structured data: the first sentence of the location on
+ * Luma, with "EPFL - Swiss Federal Institute…" as "EPFL" and no part twice. "EPFL - Swiss Federal
+ * Technology Institute of Lausanne, CO building, EPFL. The talk is in CO1…" gives "EPFL, CO building".
+ */
+export function shortPlace(location: string | null) {
+  if (!location) return null;
+  const first = location.split(/(?<=\.)\s|;/)[0].replace(/\.$/, "");
+  const parts = first
+    .split(",")
+    .map((p) => p.trim().replace(/^(\S+) [-–] .+$/, "$1"))
+    .filter(Boolean);
+  const seen = new Set<string>();
+  return parts.filter((p) => !seen.has(p.toLowerCase()) && seen.add(p.toLowerCase())).join(", ");
+}
+
 /** Resized cover via Luma's image CDN (Cloudflare image resizing). */
 export function coverAt(url: string | null, width: number): string | null {
   if (!url?.startsWith("https://images.lumacdn.com/")) return url;

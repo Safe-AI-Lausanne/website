@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { eventsJsonLd, pageMetadata } from "@/lib/seo";
+import { eventsJsonLd, pageJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { EventsArchive } from "@/components/events";
 import { NextUp } from "@/components/activity-page";
@@ -19,9 +19,16 @@ export const metadata: Metadata = pageMetadata({
 export default function EventsPage() {
   return (
     <>
+      <JsonLd
+        data={pageJsonLd({
+          name: "Events",
+          path,
+          type: "CollectionPage",
+          items: eventsJsonLd(allEvents, builtAt, { upcoming: 6, past: 6 }),
+        })}
+      />
       <PageHeader
         crumb="Events"
-        path={path}
         title="What’s on at SAIL."
         lead="The reading group every two weeks, and each month a talk and a meetup. Each event is on Luma, where you register."
       />
@@ -32,7 +39,6 @@ export default function EventsPage() {
         title="The next events."
         lead="Straight from the SAIL calendar on Luma: new events appear here as soon as they are published."
       >
-        <JsonLd data={eventsJsonLd(allEvents, builtAt, { limit: 6 })} />
         <NextUp
           events={allEvents}
           builtAt={builtAt}

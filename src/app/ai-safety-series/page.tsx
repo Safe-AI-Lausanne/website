@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { eventsJsonLd, pageMetadata } from "@/lib/seo";
+import { activityJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { Button, RowList, Section } from "@/components/blocks";
 import {
@@ -46,9 +46,9 @@ const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURICompo
 export default function AiSafetySeriesPage() {
   return (
     <>
+      <JsonLd data={activityJsonLd(series, allEvents, builtAt, { upcoming: 2, past: 8 })} />
       <ActivityHero
         name={series.name}
-        path={path}
         cadence={series.cadence}
         when={series.when}
         mark={<RhythmMark weeks={series.weeks} />}
@@ -92,12 +92,6 @@ export default function AiSafetySeriesPage() {
       />
 
       <Section index={1} label="Next talk">
-        <JsonLd
-          data={eventsJsonLd(allEvents, builtAt, {
-            match: series.match,
-            limit: 2,
-          })}
-        />
         <NextUp
           events={allEvents}
           builtAt={builtAt}
