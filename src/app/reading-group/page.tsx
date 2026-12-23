@@ -22,9 +22,9 @@ const path = "/reading-group";
 const group = activities.find((a) => a.href === path)!;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Reading group",
+  title: "AI safety reading group at EPFL",
   description:
-    "Every two weeks during the semester, we discuss a recent AI safety paper at EPFL. Each session’s day is announced in advance on Luma. Newcomers and experts welcome.",
+    "Every two weeks during the semester, we discuss a recent AI safety paper at EPFL: a short presentation, then open discussion. Newcomers and experts welcome.",
   path,
 });
 
@@ -43,7 +43,7 @@ export default function ReadingGroupPage() {
         when={group.when}
         mark={<RhythmMark weeks={group.weeks} />}
         title="One paper, one evening."
-        lead="We read a recent AI safety paper and talk it through. New to the field? You’re welcome too."
+        lead="We read a recent AI safety paper, then meet at EPFL to talk it through. New to the field? You’re welcome too."
         actions={
           <>
             <Button href={site.links.telegram}>{telegramCta}</Button>
@@ -79,6 +79,11 @@ export default function ReadingGroupPage() {
           mark={<RhythmMark size="lg" weeks={group.weeks} />}
           emptyText="Every two weeks in the semester. Each day is announced on Luma, and each paper on Telegram."
         />
+        <p className="mt-8">
+          <Button href="/events" variant="text">
+            All SAIL events
+          </Button>
+        </p>
       </Section>
 
       <Section index={2} label="How it works" title="Read it, then talk it through.">
@@ -131,10 +136,18 @@ export default function ReadingGroupPage() {
         index={4}
         label="New to the field?"
         title="No background needed."
-        lead="Want some context first? Our Resources page has a short reading list."
+        lead={
+          <>
+            Want some context first? Our Resources page has a short reading list, and talks in the{" "}
+            <Link href="/ai-safety-series" className="link">
+              AI Safety Series
+            </Link>{" "}
+            need no preparation.
+          </>
+        }
       >
         <Button href="/resources" variant="text">
-          Start with the Resources page
+          Where to start with AI safety
         </Button>
       </Section>
 

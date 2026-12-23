@@ -12,6 +12,7 @@ import { funders, home, site, volunteerCall } from "@/content/site";
 type FooterLink = { href: string; label: string };
 
 const activityLinks: FooterLink[] = [
+  { href: "/activities", label: "All activities" },
   { href: "/reading-group", label: "Reading group" },
   { href: "/ai-safety-series", label: "AI Safety Series" },
   { href: "/meetups", label: "Meetups" },

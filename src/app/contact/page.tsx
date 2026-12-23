@@ -9,9 +9,9 @@ import { faqs } from "@/content/faq";
 const path = "/contact";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Get involved",
+  title: "Get involved in AI safety",
   description:
-    "Ways to join SAIL: come to an event, join the reading group, give a talk or volunteer with us. Free, in English, and no background in AI safety needed.",
+    "Ways into AI safety in Lausanne: come to a SAIL event at EPFL, join the reading group, give a talk or volunteer. Free, in English, and no background needed.",
   path,
 });
 
@@ -25,7 +25,7 @@ export default function ContactPage() {
       <PageHeader
         crumb="Get involved"
         title="There’s a place for you, whatever your background."
-        lead="Most members started with no background in AI safety. The easiest first step is to come to an event: they are free, in English and open to everyone."
+        lead="Most members started with no background in AI safety. The easiest first step is to come to an event at EPFL: they are free, in English and open to everyone."
         actions={
           <>
             <Button href="/events">See upcoming events</Button>

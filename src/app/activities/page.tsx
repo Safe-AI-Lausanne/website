@@ -14,9 +14,9 @@ import { allEvents, builtAt } from "@/lib/events";
 const path = "/activities";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Activities",
+  title: "AI safety reading group, talks and meetups",
   description:
-    "Three ways to take part in AI safety in Lausanne: a reading group every two weeks, and an expert talk and a meetup each month. Open to everyone.",
+    "Three ways into AI safety in Lausanne: a reading group at EPFL every two weeks in the semester, and an expert talk and a meetup each month. Open to everyone.",
   path,
 });
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { eventsJsonLd, pageJsonLd, pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { EventsArchive } from "@/components/events";
@@ -10,9 +11,9 @@ import { allEvents, builtAt } from "@/lib/events";
 const path = "/events";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Events",
+  title: "AI safety events in Lausanne",
   description:
-    "Upcoming and past SAIL events in Lausanne: the reading group, AI Safety Series talks and meetups, and hackathons. Register on Luma.",
+    "Upcoming and past AI safety events by Safe AI Lausanne, at EPFL and in Lausanne: the reading group, expert talks, meetups and hackathons. Register on Luma.",
   path,
 });
 
@@ -30,7 +31,23 @@ export default function EventsPage() {
       <PageHeader
         crumb="Events"
         title="What’s on at SAIL."
-        lead="The reading group every two weeks, and each month a talk and a meetup. Each event is on Luma, where you register."
+        lead={
+          <>
+            AI safety events in Lausanne: the{" "}
+            <Link href="/reading-group" className="link">
+              reading group
+            </Link>{" "}
+            every two weeks, and each month an{" "}
+            <Link href="/ai-safety-series" className="link">
+              AI Safety Series
+            </Link>{" "}
+            talk and a{" "}
+            <Link href="/meetups" className="link">
+              meetup
+            </Link>
+            . Each event is on Luma, where you register.
+          </>
+        }
       />
 
       <Section

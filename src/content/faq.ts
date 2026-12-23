@@ -4,6 +4,10 @@ export type Faq = { q: string; a: string };
 
 export const faqs: Faq[] = [
   {
+    q: "What is SAIL?",
+    a: "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne. We run a reading group every two weeks during the semester, and each month a talk in the AI Safety Series and a meetup. We meet at EPFL, and all our events are free and open to everyone.",
+  },
+  {
     q: "Who can join SAIL?",
     a: "Anyone interested in AI safety. Bachelor's, Master's and PhD students, postdocs, researchers and professionals are all welcome. No specific background is required, only curiosity about making AI safer.",
   },

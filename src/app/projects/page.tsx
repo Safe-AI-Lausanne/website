@@ -7,9 +7,9 @@ import { projects } from "@/content/projects";
 const path = "/projects";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Research",
+  title: "AI safety research by SAIL members",
   description:
-    "AI safety research by SAIL members: papers on harmful agent behaviour, evaluation awareness, watermarking, faithful reasoning and memorization.",
+    "AI safety research by Safe AI Lausanne members: papers on harmful agent behaviour, evaluation awareness, LLM watermarking, faithful reasoning and memorization.",
   path,
 });
 
@@ -29,7 +29,7 @@ export default function ResearchPage() {
       />
       <PageHeader
         crumb="Research"
-        title="Selected publications."
+        title="Selected AI safety publications."
         lead="AI safety papers by SAIL members: benchmarks for harmful agent behaviour, evaluation awareness, watermarking, faithful reasoning and memorization. Names in bold are SAIL members."
       />
 

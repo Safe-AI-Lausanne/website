@@ -8,9 +8,9 @@ import { site } from "@/content/site";
 const path = "/resources";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Resources",
+  title: "Where to start with AI safety",
   description:
-    "Where to start with AI safety: introductory reading, courses, programmes and communities recommended by SAIL members.",
+    "Where to start with AI safety: introductory reading, courses, programmes and communities recommended by Safe AI Lausanne members, from a first read to research.",
   path,
 });
 
@@ -21,7 +21,7 @@ export default function ResourcesPage() {
       <PageHeader
         crumb="Resources"
         title="Where to start with AI safety."
-        lead="A short list of the reading, courses and communities we recommend, from a first read to a research programme."
+        lead="AI safety is about keeping AI systems reliable, honest and under human control. Here is a short list of the reading, courses and communities we recommend, from a first read to a research\u00a0programme."
       />
       {resourceGroups.map((group, i) => (
         <Section

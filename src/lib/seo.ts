@@ -10,12 +10,13 @@ import type { Faq } from "@/content/faq";
 import type { Project } from "@/content/projects";
 
 /**
- * Browser tabs show the page's name and the short name: "Events · SAIL" (the layout adds " · SAIL").
- * The home page, and any page without a title of its own, is just "Safe AI Lausanne": Google shows
- * the home page's title in search results, and uses it with the WebSite data below as the site's name.
+ * Titles say what the page is about, then the full name: "AI safety events in Lausanne · Safe AI Lausanne"
+ * (the layout adds " · Safe AI Lausanne"). "SAIL" alone is not used: in search results it is a sailing
+ * club. The home page, and any page without a title of its own, names SAIL and what it is; Google uses
+ * the WebSite data below for the site's name.
  */
-export const homeTitle = site.name;
-export const titleTemplate = `%s · ${site.shortName}`;
+export const homeTitle = `${site.name} (${site.shortName}): AI safety community in Lausanne`;
+export const titleTemplate = `%s · ${site.name}`;
 
 /** Image shown when a link to the site is shared (public/og-image.png, made from the logo). */
 const previewImage = {
@@ -39,7 +40,8 @@ export const twitter: NonNullable<Metadata["twitter"]> = {
 };
 
 /**
- * Metadata for one page: its title, short, as in the menu ("Events": the tab reads "Events · SAIL"),
+ * Metadata for one page: its title, the page's topic ("AI safety events in Lausanne": the tab reads
+ * "AI safety events in Lausanne · Safe AI Lausanne"),
  * its description (one or two sentences for search results and link previews), canonical URL and
  * link previews. `path` is the page's address, e.g. "/events".
  */

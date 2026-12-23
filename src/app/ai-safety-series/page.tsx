@@ -20,9 +20,9 @@ const path = "/ai-safety-series";
 const series = activities.find((a) => a.href === path)!;
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Safety Series",
+  title: "AI Safety Series: expert talks at EPFL",
   description:
-    "A series of talks by experts in AI safety in Lausanne, every month, followed by questions and discussion. Open to everyone; each talk is announced on Luma.",
+    "Every month, an expert in AI safety gives a talk at EPFL in Lausanne, followed by questions and discussion. Free, in English and open to everyone.",
   path,
 });
 
@@ -53,7 +53,7 @@ export default function AiSafetySeriesPage() {
         when={series.when}
         mark={<RhythmMark weeks={series.weeks} />}
         title="Hear it from the experts."
-        lead={`${series.summary} Free, in English, and announced on Luma.`}
+        lead={`${series.summary} Free, in English, and held at EPFL.`}
         actions={
           <>
             <Button href={site.links.luma}>See the dates on Luma</Button>
@@ -101,6 +101,11 @@ export default function AiSafetySeriesPage() {
           mark={<RhythmMark size="lg" weeks={series.weeks} />}
           emptyText="A talk every month, announced on Luma and Telegram. Follow either to hear first."
         />
+        <p className="mt-8">
+          <Button href="/events" variant="text">
+            All SAIL events
+          </Button>
+        </p>
       </Section>
 
       <PastEvents

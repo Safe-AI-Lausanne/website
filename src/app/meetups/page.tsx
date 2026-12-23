@@ -20,9 +20,9 @@ const path = "/meetups";
 const meetups = activities.find((a) => a.href === path)!;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Meetups",
+  title: "AI safety meetups in Lausanne",
   description:
-    "A relaxed evening every month in Lausanne, with no agenda: meet people who care about AI safety, whatever your background.",
+    "A relaxed AI safety meetup every month in Lausanne, with no agenda and nothing to prepare: meet people who care about AI safety, whatever your background.",
   path,
 });
 
@@ -100,6 +100,11 @@ export default function MeetupsPage() {
           mark={<RhythmMark size="lg" weeks={meetups.weeks} />}
           emptyText="A meetup every month, announced on Luma and Telegram. Follow either to hear first."
         />
+        <p className="mt-8">
+          <Button href="/events" variant="text">
+            All SAIL events
+          </Button>
+        </p>
       </Section>
 
       <Section

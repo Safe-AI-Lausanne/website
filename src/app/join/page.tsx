@@ -8,9 +8,9 @@ import { site, volunteerCall } from "@/content/site";
 const path = "/join";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Join the community",
+  title: "Join our AI safety Telegram group",
   description:
-    "How to join the Safe AI Lausanne Telegram group, and the community norms everyone in the group agrees to.",
+    "How to join the Safe AI Lausanne Telegram group, where we share AI safety talks, reading groups and meetups, and the community norms everyone in it agrees to.",
   path,
 });
 

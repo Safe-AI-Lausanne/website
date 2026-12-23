@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     description: site.description,
     path: "/",
   }),
-  // Just "Safe AI Lausanne", in the tab and in search results (no " · SAIL" after it)
+  // "Safe AI Lausanne (SAIL): AI safety community in Lausanne", in the tab and in search results
   title: { absolute: homeTitle },
 };
 
@@ -34,7 +34,7 @@ export default function Home() {
           )
         }
         title="Steer AI before it steers us."
-        lead="We help people in Lausanne go from worrying about AI to working on making it safe."
+        lead="Safe AI Lausanne (SAIL) is an AI safety community in Lausanne that meets at EPFL. We help people go from worrying about AI to working on making it safe."
         actions={
           <>
             <Button href="/events">
@@ -131,7 +131,7 @@ export default function Home() {
         index={4}
         label="Research"
         title="Selected publications."
-        lead="Recent papers by SAIL members (names in bold)."
+        lead="Recent AI safety papers by SAIL members (names in bold)."
       >
         <div className="border-t border-rule">
           {projects

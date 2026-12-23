@@ -24,9 +24,9 @@ import { TeamBoard } from "@/components/Team";
 const path = "/about";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
+  title: "About SAIL: our aims, team and funders",
   description:
-    "Who we are: SAIL is a group in Lausanne concerned about the risks AI can pose. Our aims, how we work, and who funds and supports us.",
+    "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne that holds its events at EPFL. Our aims, how we work, and who funds and supports us.",
   path,
 });
 
@@ -52,7 +52,7 @@ export default function AboutPage() {
       <PageHeader
         crumb="About"
         title="A community in Lausanne working to make AI go well."
-        lead="Safe AI Lausanne (SAIL) is a group in Lausanne of people concerned about the risks that advanced AI can pose. We want to develop the talent to reduce them, and bring together the people who care about them."
+        lead="Safe AI Lausanne (SAIL) is an AI safety community in Lausanne of people concerned about the risks that advanced AI can pose. We want to develop the talent to reduce them, and bring together the people who care about them."
         actions={
           <>
             <Button href="/contact">Get involved</Button>
@@ -101,7 +101,23 @@ export default function AboutPage() {
           index={2}
           label="Team"
           title="Meet the people behind SAIL."
-          lead="We’re all volunteers. Between us, we run the talks, the reading group and the meetups, and build SAIL’s partnerships with other groups."
+          lead={
+            <>
+              We’re all volunteers. Between us, we run the{" "}
+              <Link href="/ai-safety-series" className="link">
+                talks
+              </Link>
+              , the{" "}
+              <Link href="/reading-group" className="link">
+                reading group
+              </Link>{" "}
+              and the{" "}
+              <Link href="/meetups" className="link">
+                meetups
+              </Link>
+              , and build SAIL’s partnerships with other groups.
+            </>
+          }
         >
           <TeamBoard people={team} />
         </Section>
