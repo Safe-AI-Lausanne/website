@@ -4,6 +4,7 @@ import type { Partner } from "@/content/people";
 import { sailMembers } from "@/content/projects";
 import { site } from "@/content/site";
 import HeroModel from "./HeroModel";
+import { photoSrcSet } from "@/lib/photo";
 
 /** Inline CSS custom properties, e.g. vars({ "--d": 2 }) for a reveal delay. */
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -179,8 +180,8 @@ export function FramedPhoto({
         <div className="framed-photo">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
           <img
-            src={`${photo.src}-1600.jpg`}
-            srcSet={`${photo.src}-800.jpg 800w, ${photo.src}-1600.jpg 1600w`}
+            src={photo.src}
+            srcSet={photoSrcSet(photo.src)}
             sizes={sizes}
             width={1600}
             height={1280}

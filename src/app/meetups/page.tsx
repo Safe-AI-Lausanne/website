@@ -26,9 +26,9 @@ export const metadata: Metadata = pageMetadata({
   path,
 });
 
-// Photos from past meetups, in public/meetups/ (each as <name>-800.jpg and <name>-1600.jpg)
+// Photos from past meetups, in public/meetups/ (each as <name>-800.jpg and <name>-1600.jpg; src names the -1600 one)
 const roomPhoto = {
-  src: "/meetups/christmas-room",
+  src: "/meetups/christmas-room-1600.jpg",
   alt: "A speaker presenting a slide titled “Programmes and fellowships” to people seated in an EPFL lecture hall",
 };
 const photoCaption =
@@ -37,7 +37,7 @@ const photoCaption =
 const pastPhotos = [
   {
     match: "AI Safety Christmas Meetup",
-    src: "/meetups/christmas-talk",
+    src: "/meetups/christmas-talk-1600.jpg",
     alt: "A speaker presenting a slide titled “Several ways AI could go badly” in an EPFL lecture hall",
   },
 ];

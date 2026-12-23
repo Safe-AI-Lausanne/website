@@ -7,6 +7,7 @@ import { nextSeason, site, telegramCta } from "@/content/site";
 import { eventKinds } from "@/content/event-kinds";
 import { eventPhotos, type EventPhoto } from "@/content/event-photos";
 import { Button, SectionRule, Tag } from "./blocks";
+import { photoSrcSet } from "@/lib/photo";
 
 /* ---------- Formatting: Swiss style (17.11.2026, 14:30–15:30), in the event's own time zone ---------- */
 
@@ -425,8 +426,8 @@ function EventPhotoImg({ photo, sizes }: { photo: EventPhoto; sizes: string }) {
     <span className="ev-photo absolute inset-0 overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
       <img
-        src={`${photo.src}-1600.jpg`}
-        srcSet={`${photo.src}-400.jpg 400w, ${photo.src}-800.jpg 800w, ${photo.src}-1600.jpg 1600w`}
+        src={photo.src}
+        srcSet={photoSrcSet(photo.src, [400, 800, 1600])}
         sizes={sizes}
         width={1600}
         height={1200}

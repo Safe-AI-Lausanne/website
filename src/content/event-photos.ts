@@ -1,6 +1,6 @@
 import type { EventMatch } from "@/lib/luma";
 
-/** A photo of a past event, as <src>-800.jpg and <src>-1600.jpg (4:3) in public/. On a card it is
+/** A photo of a past event (4:3) in public/: src is the -1600.jpg file; the -400 and -800 ones are found from it. On a card it is
  * decorative (the card's text names the event), so it needs no alt text here. */
 export type EventPhoto = { src: string; match: EventMatch };
 
@@ -9,10 +9,10 @@ export type EventPhoto = { src: string; match: EventMatch };
 export const eventPhotos: EventPhoto[] = [
   {
     match: "AI Safety Christmas Meetup",
-    src: "/meetups/christmas-room",
+    src: "/meetups/christmas-room-1600.jpg",
   },
   {
     match: "EPFL x MATS Research Talk",
-    src: "/ai-safety-series/talk-room",
+    src: "/ai-safety-series/talk-room-1600.jpg",
   },
 ];

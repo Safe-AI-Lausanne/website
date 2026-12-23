@@ -19,6 +19,7 @@ import { cycle, MONTHS_SHOWN, WEEKS_PER_MONTH, type Activity } from "@/content/a
 import { followLinks } from "./Luma";
 import { eventKind, PastRow, UpcomingRow } from "./events";
 import { Arrow, Button, Checker, SectionRule, SmartLink } from "./blocks";
+import { photoSrcSet } from "@/lib/photo";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -230,7 +231,7 @@ export function ActivityHero({
 }
 
 export type Photo = {
-  /** Path without the size: "/ai-safety-series/talk-room" for talk-room-800.jpg and talk-room-1600.jpg */
+  /** The largest file, "/ai-safety-series/talk-room-1600.jpg": the 800px one is found from it (src/lib/photo.ts) */
   src: string;
   alt: string;
 };
@@ -253,8 +254,8 @@ export function PhotoFigure({
     <figure className={className}>
       {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
       <img
-        src={`${photo.src}-1600.jpg`}
-        srcSet={`${photo.src}-800.jpg 800w, ${photo.src}-1600.jpg 1600w`}
+        src={photo.src}
+        srcSet={photoSrcSet(photo.src)}
         sizes={sizes}
         width={1600}
         height={1200}

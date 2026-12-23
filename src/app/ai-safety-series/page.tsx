@@ -26,9 +26,9 @@ export const metadata: Metadata = pageMetadata({
   path,
 });
 
-// Photos from past talks, in public/ai-safety-series/ (each as <name>-800.jpg and <name>-1600.jpg)
+// Photos from past talks, in public/ai-safety-series/ (each as <name>-800.jpg and <name>-1600.jpg; src names the -1600 one)
 const roomPhoto = {
-  src: "/ai-safety-series/talk-room",
+  src: "/ai-safety-series/talk-room-1600.jpg",
   alt: "A full room at the EPFL AI Center listening to a talk titled “The Absolute State of Model Organisms”",
 };
 const photoCaption = "EPFL x MATS Research Talk at the EPFL AI Center, 17 November 2026.";
@@ -36,7 +36,7 @@ const photoCaption = "EPFL x MATS Research Talk at the EPFL AI Center, 17 Novemb
 const pastPhotos = [
   {
     match: "EPFL x MATS Research Talk",
-    src: "/ai-safety-series/talk-speaker",
+    src: "/ai-safety-series/talk-speaker-1600.jpg",
     alt: "A speaker presenting “Capability sandbagging vs. safety-critical sandbagging” at the EPFL AI Center",
   },
 ];
