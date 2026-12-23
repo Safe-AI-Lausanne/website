@@ -24,7 +24,8 @@ import { TeamBoard } from "@/components/Team";
 const path = "/about";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About SAIL: our aims, team and funders",
+  // Not "About SAIL": for a search for the name ("SAIL Lausanne"), the home page should be the result
+  title: "About us: our aims, team and funders",
   description:
     "Safe AI Lausanne (SAIL) is an AI safety community in Lausanne that holds its events at EPFL. Our aims, how we work, and who funds and supports us.",
   path,
@@ -36,9 +37,9 @@ const ext = {
   className: "link",
 } as const;
 
-// The team photo, in public/about/ (team-800.jpg and team-1600.jpg, 4:3)
+// The team photo, in public/about/ (team-800.jpg and team-1600.jpg, 4:3; src names the -1600 one)
 const teamPhoto = {
-  src: "/about/team",
+  src: "/about/team-1600.jpg",
   alt: "Six members of the SAIL team standing in front of a projected Safe AI Lausanne slide in an EPFL lecture hall",
 };
 

@@ -7,7 +7,8 @@ import { projects } from "@/content/projects";
 const path = "/projects";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI safety research by SAIL members",
+  // Not "SAIL": for a search for the name, the home page should be the result
+  title: "AI safety research by our members",
   description:
     "AI safety research by Safe AI Lausanne members: papers on harmful agent behaviour, evaluation awareness, LLM watermarking, faithful reasoning and memorization.",
   path,
