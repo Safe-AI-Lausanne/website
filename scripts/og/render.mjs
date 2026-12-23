@@ -101,6 +101,15 @@ const pages = [
     cadence: "No background needed",
     visual: mark,
   },
+  {
+    name: "join",
+    path: "/join",
+    eyebrow: "Join",
+    title: "Join the community.",
+    cadence: "Telegram group",
+    detail: "read the norms, then ask for the link",
+    visual: mark,
+  },
   { name: "legal", path: "/legal", eyebrow: "Legal notice", title: "Legal notice and privacy.", visual: mark },
 ];
 

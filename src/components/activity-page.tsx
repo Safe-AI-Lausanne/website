@@ -260,6 +260,7 @@ export function PhotoFigure({
         height={1200}
         alt={photo.alt}
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         decoding="async"
         className="block aspect-[4/3] w-full bg-mist object-cover"
       />

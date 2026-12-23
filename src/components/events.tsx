@@ -426,7 +426,7 @@ function EventPhotoImg({ photo, sizes }: { photo: EventPhoto; sizes: string }) {
       {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
       <img
         src={`${photo.src}-1600.jpg`}
-        srcSet={`${photo.src}-800.jpg 800w, ${photo.src}-1600.jpg 1600w`}
+        srcSet={`${photo.src}-400.jpg 400w, ${photo.src}-800.jpg 800w, ${photo.src}-1600.jpg 1600w`}
         sizes={sizes}
         width={1600}
         height={1200}

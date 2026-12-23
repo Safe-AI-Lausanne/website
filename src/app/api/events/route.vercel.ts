@@ -12,10 +12,10 @@ export async function GET() {
   try {
     const file = await fetchSailEvents({ descriptions: "upcoming" });
     return Response.json(file, {
-      headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=600, stale-while-revalidate=3600" },
+      headers: { ...cors, "X-Robots-Tag": "noindex", "Cache-Control": "public, max-age=300, s-maxage=600, stale-while-revalidate=3600" },
     });
   } catch (err) {
     console.error("[events] Luma unreachable:", err);
-    return Response.json({ error: "Luma is unreachable" }, { status: 502, headers: { ...cors, "Cache-Control": "no-store" } });
+    return Response.json({ error: "Luma is unreachable" }, { status: 502, headers: { ...cors, "X-Robots-Tag": "noindex", "Cache-Control": "no-store" } });
   }
 }

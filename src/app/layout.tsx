@@ -32,7 +32,14 @@ export const metadata: Metadata = {
     template: titleTemplate,
   },
   description: site.description,
-  icons: { icon: "/logo.png", apple: "/logo.png" },
+  // Square icons in the sizes search results and phones ask for (the logo itself is 1250px)
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
   openGraph,
   twitter,
   robots: { index: true, follow: true, "max-image-preview": "large" },
